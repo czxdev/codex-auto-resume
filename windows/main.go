@@ -121,7 +121,7 @@ func main() {
 		go func() {
 			result := request(dir, data, func(cmd *exec.Cmd) {
 				if temp != "" {
-					cmd.Env = append(os.Environ(), "CODEX_RELAY_LOGIN_CANCEL="+filepath.Join(temp, "cancel"))
+					cmd.Env = append(cmd.Environ(), "CODEX_RELAY_LOGIN_CANCEL="+filepath.Join(temp, "cancel"))
 					cmd.Stderr = loginOutput{w, id}
 				}
 			})
