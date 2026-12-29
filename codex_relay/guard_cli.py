@@ -50,8 +50,12 @@ def default_state_dir():
 
 
 def default_app():
+    if sys.platform.startswith('linux'):
+        from .util import which_codex
+        from .config import relay_codex_home
+        return Path(which_codex() or relay_codex_home() / 'packages/standalone/current/bin/codex')
     from .codex_env import discover_desktop
-    return discover_desktop().path or Path('/usr/bin/chatgpt' if sys.platform.startswith('linux') else '/Applications/ChatGPT.app')
+    return discover_desktop().path or Path('/Applications/ChatGPT.app')
 
 
 def stamp(value=None):
@@ -82,10 +86,12 @@ def uuid_arg(value):
 
 def binary_for(app):
     if sys.platform.startswith('linux'):
-        embedded = app.resolve().parent / 'resources/codex'
-        if embedded.is_file() and os.access(embedded, os.X_OK):
-            return embedded
-    if os.name == 'nt' or sys.platform.startswith('linux'):
+        from .util import linux_codex_entrypoint
+        binary = linux_codex_entrypoint(app)
+        if binary is None:
+            raise RuntimeError('Codex CLI unavailable')
+        return binary
+    if os.name == 'nt':
         from .util import which_codex
         binary = which_codex()
         if binary:
@@ -561,7 +567,8 @@ def parser():
 def main(argv=None):
     p = parser()
     args = p.parse_args(argv)
-    args.app, args.home, args.state_dir = (x.expanduser().resolve() for x in (args.app, args.home, args.state_dir))
+    args.app = args.app.expanduser().absolute() if sys.platform.startswith('linux') else args.app.expanduser().resolve()
+    args.home, args.state_dir = (x.expanduser().resolve() for x in (args.home, args.state_dir))
     if args.command in ('watch', 'background', 'interactive'):
         config = settings.validate(json.loads(args.config_file.read_text(encoding='utf-8'))) if args.config_file else settings.load(args.state_dir)
         for arg, key in (('threshold', 'threshold'), ('resume_remaining', 'resumeRemaining'), ('interval', 'interval')):

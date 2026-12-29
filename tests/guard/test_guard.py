@@ -444,7 +444,7 @@ class TransportTests(unittest.TestCase):
                 listener = Listener()
             else:
                 if sys.platform.startswith('linux'):
-                    app = root / 'chatgpt'
+                    app = root / 'codex'
                     app.touch(mode=0o755)
                 listener = socket.socket(socket.AF_UNIX)
                 listener.bind(str(home / 'ipc/ipc.sock'))

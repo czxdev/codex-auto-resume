@@ -43,6 +43,14 @@ def dispatch(data):
     def call(*args):
         return invoke(op, list(args), lang)
 
+    if sys.platform.startswith("linux") and (
+        (op == "switch" and data.get("desktop") and data.get("confirmed") is True)
+        or (op == "auto" and load_auto_settings()["enabled"])
+    ):
+        from .codex_env import discover_desktop
+        if not discover_desktop().installed:
+            raise RelayError(Translator(lang).t("未找到 ChatGPT/Codex 桌面 App"))
+
     if op == "boot":
         return {"dict": {lang: Translator(lang).messages for lang in ("zh-Hans", "zh-Hant", "ja", "en")},
                 "version": __version__, "testing": os.getenv("CODEX_RELAY_TEST_MODE") == "1", "auto": load_auto_settings(),

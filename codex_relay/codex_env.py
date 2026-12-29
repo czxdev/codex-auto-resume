@@ -65,11 +65,11 @@ def _desktop_candidates() -> List[Path]:
         # The standalone ChatGPT client and generic CLI are not Codex Desktop.
         return candidates
     return [
-        Path("/usr/bin/chatgpt"),
-        Path("/usr/lib/chatgpt/ChatGPT"),
         Path("/opt/ChatGPT/ChatGPT"),
         Path("/opt/chatgpt/chatgpt"),
         Path.home() / "Applications" / "ChatGPT.AppImage",
+        Path("/usr/bin/chatgpt"),
+        Path("/usr/lib/chatgpt/ChatGPT"),
     ]
 
 
@@ -193,14 +193,13 @@ def discover_desktop() -> DesktopInfo:
                 version=version,
                 embedded_cli=embedded,
             )
-        if candidate.is_file():
-            embedded = candidate.resolve().parent / "resources/codex"
+        if candidate.exists() and candidate.is_file():
             return DesktopInfo(
                 path=candidate,
                 bundle_id=None,
                 display_name=candidate.stem,
                 version=None,
-                embedded_cli=embedded if IS_LINUX and embedded.is_file() else None,
+                embedded_cli=None,
             )
     return DesktopInfo(None, None, None, None, None)
 
@@ -450,7 +449,13 @@ def process_table() -> List[ProcessInfo]:
         if role == "other":
             continue
         processes.append(ProcessInfo(pid=pid, ppid=ppid, started=started, command=command, role=role))
-    return _classify_children(processes) if IS_LINUX else processes
+    if IS_LINUX and not IS_MACOS:
+        _classify_children(processes)
+        owners = {p.pid for p in processes if p.role.startswith("desktop") and p.role != "desktop-exec-server"}
+        for proc in processes:
+            if proc.role in ("helper", "desktop-exec-server") and proc.ppid not in owners:
+                proc.role = "cli"
+    return processes
 
 
 def codex_processes() -> List[ProcessInfo]:

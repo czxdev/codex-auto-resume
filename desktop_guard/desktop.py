@@ -37,8 +37,9 @@ class ThreadUnavailable(ConnectionUnavailable):
 def check_version(app_path):
     path = Path(app_path)
     if sys.platform.startswith('linux'):
-        if path.name.lower() not in ('chatgpt', 'chatgpt.appimage') or not path.is_file() or not os.access(path, os.X_OK):
-            raise AppError('找不到可识别的 Codex App')
+        from codex_relay.util import linux_codex_entrypoint
+        if linux_codex_entrypoint(path) is None:
+            raise AppError('Codex CLI unavailable')
         return {'version': None, 'build': None}
     if os.name == 'nt':
         if path.name.lower() != 'codex.exe' or not path.is_file():
