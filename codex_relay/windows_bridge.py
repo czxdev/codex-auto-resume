@@ -96,7 +96,13 @@ def dispatch(data):
     if op in ("doctor", "activity"):
         return call(op)
     if op == "sessions":
-        return call("sessions", "--limit", "0")
+        result = call("sessions", "--limit", "0")
+        if sys.platform.startswith("linux"):
+            # WebKitGTK sizes the native popup from the longest option.
+            for thread in result["threads"]:
+                title = " ".join(thread["title"].split())
+                thread["title"] = title if len(title) <= 128 else title[:125].rstrip() + "..."
+        return result
     if op == "inspect":
         return call("inspect", "--", str(uuid.UUID(data["thread"])))
     if op == "label":

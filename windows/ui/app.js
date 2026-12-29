@@ -83,7 +83,7 @@ function preferences(){
  ${select("quota","额度显示",[["remaining",t("剩余额度")],["used",t("已使用")]],prefs.quota)}${select("numbers","数字格式",[["full",t("完整数值")],["compact",t("简写")]],prefs.numbers)}
  ${submit("保存设置")}</form></article>
  <div class="action">${button("folder","打开凭据仓库")}${button("docs","打开使用文档")}</div>
- <article class="stack"><h2>Codex Relay · Windows x64 · ${esc(version)}</h2><p>CODEX_HOME<br>${esc(status.codex_home)}</p><p>Relay<br>${esc(status.relay_home)}</p></article>`;
+ <article class="stack"><h2>Codex Relay · __PLATFORM__ · ${esc(version)}</h2><p>CODEX_HOME<br>${esc(status.codex_home)}</p><p>Relay<br>${esc(status.relay_home)}</p></article>`;
 }
 function guardList(){
  const rows=guardData.threads.map((s,i)=>{

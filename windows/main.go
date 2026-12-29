@@ -61,6 +61,14 @@ func request(dir string, data json.RawMessage, configure ...func(*exec.Cmd)) []b
 	return out
 }
 
+func platformLabel() string {
+	arch := runtime.GOARCH
+	if arch == "amd64" {
+		arch = "x64"
+	}
+	return strings.ToUpper(runtime.GOOS[:1]) + runtime.GOOS[1:] + " " + arch
+}
+
 func main() {
 	runtime.LockOSThread()
 	exe, err := os.Executable()
@@ -155,7 +163,8 @@ func main() {
 		}
 		js += "\n" + smoke
 	}
-	w.SetHtml(strings.NewReplacer("/*CSS*/", css, "/*JS*/", strings.ReplaceAll(js, "__WINDOW_KEY__", token)).Replace(html))
+	script := strings.NewReplacer("__WINDOW_KEY__", token, "__PLATFORM__", platformLabel()).Replace(js)
+	w.SetHtml(strings.NewReplacer("/*CSS*/", css, "/*JS*/", script).Replace(html))
 	w.Run()
 	if testing {
 		os.Exit(4)
