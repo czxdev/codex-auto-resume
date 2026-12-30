@@ -12,6 +12,7 @@ import unittest
 
 from desktop_guard.desktop import Desktop, AppError, NotDispatched
 from desktop_guard.engine import Engine
+from codex_relay.guard_queue import GuardQueue
 from desktop_guard.policy import quota, task, identity
 from desktop_guard.store import Store, statuses
 
@@ -145,6 +146,62 @@ class WorkflowTests(unittest.TestCase):
         self.low(primary=94)
         self.engine.step()
         self.assertEqual(self.env['interrupts'], 0)
+
+    def test_queue_orders_hosts_and_pins_head_until_completion(self):
+        queue = GuardQueue(Path(self.tmp.name))
+        local, remote = ['local', THREAD], ['remote-ssh-test', THREAD]
+        self.assertFalse(queue.join(local))
+        self.store.close()
+        queue.change('queue', queue.read())
+        self.store.acquire()
+        queue.join(local)
+        queue.join(remote)
+        queue.join(local)
+        self.assertEqual(queue.read()['order'], [local, remote])
+        self.env['state'] = state('interrupted')
+        self.engine.resume_interrupted = identity(self.env['state'])
+        self.engine.queue_ready = lambda: queue.ready(local)
+        self.assertTrue(self.engine.step())
+        self.assertEqual(self.env['resumes'], 0)
+        before = queue.read()
+        queue.change('move', before, 1, 0)
+        with self.assertRaises(ValueError):
+            queue.change('start', before)
+        queue.change('start', queue.read())
+        self.assertTrue(GuardQueue(queue.root).ready(remote))
+        with self.assertRaises(ValueError):
+            queue.change('move', queue.read(), 0, 1)
+        with self.assertRaises(ValueError):
+            queue.change('remove', queue.read(), 1)
+        self.assertTrue(self.engine.step())
+        self.assertEqual(self.env['resumes'], 0)
+        queue.finish(remote)
+        self.assertTrue(self.engine.step())
+        self.assertEqual(self.env['resumes'], 1)
+        self.env['state'] = state('interrupted', 'turn2')
+        self.assertFalse(self.engine.step())
+        self.assertEqual(self.env['resumes'], 1)
+        self.assertTrue(queue.ready(local))
+        self.store.close()
+        queue.change('remove', queue.read(), 0)
+        self.assertFalse(queue.read()['started'])
+
+    def test_manual_confirmation_expires_on_change(self):
+        self.engine.resume_interrupted = identity(state('interrupted'))
+        self.env['state'] = state('interrupted', 'other')
+        self.assertFalse(self.engine.step())
+        self.assertEqual(self.env['resumes'], 0)
+
+    def test_manual_waits_for_quota_and_requires_confirmation_after_restart(self):
+        self.low()
+        self.env['state'] = state('interrupted')
+        self.engine.resume_interrupted = identity(self.env['state'])
+        self.assertTrue(self.engine.step())
+        self.assertEqual(self.env['resumes'], 0)
+        self.restore()
+        self.engine.resume_interrupted = None
+        self.assertFalse(self.engine.step())
+        self.assertEqual(self.env['resumes'], 0)
 
     def test_manual_interrupt_is_never_resumed(self):
         self.env['state'] = state('interrupted')

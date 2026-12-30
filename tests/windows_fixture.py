@@ -5,6 +5,7 @@ from compression import zstd
 from pathlib import Path
 
 from codex_relay.authfile import write_auth
+from codex_relay.guard_queue import GuardQueue
 from codex_relay.store import Store, RelayPaths
 from tests.helpers import make_auth, write_rollout, write_state_db
 
@@ -15,6 +16,10 @@ def seed():
     paths = RelayPaths(Path(os.environ["CODEX_RELAY_HOME"]), Path(os.environ["CODEX_HOME"]))
     for root in (paths.relay_home, paths.codex_home):
         root.mkdir(parents=True, exist_ok=False)
+    queue = GuardQueue(paths.relay_home / "guard")
+    queue.change("queue", queue.read())
+    for i in range(2):
+        queue.join(["local", f"11111111-1111-4111-8111-11111111111{i}"])
     store = Store(paths)
     for i, alias in enumerate(["Studio", "Personal"]):
         auth = make_auth(f"acct-{i}", f"{alias.lower()}@example.com")

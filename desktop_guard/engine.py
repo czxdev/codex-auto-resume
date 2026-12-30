@@ -10,12 +10,15 @@ from .settings import DEFAULT_MESSAGE
 
 class Engine:
     def __init__(self, store, desktop_factory, reader, threshold=5, resume_remaining=10,
-                 limit_id='codex', max_resumes=0, clock=time.time, continuation=DEFAULT_MESSAGE):
+                 limit_id='codex', max_resumes=0, clock=time.time, continuation=DEFAULT_MESSAGE,
+                 resume_interrupted=None, queue_ready=None):
         self.store, self.desktop_factory, self.reader = store, desktop_factory, reader
         self.threshold, self.resume_remaining = threshold, resume_remaining
         self.limit_id, self.max_resumes, self.clock = limit_id, max_resumes, clock
         self.next_quota_check = 0
         self.continuation = continuation
+        self.resume_interrupted = resume_interrupted
+        self.queue_ready = queue_ready
 
     def quota(self):
         return quota(self.reader(), self.clock(), self.threshold, self.resume_remaining, self.limit_id)
@@ -59,7 +62,16 @@ class Engine:
                 if t.kind == 'connecting':
                     return self.update(t.reason)
                 paused = self.store.data.get('paused')
+                if self.resume_interrupted:
+                    if t.kind != 'interrupted' or identity(state) != self.resume_interrupted:
+                        return self.end('attention', '已确认的中断轮次或设置发生变化，请重新选择')
+                    if not paused:
+                        paused = {'turnId': t.turn_id, 'identity': self.resume_interrupted,
+                                  'cause': 'manual', 'at': self.clock()}
+                        self.store.save(paused=paused, phase='waiting')
                 if paused:
+                    if paused['cause'] == 'manual' and self.resume_interrupted != paused['identity']:
+                        return self.end('attention', '请重新确认已中断的轮次')
                     if paused.get('cause') == 'threshold':
                         receipt = self.store.data['attempts'].get('interrupt:' + paused['turnId'], {})
                         if receipt.get('status') != 'confirmed' or receipt.get('resultId') != paused['turnId']:
@@ -72,11 +84,13 @@ class Engine:
                         if self.clock() - paused['at'] > 120:
                             return self.end('attention', '等待两分钟后仍无法确认任务是否已暂停，请检查原会话')
                         return self.update('等待桌面端确认中断状态')
-                    expected = 'interrupted' if paused['cause'] == 'threshold' else 'quota_error'
+                    expected = 'interrupted' if paused['cause'] in ('threshold', 'manual') else 'quota_error'
                     if t.kind != expected:
                         return self.end('attention', '等待期间终止原因改变，不再自动续跑')
                     if self.max_resumes and self.store.data['resumeCount'] >= self.max_resumes:
                         return self.end('attention', '达到配置的累计续跑次数上限')
+                    if self.queue_ready and not self.queue_ready():
+                        return self.update('等待队列按顺序续跑', phase='waiting')
                     if self.clock() < self.next_quota_check:
                         return self.update('等待小时额度恢复；最多 60 秒重读额度，持续检查原聊天')
                     q = self.quota()
@@ -99,6 +113,7 @@ class Engine:
                                         graceUntil=self.clock() + 120,
                                         resumeCount=self.store.data['resumeCount'] + 1,
                                         reason='桌面端已确认续跑，继续监控原聊天')
+                        self.resume_interrupted = None
                         self.next_quota_check = 0
                         return True
                     except NotDispatched:

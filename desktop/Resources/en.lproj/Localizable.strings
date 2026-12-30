@@ -301,6 +301,7 @@
 "启动 codex resume 失败：{error}" = "Failed to start codex resume: {error}";
 "启动桌面 App 失败：{error}" = "Failed to start the desktop app: {error}";
 "启动登录…" = "Start sign-in…";
+"启动队列" = "Start queue";
 "启用自动接力" = "Enable auto relay";
 "启用自动续跑" = "Enable auto-continue";
 "命中" = "hit";
@@ -399,6 +400,7 @@
 "已重启 ChatGPT App（{ms} ms），app-server PID {pid}" = "Restarted the ChatGPT app ({ms} ms); app-server PID {pid}";
 "已重命名: {alias}" = "Renamed: {alias}";
 "已重新启动 ChatGPT App" = "ChatGPT App was restarted.";
+"并行" = "Parallel";
 "并重启 ChatGPT？" = "and restart ChatGPT?";
 "建议将 ~/.codex-relay 设为 0700" = "Set ~/.codex-relay to mode 0700";
 "开始" = "Start";
@@ -472,6 +474,7 @@
 "找不到可识别的 Codex App" = "Recognized Codex app not found";
 "找不到认证文件：{path}" = "Auth file not found: {path}";
 "把当前 auth.json 的最新 token 写回活动账号仓库" = "Write the latest token from auth.json back to the active account store";
+"拖动会话调整顺序。启动队列后，任务将依次继续。正在运行的任务不受影响。" = "Drag chats to reorder them. Start the queue to resume tasks one at a time. Running tasks continue as usual.";
 "指定的 Codex CLI 不存在或不是文件：{path}" = "The specified Codex CLI does not exist or is not a file: {path}";
 "指定的 Codex 数据目录不存在：{path}" = "The specified Codex data directory does not exist: {path}";
 "捕获失败" = "Capture failed";
@@ -700,6 +703,7 @@
 "目标账号：%@" = "Target account: %@";
 "目标额度" = "Target quota";
 "确认并继续" = "Confirm and continue";
+"移出队列" = "Remove from queue";
 "窗口 %d" = "Window %d";
 "立即分析" = "Analyze now";
 "立即刷新用量" = "Refresh usage now";
@@ -727,6 +731,7 @@
 "续跑失败：{error}" = "Continuation failed: {error}";
 "续跑提示词" = "Continuation prompt";
 "续跑文字不能为空，不能包含空字符" = "Continuation text must be nonempty and contain no NUL";
+"续跑模式" = "Resume mode";
 "续跑次数已用完，停止监控；没有中断当前工作" = "Configured continuation count reached; monitoring stopped without interrupting current work";
 "续跑目标聊天" = "Continuation target chat";
 "缓存" = "Cached";
@@ -900,6 +905,7 @@
 "重试" = "Retry";
 "错误" = "Error";
 "阈值和间隔必须是有限数字" = "Thresholds and interval must be finite numbers";
+"队列" = "Queue";
 "需要处理" = "Needs attention";
 "需要重新登录" = "Sign in again";
 "需重新登录" = "Sign-in required";
@@ -910,6 +916,7 @@
 "预计耗时" = "Estimated time";
 "额度" = "Quota";
 "额度仍然不足，请在 Codex 中查看使用限制" = "Quota is still unavailable. Check your usage limits in Codex.";
+"额度充足时，自动继续这个会话中已中断的任务吗？" = "Automatically resume the interrupted task in this chat when quota is available?";
 "额度同步" = "Quota sync";
 "额度同步失败：%@" = "Quota sync failed: %@";
 "额度响应不是可识别的数据" = "Unrecognized quota response";

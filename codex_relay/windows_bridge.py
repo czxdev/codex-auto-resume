@@ -65,10 +65,19 @@ def dispatch(data):
         else:
             path.unlink(missing_ok=True)
         return True
+    if op in ("guard", "guard-progress", "guard-queue"):
+        from .guard_cli import GuardQueue, default_state_dir
+        queue = GuardQueue(default_state_dir())
+        if op == "guard-queue":
+            if data.get("confirmed") is not True:
+                raise RelayError("Unconfirmed queue action")
+            return queue.change(data["action"], data["previous"], data.get("index"), data.get("target"))
+        snapshot = call("guard", "gui-snapshot") if op == "guard" else {"monitors": call("guard", "status")}
+        return dict(snapshot, queue=queue.read())
+    if op == "guard-check":
+        return call("guard", "--host", data["host"], "check", str(uuid.UUID(data["thread"])))
     if op == "guard-status":
         return call("guard", "status")
-    if op == "guard":
-        return call("guard", "gui-snapshot")
     if op == "guard-settings":
         from desktop_guard import settings
         from .guard_cli import default_state_dir
@@ -127,7 +136,11 @@ def dispatch(data):
     if data.get("confirmed") is True:
         thread = str(uuid.UUID(data["thread"])) if data.get("thread") else "none"
         if op in ("guard-start", "guard-stop") and thread != "none":
-            return call("guard", "--host", data["host"], "background" if op == "guard-start" else "stop", thread)
+            if op == "guard-stop":
+                return call("guard", "--host", data["host"], "stop", thread)
+            manual = data.get("interruptedIdentity")
+            return call("guard", "--host", data["host"], "background", thread,
+                        *(["--resume-interrupted", manual] if manual else []))
         if op == "restart":
             return call("restart", "--allow-chatgpt-restart", "--thread=" + thread)
         if op in ("folder", "docs"):

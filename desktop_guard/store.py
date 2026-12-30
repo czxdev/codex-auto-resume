@@ -50,7 +50,7 @@ def validate_record(data, thread_id, host_id):
             invalid()
     paused = data.get('paused')
     if paused is not None:
-        if (not isinstance(paused, dict) or paused.get('cause') not in ('threshold', 'quota_error') or
+        if (not isinstance(paused, dict) or paused.get('cause') not in ('threshold', 'quota_error', 'manual') or
                 any(not isinstance(paused.get(k), str) or not paused[k] for k in ('turnId', 'identity')) or
                 type(paused.get('at')) not in (int, float) or not math.isfinite(paused['at'])):
             invalid()

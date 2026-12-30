@@ -98,6 +98,44 @@ function guardList(){
  }).join("");
  return rows||t("暂无可显示的聊天");
 }
+let dragging=null;
+function queuePanel(){
+ const {mode,order,started}=guardData.queue, queued=mode==="queue";
+ const rows=order.map(([h,id],i)=>{
+  const s=guardData.threads.find(s=>s.hostId===h&&s.id===id);
+  const m=guardData.monitors.find(m=>m.hostId===h&&m.threadId===id);
+  const movable=!started||i>0;
+  return `<div class="row item" draggable="${movable}" data-position="${i}">
+   <div><b>${movable?"⠿ ":""}${i+1}. ${esc(s?.name||id)}</b><small>${esc(h==="local"?t("本机"):s?.hostName||h)} · ${esc(guardPhase(m?.displayPhase))}${m?.reason?" · "+esc(m.reason):""}</small></div>
+   <div class="action">${i>Number(started)?button("queue-up","↑",false,i):""}${movable&&i+1<order.length?button("queue-down","↓",false,i):""}
+   ${!m?.processAlive?button("queue-remove","移出队列",false,i):""}</div></div>`;
+ }).join("");
+ return `<div class="row"><h2>${t("续跑模式")}</h2><div class="action">${button("queue-parallel","并行",!queued)}${button("queue-serial","队列",queued)}</div></div>
+ ${queued?`<p>${t("拖动会话调整顺序。启动队列后，任务将依次继续。正在运行的任务不受影响。")}</p>${rows}
+ ${order.length&&!started?button("queue-start","启动队列",true):""}`:""}`;
+}
+async function changeQueue(action,index,target){
+ guardData.queue=await call("guard-queue",{action,index,target,previous:guardData.queue,confirmed:true});
+ $("#guard-queue").innerHTML=queuePanel();
+}
+document.addEventListener("dragstart",e=>{
+ const row=e.target.closest('[data-position][draggable=true]');
+ if(!row)return;
+ dragging=Number(row.dataset.position);
+ e.dataTransfer.setData("text/plain",String(dragging));
+});
+document.addEventListener("dragover",e=>{
+ if(dragging!==null&&e.target.closest('[data-position][draggable=true]'))e.preventDefault();
+});
+document.addEventListener("drop",e=>{
+ const row=e.target.closest('[data-position][draggable=true]');
+ if(dragging===null||!row)return;
+ e.preventDefault();
+ const from=dragging,to=Number(row.dataset.position);
+ dragging=null;
+ if(from!==to)run(()=>changeQueue("move",from,to));
+});
+document.addEventListener("dragend",()=>{dragging=null});
 function guard(){
  if(!guardData)return "";
  const g=guardData.settings;
@@ -107,6 +145,7 @@ function guard(){
  ${h.windows.map(w=>`<p>${w.windowDurationMins/60} h · ${t("剩余")} ${esc(w.remaining)}% · ${when(w.resetsAt)}</p>`).join("")}
  ${(h.forecast?.slots||[]).map(s=>`<small>${esc(t(s.label))} · ${when(s.start)}</small>`).join("")}</article>`).join("")}</div>
  ${guardData.warnings.map(w=>`<p class="warn">${esc(w)}</p>`).join("")}
+ <article id="guard-queue">${queuePanel()}</article>
  <article><form id="guard-settings"><div class="trio">${field("threshold","停止阈值（%）")}${field("resumeRemaining","恢复阈值（%）")}${field("interval","检查间隔（秒）")}</div>
  <label>${t("续跑提示词")}<textarea name="continuation" required>${esc(g.continuation)}</textarea></label>${submit("保存设置")}</form></article>
  <p>${t("退出 Relay 后，守护仍会在后台运行。停止守护会保留正在执行的任务。周额度仅供参考。")}</p>
@@ -202,6 +241,12 @@ document.addEventListener("click",e=>{
  if(op==="cancel-login"){window.cancelLogin?.("__WINDOW_KEY__",loginID);return}
  if(op==="cancel")return $("dialog").close();
  run(async()=>{
+  if(op.startsWith("queue-")){
+   const action=op==="queue-serial"?"queue":op.slice(6);
+   if(action===guardData.queue.mode)return;
+   if(action==="up"||action==="down")return changeQueue("move",+i,+i+(action==="up"?-1:1));
+   return changeQueue(action,+i)
+  }
   if(op==="folder"||op==="docs"){await call(op,{confirmed:true});return}
   if(op==="avatar"){
    const file=document.createElement("input");file.type="file";file.accept="image/*";
@@ -210,7 +255,10 @@ document.addEventListener("click",e=>{
   if(op==="reset")return avatar(accounts[i]);
   if(op==="guard-start"||op==="guard-stop"){
    const s=(op==="guard-start"?guardData.threads:guardData.monitors)[i];
-   dialog(op,i,btn.textContent,`<p>${esc(s.hostName||s.hostId)} · ${esc(s.name||s.threadId)}</p><p>${esc(s.id||s.threadId)}</p>
+   const info=op==="guard-start"?await call("guard-check",{host:s.hostId,thread:s.id}):null;
+   const manual=info?.interruptedIdentity;
+   dialog(op,i,btn.textContent,`${manual?`<input type="hidden" name="manual" value="${esc(manual)}"><p class="warn">${t("额度充足时，自动继续这个会话中已中断的任务吗？")}</p>`:""}
+   <p>${esc(s.hostId==="local"?t("本机"):s.hostName||s.hostId)} · ${esc(s.name||s.threadId||s.id)}</p>
    <p>${t("退出 Relay 后，守护仍会在后台运行。停止守护会保留正在执行的任务。周额度仅供参考。")}</p>`,btn.textContent);return
   }
   if(op==="restart"){$("dialog").close();dialog(op,i,btn.textContent,threadPicker(threads.some(s=>s.id===i)?i:threads[0]?.id||""),"我确认现在退出并重启 ChatGPT");return}
@@ -261,7 +309,7 @@ document.addEventListener("submit",e=>{
   }
   if(op==="guard-start"||op==="guard-stop"){
    const s=(op==="guard-start"?guardData.threads:guardData.monitors)[i];
-   $("dialog").close();await call(op,{host:s.hostId,thread:s.threadId||s.id,confirmed:true});
+   $("dialog").close();await call(op,{host:s.hostId,thread:s.threadId||s.id,interruptedIdentity:d.get("manual"),confirmed:true});
    guardData=await call("guard");render();return t("操作完成")
   }
   if(op==="prefs"){prefs=await call("prefs",Object.fromEntries(d));render();return}
@@ -282,9 +330,9 @@ document.addEventListener("submit",e=>{
 setInterval(async()=>{
  if(busy||$("dialog").open||page!=="guard"||$("form:focus-within")||$("#guard-query:focus"))return;
  try{
-  const data=await call("guard-status");
-  if(page==="guard"&&!busy&&!$("dialog").open&&!$("form:focus-within")&&!$("#guard-query:focus")&&!$("#guard-settings").dataset.dirty&&JSON.stringify(guardData.monitors)!==JSON.stringify(data)){
-   guardData.monitors=data;
+  const data=await call("guard-progress");
+  if(dragging===null&&page==="guard"&&!busy&&!$("dialog").open&&!$("form:focus-within")&&!$("#guard-query:focus")&&!$("#guard-settings").dataset.dirty&&(JSON.stringify(guardData.monitors)!==JSON.stringify(data.monitors)||JSON.stringify(guardData.queue)!==JSON.stringify(data.queue))){
+   Object.assign(guardData,data);
    render()
   }
  }catch(e){notice(e.message,true)}

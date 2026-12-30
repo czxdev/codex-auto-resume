@@ -15,7 +15,8 @@ from concurrent.futures import ThreadPoolExecutor
 
 from desktop_guard.desktop import Desktop, check_version
 from desktop_guard.engine import Engine
-from desktop_guard.policy import task, quota
+from desktop_guard.policy import task, quota, identity
+from .guard_queue import GuardQueue
 from desktop_guard.rpc import ReadOnlyServer
 from desktop_guard.remote import hosts, selected_host, RemoteReadOnlyServer, daemon_version, connection_key
 from desktop_guard.remote_control import LocalController, RemoteController
@@ -165,6 +166,7 @@ def check(args, thread_id):
             raise RuntimeError('返回了不匹配的聊天，停止读取')
         t = task(state, args.host)
     return {'threadId': thread_id, 'hostId': args.host, 'kind': t.kind, 'turnId': t.turn_id, 'reason': t.reason,
+            'interruptedIdentity': identity(state) if t.kind == 'interrupted' else None,
             'connectionKey': state.get('remoteConnectionKey'),
             'canMonitor': t.kind in ('running', 'quota_error', 'goal_wait')}
 
@@ -221,6 +223,9 @@ def watch(args):
     signal.signal(signal.SIGINT, cancel)
     try:
         store.begin(getattr(args, 'requested_at_ns', REQUEST_TIME_NS))
+        queue = GuardQueue(args.state_dir)
+        key = [args.host, args.thread_id]
+        queued = queue.join(key)
         factory = lambda: desktop(args)
         if args.host != 'local':
             client = RemoteController(selected_host(args.home, args.host),
@@ -231,7 +236,9 @@ def watch(args):
             factory = lambda: client
         engine = Engine(store, factory,
                         lambda: read_quota(args), args.threshold, args.resume_remaining,
-                        args.limit_id, args.max_resumes, continuation=getattr(args, 'continuation', settings.DEFAULT_MESSAGE))
+                        args.limit_id, args.max_resumes, resume_interrupted=args.resume_interrupted,
+                        queue_ready=(lambda: queue.ready(key)) if queued else None,
+                        continuation=getattr(args, 'continuation', settings.DEFAULT_MESSAGE))
         store.save(startupToken=getattr(args, 'startup_token', None), configuration={
             'threshold': args.threshold, 'resumeRemaining': args.resume_remaining, 'interval': args.interval,
             'continuation': getattr(args, 'continuation', settings.DEFAULT_MESSAGE)})
@@ -256,6 +263,8 @@ def watch(args):
                 print(f'[{stamp()}] {json.dumps(result, ensure_ascii=False)}', flush=True)
                 previous = result
             if not active:
+                if queued and store.data['phase'] == 'finished':
+                    queue.finish(key)
                 break
             # 1-second local cancellation checks; no network or model requests here.
             deadline = time.monotonic() + args.interval
@@ -343,7 +352,7 @@ def can_enroll(eligibility, record):
     paused = record.get('paused')
     if record.get('phase') != 'waiting' or not isinstance(paused, dict) or not paused.get('turnId'):
         return False
-    if kind not in ('interrupted', 'connecting'):
+    if paused.get('cause') == 'manual' or kind not in ('interrupted', 'connecting'):
         return False
     turn = eligibility.get('turnId')
     return turn == paused['turnId'] or (kind == 'connecting' and not turn)
@@ -392,7 +401,11 @@ def _background_locked(args, eligibility=None):
     if eligibility is None:
         eligibility = check(args, args.thread_id)
     store = Store(args.state_dir, args.thread_id, args.host)
-    if not can_enroll(eligibility, store.data):
+    manual = getattr(args, 'resume_interrupted', None)
+    if manual:
+        if eligibility.get('kind') != 'interrupted' or manual != eligibility.get('interruptedIdentity'):
+            raise RuntimeError('已确认的中断轮次或设置发生变化，请重新选择')
+    elif not can_enroll(eligibility, store.data):
         raise RuntimeError(eligibility['reason'])
     if running(args.state_dir, args.thread_id, args.host):
         raise RuntimeError('该聊天已有监控进程；请先停止后重新启动以应用设置')
@@ -406,6 +419,8 @@ def _background_locked(args, eligibility=None):
                '--startup-token', startup_token]
     if args.host != 'local':
         command += ['--connection-key', eligibility['connectionKey']]
+    if manual:
+        command += ['--resume-interrupted', manual]
     config_dir = args.state_dir / 'configurations'
     config_path = config_dir / (startup_token + '.json')
     settings.write(config_path, {'threshold': args.threshold, 'resumeRemaining': args.resume_remaining,
@@ -557,6 +572,7 @@ def parser():
         w = sub.add_parser(name)
         if name != 'interactive':
             w.add_argument('thread_id', type=uuid_arg)
+        w.add_argument('--resume-interrupted', metavar='IDENTITY', help='确认续跑 check 返回的 interruptedIdentity')
         w.add_argument('--threshold', type=float, default=None)
         w.add_argument('--resume-remaining', type=float, default=None)
         w.add_argument('--interval', type=float, default=None)

@@ -175,6 +175,11 @@ class DesktopRegressionTests(unittest.TestCase):
         config = dict(threshold=4, resumeRemaining=9, interval=2.5, continuation="继续测试")
         self.assertEqual(dispatch(dict(op="guard-settings", settings=config)), config)
         self.assertEqual(dispatch(dict(op="guard-status")), [])
+        with patch("codex_relay.windows_bridge.invoke", return_value={}) as invoke:
+            dispatch(dict(op="guard-start", host="local", thread=THREAD, confirmed=True,
+                          interruptedIdentity="selected"))
+            self.assertEqual(invoke.call_args.args[1][-4:],
+                             ["background", THREAD, "--resume-interrupted", "selected"])
         with self.assertRaises(RelayError):
             dispatch(dict(op="guard-start", host="local", thread=THREAD))
         write_auth(self.paths.auth_path, make_auth("one"))
