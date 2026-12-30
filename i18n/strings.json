@@ -1553,11 +1553,11 @@
     "zh-Hans": "找不到可识别的 Codex App",
     "zh-Hant": "找不到可識別的 Codex App"
   },
-  "拖动会话调整顺序。启动队列后，任务将依次继续。正在运行的任务不受影响。": {
-    "en": "Drag chats to reorder them. Start the queue to resume tasks one at a time. Running tasks continue as usual.",
-    "ja": "チャットをドラッグして順番を変更できます。キューを開始するとタスクが順に再開します。実行中のタスクには影響しません。",
-    "zh-Hans": "拖动会话调整顺序。启动队列后，任务将依次继续。正在运行的任务不受影响。",
-    "zh-Hant": "拖曳會話調整順序。啟動佇列後，工作會依序繼續。執行中的工作不受影響。"
+  "拖动会话排序。启动队列后，上一个任务结束才会继续下一个。正在运行的任务不受影响。": {
+    "en": "Drag chats to reorder them. Once the queue starts, each task waits for the previous one to finish. Running tasks continue as usual.",
+    "ja": "チャットをドラッグして並べ替えます。キューを開始すると、前のタスクが終了してから次のタスクが再開します。実行中のタスクには影響しません。",
+    "zh-Hans": "拖动会话排序。启动队列后，上一个任务结束才会继续下一个。正在运行的任务不受影响。",
+    "zh-Hant": "拖曳會話排序。啟動佇列後，上一項工作結束才會繼續下一項。執行中的工作不受影響。"
   },
   "捕获失败": {
     "en": "Capture failed",
@@ -2285,11 +2285,11 @@
     "zh-Hans": "确认并继续",
     "zh-Hant": "確認並繼續"
   },
-  "额度充足时，自动继续这个会话中已中断的任务吗？": {
-    "en": "Automatically resume the interrupted task in this chat when quota is available?",
-    "ja": "利用枠に余裕があるときに、このチャットで中断したタスクを自動的に再開しますか？",
-    "zh-Hans": "额度充足时，自动继续这个会话中已中断的任务吗？",
-    "zh-Hant": "額度充足時，要自動繼續這個會話中已中斷的工作嗎？"
+  "是否在额度充足时自动继续这项已中断的任务？": {
+    "en": "Resume this interrupted task automatically when quota is available?",
+    "ja": "利用枠に余裕があるときに、中断したタスクを自動的に再開しますか？",
+    "zh-Hans": "是否在额度充足时自动继续这项已中断的任务？",
+    "zh-Hant": "是否在額度充足時自動繼續這項已中斷的工作？"
   },
   "移出队列": {
     "en": "Remove from queue",
