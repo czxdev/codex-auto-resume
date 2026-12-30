@@ -71,7 +71,10 @@ def dispatch(data):
         if op == "guard-queue":
             if data.get("confirmed") is not True:
                 raise RelayError("Unconfirmed queue action")
-            return queue.change(data["action"], data["previous"], data.get("index"), data.get("target"))
+            try:
+                return queue.change(data["action"], data["previous"], data.get("index"), data.get("target"))
+            except ValueError as exc:
+                raise RelayError(Translator(lang).external(exc)) from exc
         snapshot = call("guard", "gui-snapshot") if op == "guard" else {"monitors": call("guard", "status")}
         return dict(snapshot, queue=queue.read())
     if op == "guard-check":

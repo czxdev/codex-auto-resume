@@ -145,6 +145,7 @@
 "任务已恢复，正在更新会话" = "Task resumed. Updating the chat.";
 "任务已暂停，正在等待额度恢复" = "Task paused. Waiting for quota to reset.";
 "任务恢复后会话已变化，请在 Codex 中查看进度" = "The chat changed after the task resumed. Check its progress in Codex.";
+"任务或设置已变化，请重新选择会话" = "The task or its settings changed. Select the chat again.";
 "会备份 auth.json 和 state，再写入目标凭据。" = "auth.json and state are backed up before writing the target credentials.";
 "会话" = "Sessions";
 "会话 ID" = "Session ID";
@@ -222,6 +223,7 @@
 "切换完成" = "Switch complete";
 "切换并恢复" = "Switch and restore";
 "切换期间不要操作 ChatGPT。" = "Do not interact with ChatGPT during the switch.";
+"切换模式前，请先停止所有守护并清空队列" = "Stop monitoring all chats and clear the queue before switching modes.";
 "切换策略" = "Switch strategy";
 "切换账号" = "Switch account";
 "切换账号…" = "Switch account…";
@@ -506,6 +508,7 @@
 "无法启动 codex-relay：%@" = "Could not start codex-relay: %@";
 "无法打开图形界面（无桌面环境或缺少显示服务）：%@" = "Cannot open the graphical interface (no desktop environment or display service): %@";
 "无法执行命令：{command}（{error}）" = "Cannot execute the command: {command} ({error})";
+"无法更新队列，请刷新后重试" = "Could not update the queue. Refresh and try again.";
 "无法确认任务状态，请在 Codex 中重新打开会话" = "Could not check the task status. Reopen the chat in Codex.";
 "无法获取任务进度，请检查网络和登录状态" = "Could not check task progress. Check your connection and make sure you are signed in.";
 "无法解析 codex-relay 输出：%@" = "Could not parse codex-relay output: %@";
@@ -635,6 +638,7 @@
 "正在打开 ChatGPT" = "Opening ChatGPT";
 "正在执行" = "Running";
 "正在执行，小时额度高于暂停阈值" = "Running; hourly quota is above the pause threshold";
+"正在排队，等待继续" = "Queued to resume";
 "正在暂停" = "Pausing";
 "正在等待桌面界面就绪" = "Waiting for the desktop UI";
 "正在读取缓存与推理数据…" = "Reading cache and reasoning data…";
@@ -805,8 +809,10 @@
 "该账号需要重新登录" = "This account needs to sign in again";
 "语言" = "Language";
 "请使用纯 CLI：codex-relay status / list / sessions / usage / switch" = "Use the CLI instead: codex-relay status / list / sessions / usage / switch";
+"请先停止守护，再将会话移出队列" = "Stop monitoring this chat before removing it from the queue.";
 "请先在 ChatGPT/Codex 中登录，或添加账号。" = "Sign in to ChatGPT/Codex first, or add an account.";
 "请先在 Codex 中打开目标聊天；开始后会检查原轮次、模型、目录和权限。" = "Open the target chat in Codex first. The guard checks its turn, model, directory and permissions.";
+"请再次确认是否继续已中断的任务" = "Confirm that you want to resume the interrupted task.";
 "请在 Codex 中确认任务是否已恢复" = "Check Codex to see if the task resumed.";
 "请在 Codex 中确认任务是否已暂停" = "Check Codex to see if the task paused.";
 "请提供账号别名" = "Please provide an account alias";
@@ -906,6 +912,8 @@
 "错误" = "Error";
 "阈值和间隔必须是有限数字" = "Thresholds and interval must be finite numbers";
 "队列" = "Queue";
+"队列启动后，第一项不能移动" = "The first chat stays in place once the queue starts.";
+"队列已变化，请刷新后重试" = "The queue has changed. Refresh and try again.";
 "需要处理" = "Needs attention";
 "需要重新登录" = "Sign in again";
 "需重新登录" = "Sign-in required";

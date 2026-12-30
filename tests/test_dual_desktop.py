@@ -175,6 +175,8 @@ class DesktopRegressionTests(unittest.TestCase):
         config = dict(threshold=4, resumeRemaining=9, interval=2.5, continuation="继续测试")
         self.assertEqual(dispatch(dict(op="guard-settings", settings=config)), config)
         self.assertEqual(dispatch(dict(op="guard-status")), [])
+        with self.assertRaisesRegex(RelayError, "The queue has changed"):
+            dispatch(dict(op="guard-queue", lang="en", confirmed=True, action="start", previous={}))
         with patch("codex_relay.windows_bridge.invoke", return_value={}) as invoke:
             dispatch(dict(op="guard-start", host="local", thread=THREAD, confirmed=True,
                           interruptedIdentity="selected"))

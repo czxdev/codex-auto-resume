@@ -149,7 +149,7 @@ def identity(state):
 
 
 def interrupted_identity(state):
-    # SSH preflight lacks the live settings returned only after subscription.
-    if state.get('hostId') != 'local':
+    # Only daemon snapshots acquire the live settings after subscription.
+    if 'remoteBinding' in state:
         return identity(dict(state, latestThreadSettings=None))
     return identity(state)

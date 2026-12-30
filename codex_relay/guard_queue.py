@@ -49,21 +49,21 @@ class GuardQueue:
             order = state['order']
             if action in ('parallel', 'queue'):
                 if order or any(m['processAlive'] for m in statuses(self.root)):
-                    raise ValueError('请先停止守护并清空队列')
+                    raise ValueError('切换模式前，请先停止所有守护并清空队列')
                 state['mode'] = action
             elif action == 'start' and order:
                 state['started'] = True
             elif action == 'move' and 0 <= index < len(order) and 0 <= target < len(order):
                 if state['started'] and min(index, target) == 0:
-                    raise ValueError('队首已锁定')
+                    raise ValueError('队列启动后，第一项不能移动')
                 order.insert(target, order.pop(index))
             elif action == 'remove' and 0 <= index < len(order):
                 host, thread = order[index]
                 if running(self.root, thread, host):
-                    raise ValueError('请先停止该会话的守护')
+                    raise ValueError('请先停止守护，再将会话移出队列')
                 order.pop(index)
                 if index == 0:
                     state['started'] = False
             else:
-                raise ValueError('无效的队列操作')
+                raise ValueError('无法更新队列，请刷新后重试')
         return state

@@ -146,10 +146,10 @@ function guard(){
  ${(h.forecast?.slots||[]).map(s=>`<small>${esc(t(s.label))} · ${when(s.start)}</small>`).join("")}</article>`).join("")}</div>
  ${guardData.warnings.map(w=>`<p class="warn">${esc(w)}</p>`).join("")}
  <article id="guard-queue">${queuePanel()}</article>
+ ${guardData.monitors.map((m,i)=>host&&m.hostId!==host?"":`<article class="row"><div><b>${esc(m.hostId==="local"?t("本机"):m.hostId)} · ${esc(guardPhase(m.displayPhase))}</b><p>${esc(m.threadId)} · ${esc(m.reason)}</p></div>${m.monitoring?button("guard-stop","停止守护",false,i):""}</article>`).join("")}
  <article><form id="guard-settings"><div class="trio">${field("threshold","停止阈值（%）")}${field("resumeRemaining","恢复阈值（%）")}${field("interval","检查间隔（秒）")}</div>
  <label>${t("额度用尽后继续任务时使用的提示词")}<textarea name="continuation" required>${esc(g.continuation)}</textarea></label>${submit("保存设置")}</form></article>
  <p>${t("退出 Relay 后，守护仍会在后台运行。停止守护会保留正在执行的任务。周额度仅供参考。")}</p>
- ${guardData.monitors.map((m,i)=>host&&m.hostId!==host?"":`<article class="row"><div><b>${esc(m.hostId==="local"?t("本机"):m.hostId)} · ${esc(guardPhase(m.displayPhase))}</b><p>${esc(m.threadId)} · ${esc(m.reason)}</p></div>${m.monitoring?button("guard-stop","停止守护",false,i):""}</article>`).join("")}
  <div class="duo">${select("host","主机",[["",t("所有主机")],...guardData.hosts.map(h=>[h.id,h.id==="local"?t("本机"):h.name])],host)}
  <label>${t("会话")}<input id="guard-query" value="${esc(guardQuery)}" placeholder="${t("搜索标题、目录、ID")}"></label></div>
  <article id="guard-list">${guardList()}</article>`;

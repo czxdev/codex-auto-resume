@@ -404,7 +404,7 @@ def _background_locked(args, eligibility=None):
     manual = getattr(args, 'resume_interrupted', None)
     if manual:
         if eligibility.get('kind') != 'interrupted' or manual != eligibility.get('interruptedIdentity'):
-            raise RuntimeError('已确认的中断轮次或设置发生变化，请重新选择')
+            raise RuntimeError('任务或设置已变化，请重新选择会话')
     elif not can_enroll(eligibility, store.data):
         raise RuntimeError(eligibility['reason'])
     if running(args.state_dir, args.thread_id, args.host):

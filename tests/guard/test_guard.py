@@ -13,7 +13,7 @@ import unittest
 from desktop_guard.desktop import Desktop, AppError, NotDispatched
 from desktop_guard.engine import Engine
 from codex_relay.guard_queue import GuardQueue
-from desktop_guard.policy import quota, task, identity
+from desktop_guard.policy import quota, task, identity, interrupted_identity
 from desktop_guard.store import Store, statuses
 
 from tests.guard.fixture import THREAD, state
@@ -485,6 +485,16 @@ class PolicyTests(unittest.TestCase):
 
     def test_pause_status_change_does_not_change_work_identity(self):
         self.assertEqual(identity(state()), identity(state('interrupted')))
+
+    def test_interrupted_identity_ignores_subscription_only_thread_settings(self):
+        # Preflight snapshots have latestThreadSettings=None; watch snapshots
+        # populate it after subscribing. Both must confirm the same turn.
+        plain = dict(state('interrupted'), remoteBinding={'sessionId': THREAD})
+        subscribed = dict(plain, latestThreadSettings={'approvalPolicy': 'on-request'})
+        self.assertEqual(interrupted_identity(plain), interrupted_identity(subscribed))
+        self.assertNotEqual(identity(plain), identity(subscribed))
+        del plain['remoteBinding'], subscribed['remoteBinding']
+        self.assertNotEqual(interrupted_identity(plain), interrupted_identity(subscribed))
 
 
 class TransportTests(unittest.TestCase):
