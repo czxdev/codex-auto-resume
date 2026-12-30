@@ -44,9 +44,18 @@
 - Fedora：`sudo dnf install -y gtk3 webkit2gtk4.1 xdg-utils`
 - Arch Linux：`sudo pacman -S --needed gtk3 webkit2gtk-4.1 xdg-utils`
 
-解压安装包，在该目录打开终端并运行 `sh install.sh`。安装包已包含 Python。安装后运行 `~/.local/bin/codex-relay-gui`，支持 Wayland 和 X11。关闭窗口会停止自动接力，独立守护仍在后台运行。已在 Ubuntu 24.04 验证；二进制按 Ubuntu 24.04 的 glibc 构建，较旧发行版可能无法运行。
+解压安装包，在该目录打开终端并运行：
+
+| 使用场景 | 安装命令 |
+| --- | --- |
+| 常规安装 | `sh install.sh` |
+| 同时配置 ChatGPT 本机会话守护 | `sh install.sh --chatgpt-share` |
+
+安装包已包含 Python。安装后运行 `~/.local/bin/codex-relay-gui`，支持 Wayland 和 X11。关闭窗口会停止自动接力，独立守护仍在后台运行。已在 Ubuntu 24.04 验证；二进制按 Ubuntu 24.04 的 glibc 构建，较旧发行版可能无法运行。
 
 使用[官方安装脚本](https://chatgpt.com/codex/install.sh)安装独立的 Codex CLI。仅使用 CLI 时，可以查看会话、查询额度和切换账号，切换时请取消勾选「重启并恢复」。
+
+**在 ChatGPT 中使用本机额度守护**，请先完全退出 ChatGPT，在解压目录运行 `sh install.sh --chatgpt-share`。这条命令会同时安装 Relay、`chatgpt-share` 和 `chatgpt-share.desktop`。以后从应用菜单打开 **ChatGPT (Shared Codex)**。启动器先启动外部 Codex app-server，再让 ChatGPT 和 Relay 共用它。打开目标会话后，在 Relay 的「额度守护」中选择该会话。[配置说明](docs/PLATFORMS.md#linux)
 
 ## 第一次使用
 
@@ -138,7 +147,18 @@ Install GTK 3, WebKitGTK 4.1 and xdg-utils using the command for your distributi
 | Fedora | `sudo dnf install gtk3 webkit2gtk4.1 xdg-utils` |
 | Arch Linux | `sudo pacman -S --needed gtk3 webkit2gtk-4.1 xdg-utils` |
 
-Extract the ZIP archive, open a terminal in the extracted folder and run `sh install.sh`. The package includes Python. Supports Wayland and X11. Verified on Ubuntu 24.04; built against Ubuntu 24.04 glibc, so older distributions may not run it. The interface supports English, 简体中文, 繁體中文 and 日本語. Credentials are stored locally without additional encryption. Desktop integration depends on the installed Codex version.
+Extract the ZIP archive and open a terminal in the extracted folder, then run one of these commands:
+
+| Use case | Command |
+| --- | --- |
+| Routine install | `sh install.sh` |
+| Also set up ChatGPT local sessions | `sh install.sh --chatgpt-share` |
+
+Launch the app with `~/.local/bin/codex-relay-gui`. The package includes Python. Supports Wayland and X11. Verified on Ubuntu 24.04; built against Ubuntu 24.04 glibc, so older distributions may not run it. The interface supports English, 简体中文, 繁體中文 and 日本語. Credentials are stored locally without additional encryption. Desktop integration depends on the installed Codex version.
+
+#### ChatGPT local sessions
+
+To use ChatGPT with local Quota Guard, quit ChatGPT completely, then run `sh install.sh --chatgpt-share` in the extracted folder. After installing, reopen ChatGPT from the application menu by choosing **ChatGPT (Shared Codex)** — do not launch ChatGPT directly. The `chatgpt-share` launcher starts a standalone Codex app-server first, then connects ChatGPT to the same service so ChatGPT and Relay share local sessions. Open the target session in ChatGPT, then select it in Relay's **Quota Guard**. See [docs/PLATFORMS.md](docs/PLATFORMS.md#linux) for details.
 
 ---
 

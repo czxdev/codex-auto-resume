@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import os
+import socket
 import subprocess
 import sys
 import tempfile
@@ -15,6 +16,26 @@ from codex_relay.util import RelayError
 
 
 class PlatformTests(unittest.TestCase):
+    @unittest.skipUnless(sys.platform.startswith("linux"), "Linux desktop")
+    def test_chatgpt_share_starts_daemon_before_chatgpt(self):
+        launcher = Path(__file__).resolve().parents[1] / "linux/chatgpt-share"
+        with tempfile.TemporaryDirectory() as tmp, socket.socket(socket.AF_UNIX) as server:
+            home = Path(tmp)
+            cli = home / ".local/bin/codex"
+            cli.parent.mkdir(parents=True)
+            cli.write_text('#!/bin/sh\necho "$@"\n')
+            app = home / "ChatGPT Test"
+            app.write_text('#!/bin/sh\necho "$CODEX_APP_SERVER_USE_LOCAL_DAEMON" "$CODEX_APP_SERVER_WS_URL" "$1"\n')
+            for path in (cli, app):
+                path.chmod(0o755)
+            endpoint = home / ".codex/app-server-control/app-server-control.sock"
+            endpoint.parent.mkdir(parents=True)
+            server.bind(str(endpoint))
+            result = subprocess.run([launcher, "test argument"], capture_output=True, text=True, check=True,
+                                    env={"HOME": tmp, "CHATGPT_BIN": str(app), "PATH": "/usr/bin:/bin"})
+            self.assertEqual(result.stdout.splitlines(),
+                             ["app-server daemon start", f"1 ws+unix://localhost{endpoint}:/rpc test argument"])
+
     @unittest.skipUnless(sys.platform.startswith("linux"), "Linux desktop")
     def test_linux_official_installer_layout_without_desktop(self):
         from codex_relay.guard_cli import default_app

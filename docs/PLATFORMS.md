@@ -28,7 +28,21 @@ Codex Relay 0.6.2 提供两个桌面包，共用账号、切号、会话、续�
 - Fedora：`sudo dnf install -y gtk3 webkit2gtk4.1 xdg-utils`
 - Arch Linux：`sudo pacman -S --needed gtk3 webkit2gtk-4.1 xdg-utils`
 
-解压安装包，在该目录打开终端并运行 `sh install.sh`。启动器安装到 `~/.local/bin`，程序文件保存在 `~/.local/share/codex-relay`，安装包已包含 Python。支持 Wayland 和 X11。关闭窗口后，自动接力随程序退出，独立守护继续运行。已在 Ubuntu 24.04 验证；二进制按 Ubuntu 24.04 的 glibc 构建，较旧发行版可能无法运行。
+解压安装包，在该目录打开终端并运行：
+
+| 使用场景 | 安装命令 |
+| --- | --- |
+| 常规安装 | `sh install.sh` |
+| 同时配置 ChatGPT 本机会话守护 | `sh install.sh --chatgpt-share` |
+
+启动器安装到 `~/.local/bin`，程序文件保存在 `~/.local/share/codex-relay`，安装包已包含 Python。支持 Wayland 和 X11。关闭窗口后，自动接力随程序退出，独立守护继续运行。已在 Ubuntu 24.04 验证；二进制按 Ubuntu 24.04 的 glibc 构建，较旧发行版可能无法运行。
+
+### 让 ChatGPT 和 Relay 共用 Codex app-server
+
+1. 安装独立的 [Codex CLI](https://chatgpt.com/codex/install.sh)，确认能运行 `codex --version` 和 `chatgpt`，然后完全退出 ChatGPT。
+2. 在 Linux 发布包目录运行 `sh install.sh --chatgpt-share`。安装程序会将 `chatgpt-share` 放入 `~/.local/bin`，并在 `~/.local/share/applications` 创建 `chatgpt-share.desktop`。如果设置了 `XDG_DATA_HOME`，桌面入口位于该目录下的 `applications`。
+3. 从应用菜单选择 **ChatGPT (Shared Codex)**，或运行 `~/.local/bin/chatgpt-share`。启动器先运行 `codex app-server daemon start`，再将 ChatGPT 连接到同一服务。若 ChatGPT 的命令名不同，请在启动器中将 `CHATGPT_BIN` 设为可执行文件的绝对路径。
+4. 在 ChatGPT 中打开目标会话，再在 Relay 的「额度守护」中选择本机和对应会话。每次重新打开 ChatGPT 时都使用此入口。
 
 ## 自动化的边界
 

@@ -1,7 +1,7 @@
 ## Codex Relay
 
 - 新增 Linux x64 桌面包，支持 Wayland 和 X11。
-
+- 使用本机额度守护时，运行 `sh install.sh --chatgpt-share`，退出 ChatGPT 后从 **ChatGPT (Shared Codex)** 入口启动，共用外部 Codex app-server。
 - 手动切号直接写入保存的凭据，不再联网校验、检查额度、检测运行任务或要求额外勾选重启许可。
 - macOS 按普通版安装路径和 PID 操作，隔离 Codex API Runtime 与 `.codex-api`，不停止共享 daemon。
 - 恢复聊天失败仍保留新账号。自动接力按阈值触发，按缓存用量或列表顺序选号，不再预检目标。
