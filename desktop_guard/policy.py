@@ -146,3 +146,10 @@ def identity(state):
     data['turnId'] = turn.get('turnId')
     data['params'] = turn.get('params')
     return hashlib.sha256(json.dumps(data, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+
+
+def interrupted_identity(state):
+    # SSH preflight lacks the live settings returned only after subscription.
+    if state.get('hostId') != 'local':
+        return identity(dict(state, latestThreadSettings=None))
+    return identity(state)

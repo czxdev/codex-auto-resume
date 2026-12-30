@@ -15,7 +15,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 from desktop_guard.desktop import Desktop, check_version
 from desktop_guard.engine import Engine
-from desktop_guard.policy import task, quota, identity
+from desktop_guard.policy import task, quota, interrupted_identity
 from .guard_queue import GuardQueue
 from desktop_guard.rpc import ReadOnlyServer
 from desktop_guard.remote import hosts, selected_host, RemoteReadOnlyServer, daemon_version, connection_key
@@ -166,7 +166,7 @@ def check(args, thread_id):
             raise RuntimeError('返回了不匹配的聊天，停止读取')
         t = task(state, args.host)
     return {'threadId': thread_id, 'hostId': args.host, 'kind': t.kind, 'turnId': t.turn_id, 'reason': t.reason,
-            'interruptedIdentity': identity(state) if t.kind == 'interrupted' else None,
+            'interruptedIdentity': interrupted_identity(state) if t.kind == 'interrupted' else None,
             'connectionKey': state.get('remoteConnectionKey'),
             'canMonitor': t.kind in ('running', 'quota_error', 'goal_wait')}
 

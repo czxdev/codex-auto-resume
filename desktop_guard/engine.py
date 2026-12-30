@@ -3,7 +3,7 @@ import time
 import uuid
 
 from .desktop import AppError, ConnectionUnavailable, NotDispatched
-from .policy import task, quota, identity
+from .policy import task, quota, identity, interrupted_identity
 from .diagnostics import diagnostic
 from .settings import DEFAULT_MESSAGE
 
@@ -63,14 +63,14 @@ class Engine:
                     return self.update(t.reason)
                 paused = self.store.data.get('paused')
                 if self.resume_interrupted:
-                    if t.kind != 'interrupted' or identity(state) != self.resume_interrupted:
+                    if t.kind != 'interrupted' or interrupted_identity(state) != self.resume_interrupted:
                         return self.end('attention', '已确认的中断轮次或设置发生变化，请重新选择')
                     if not paused:
-                        paused = {'turnId': t.turn_id, 'identity': self.resume_interrupted,
+                        paused = {'turnId': t.turn_id, 'identity': identity(state),
                                   'cause': 'manual', 'at': self.clock()}
                         self.store.save(paused=paused, phase='waiting')
                 if paused:
-                    if paused['cause'] == 'manual' and self.resume_interrupted != paused['identity']:
+                    if paused['cause'] == 'manual' and not self.resume_interrupted:
                         return self.end('attention', '请重新确认已中断的轮次')
                     if paused.get('cause') == 'threshold':
                         receipt = self.store.data['attempts'].get('interrupt:' + paused['turnId'], {})
@@ -99,7 +99,7 @@ class Engine:
                         self.next_quota_check = min(q.next_check, self.clock() + 60) if q.known else self.clock() + 60
                         return self.update(q.reason, phase='waiting', nextQuotaCheck=self.next_quota_check)
                     baseline = paused['identity']
-                    message_id = str(uuid.uuid4())
+                    message_id = None if expected == 'interrupted' else str(uuid.uuid4())
                     key = self.store.claim('resume', t.turn_id, message_id)
                     try:
                         result = app.resume(tid, message_id,

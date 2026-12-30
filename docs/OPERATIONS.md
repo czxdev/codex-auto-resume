@@ -35,6 +35,10 @@ RELAY="/Applications/Codex Relay.app/Contents/Resources/codex-relay"
 
 自动切号切换的是本机认证，不会替换 SSH 主机上的账号；远程原聊天使用额度守护。
 
+## 从命令行继续已中断的会话
+
+运行 `codex-relay guard check <会话ID>`，核对主机、会话和任务状态。确认后，将结果中的 `interruptedIdentity` 传给 `codex-relay guard background <会话ID> --resume-interrupted <interruptedIdentity>`。对于 SSH 会话，两条命令都要在 `guard` 后加上 `--host <主机ID>`。此次确认只适用于当前中断的任务。
+
 ## 自动接力设置
 
 `~/.codex-relay/auto.json` 的主要字段：

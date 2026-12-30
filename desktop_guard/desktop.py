@@ -18,6 +18,13 @@ MAX_FRAME = 32 * 1024 * 1024
 from .settings import DEFAULT_MESSAGE as CONTINUATION
 
 
+def resume_request(thread_id, message_id, continuation):
+    if message_id is None:
+        return {'threadId': thread_id, 'input': [], 'turnTrigger': 'resume_interrupted_task'}
+    return {'threadId': thread_id, 'clientUserMessageId': message_id,
+            'input': [{'type': 'text', 'text': continuation, 'text_elements': []}]}
+
+
 class AppError(RuntimeError):
     pass
 
@@ -324,8 +331,7 @@ class Desktop(BoundedQueries):
         return turn_id
 
     def resume(self, thread_id, message_id, validate, dispatch_guard=None):
-        request = {'threadId': thread_id, 'clientUserMessageId': message_id,
-                   'input': [{'type': 'text', 'text': getattr(self, 'continuation', CONTINUATION), 'text_elements': []}]}
+        request = resume_request(thread_id, message_id, getattr(self, 'continuation', CONTINUATION))
         reply = self.mutate(thread_id, 'thread-follower-start-turn',
             {'conversationId': thread_id, 'turnStart': {'request': request}},
             2, validate, dispatch_guard)

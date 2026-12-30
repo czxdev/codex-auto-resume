@@ -53,6 +53,14 @@ class LocalControllerTests(unittest.TestCase):
             self.assertEqual(params['parentTurnId'], 'turn1')
             self.assertEqual(params['rootTurnId'], 'root-turn')
 
+    def test_interrupted_turn_uses_empty_input_without_a_user_message(self):
+        controller = self.controller()
+        with patch.object(controller, '_validate', return_value=local_state('interrupted')), \
+                patch.object(controller, '_request', return_value={'turn': {'id': 'new'}}) as request:
+            self.assertEqual(controller.resume(THREAD, None, lambda s: True), 'new')
+            request.assert_called_once_with('turn/start', {
+                'threadId': THREAD, 'input': [], 'turnTrigger': 'resume_interrupted_task'})
+
     def test_interrupt_requires_matching_turn_to_become_interrupted(self):
         controller = self.controller()
         with patch.object(controller, '_validate'), \

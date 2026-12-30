@@ -51,6 +51,7 @@ class FakeDesktop:
         if not validate(self.snapshot(tid)) or not guard():
             raise NotDispatched('state changed')
         self.env['resumes'] += 1
+        self.env['message_id'] = mid
         self.env['state'] = state('inProgress', 'turn2')
         if self.env.get('resume_timeout'):
             raise TimeoutError()
@@ -86,6 +87,7 @@ class WorkflowTests(unittest.TestCase):
         self.restore()
         self.assertTrue(self.engine.step())
         self.assertEqual(self.env['resumes'], 1)
+        self.assertIsNone(self.env['message_id'])
         self.assertTrue(self.engine.step())
         self.assertEqual(self.env['resumes'], 1)
         self.env['state'] = state('completed', 'turn2')
@@ -134,6 +136,7 @@ class WorkflowTests(unittest.TestCase):
         self.assertTrue(self.engine.step())
         self.assertTrue(self.engine.step())
         self.assertEqual(self.env['resumes'], 1)
+        self.assertTrue(self.env['message_id'])
         # The server can enforce a real limit independently of our local policy.
         # Even without a reached flag in the quota response, its error is decisive.
         self.env['state'] = state('failed','turn2',{'codexErrorInfo':'UsageLimitExceeded'})
@@ -178,6 +181,7 @@ class WorkflowTests(unittest.TestCase):
         queue.finish(remote)
         self.assertTrue(self.engine.step())
         self.assertEqual(self.env['resumes'], 1)
+        self.assertIsNone(self.env['message_id'])
         self.env['state'] = state('interrupted', 'turn2')
         self.assertFalse(self.engine.step())
         self.assertEqual(self.env['resumes'], 1)
@@ -484,7 +488,7 @@ class PolicyTests(unittest.TestCase):
 
 
 class TransportTests(unittest.TestCase):
-    def test_real_desktop_framing_targets_owner_and_expected_turn_and_fixed_prompt(self):
+    def test_desktop_framing_targets_owner_and_resumes_with_empty_input(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
             app = root / 'ChatGPT.app'
@@ -566,7 +570,7 @@ class TransportTests(unittest.TestCase):
                 with Desktop(home, str(app), timeout=3) as d:
                     self.assertEqual(task(d.snapshot(THREAD)).kind, 'running')
                     self.assertEqual(d.interrupt(THREAD, 'turn1', lambda s: task(s).kind == 'running', lambda: True), 'turn1')
-                    self.assertEqual(d.resume(THREAD, 'fixed-message', lambda s: task(s).kind == 'interrupted', lambda: True), 'turn2')
+                    self.assertEqual(d.resume(THREAD, None, lambda s: task(s).kind == 'interrupted', lambda: True), 'turn2')
             finally:
                 worker.join(5)
                 listener.close()
@@ -575,8 +579,7 @@ class TransportTests(unittest.TestCase):
             self.assertEqual(captured[0]['targetClientId'], 'owner')
             self.assertEqual(captured[0]['params']['expectedTurnId'], 'turn1')
             request = captured[1]['params']['turnStart']['request']
-            self.assertEqual(request['clientUserMessageId'], 'fixed-message')
-            self.assertEqual(set(request), {'threadId', 'clientUserMessageId', 'input'})
+            self.assertEqual(request, {'threadId': THREAD, 'input': [], 'turnTrigger': 'resume_interrupted_task'})
 
 
 if __name__ == '__main__':

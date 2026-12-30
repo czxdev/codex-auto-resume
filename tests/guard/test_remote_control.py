@@ -7,7 +7,7 @@ from unittest.mock import patch
 
 from desktop_guard.desktop import AppError, NotDispatched, ConnectionUnavailable
 from desktop_guard.engine import Engine
-from desktop_guard.policy import task, identity
+from desktop_guard.policy import task, identity, interrupted_identity
 from desktop_guard.remote import connection_key, RemoteReadOnlyServer
 from desktop_guard.remote_control import RemoteController
 from desktop_guard.store import Store, statuses
@@ -50,6 +50,23 @@ class RemotePolicyTests(unittest.TestCase):
         original = identity(s)
         s['remoteBinding']['sessionId'] = 'different-session'
         self.assertNotEqual(original, identity(s))
+
+    def test_manual_resume_pins_live_ssh_settings_after_read_only_check(self):
+        snapshot = remote_state('interrupted')
+        selected = interrupted_identity(snapshot)
+        snapshot['latestThreadSettings'] = {'approvalPolicy': 'on-request'}
+        with tempfile.TemporaryDirectory() as tmp:
+            store = Store(tmp, THREAD, HOST)
+            store.begin()
+            env = {'state': snapshot, 'resumes': 0}
+            engine = Engine(store, lambda: FakeDesktop(env), lambda: usage(), clock=lambda: 1000,
+                            resume_interrupted=selected, queue_ready=lambda: False)
+            self.assertTrue(engine.step())
+            self.assertEqual(store.data['paused']['identity'], identity(snapshot))
+            snapshot['latestThreadSettings']['approvalPolicy'] = 'never'
+            engine.queue_ready = lambda: True
+            self.assertFalse(engine.step())
+            self.assertEqual(env['resumes'], 0)
 
     def test_remote_disconnect_retains_waiting_monitor_without_dispatch(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -101,6 +118,14 @@ class RemoteAdapterTests(unittest.TestCase):
             for key in ['model','cwd','permissions','approvalPolicy','sandboxPolicy','collaborationMode']:
                 self.assertNotIn(key,params)
             self.assertEqual(params['parentTurnId'],'turn1');self.assertEqual(params['rootTurnId'],'root-turn')
+
+    def test_interrupted_turn_uses_empty_input_without_a_user_message(self):
+        controller = self.controller()
+        with (patch.object(controller, '_validate', return_value=remote_state('interrupted')),
+              patch.object(controller, '_request', return_value={'turn': {'id': 'new'}}) as request):
+            self.assertEqual(controller.resume(THREAD, None, lambda s: True), 'new')
+            request.assert_called_once_with('turn/start', {
+                'threadId': THREAD, 'input': [], 'turnTrigger': 'resume_interrupted_task'})
 
     def test_interrupt_requires_matching_turn_to_become_interrupted(self):
         controller = self.controller()

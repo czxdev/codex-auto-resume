@@ -923,6 +923,7 @@
 "额度守护" = "Quota guard";
 "额度已耗尽" = "Quota exhausted";
 "额度显示" = "Quota display";
+"额度用尽后继续任务时使用的提示词" = "Prompt for resuming a task after quota runs out";
 "额度耗尽" = "Quota exhausted";
 "额度耗尽，等待账户额度恢复" = "Quota exhausted; waiting for recovery";
 "额度阈值自动接力（可 --once 用于 turn 边界）" = "Automatic quota-threshold handoff (use --once at turn boundaries)";

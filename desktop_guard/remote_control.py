@@ -2,7 +2,7 @@
 import time
 import uuid
 
-from .desktop import AppError, ConnectionUnavailable, CONTINUATION, NotDispatched
+from .desktop import AppError, ConnectionUnavailable, CONTINUATION, NotDispatched, resume_request
 from .remote import LocalReadOnlyServer, RemoteReadOnlyServer, connection_key
 
 
@@ -210,12 +210,12 @@ class RemoteController(RemoteReadOnlyServer):
     def _resume(self, thread_id, message_id, validate, dispatch_guard=None):
         state = self._validate(thread_id, validate, dispatch_guard)
         turn = state['turns'][0]
-        params = {'threadId': thread_id, 'clientUserMessageId': message_id,
-                  'parentTurnId': turn['turnId'],
-                  'input': [{'type': 'text', 'text': getattr(self, 'continuation', CONTINUATION), 'text_elements': []}]}
-        root = turn['params'].get('rootTurnId')
-        if root:
-            params['rootTurnId'] = root
+        params = resume_request(thread_id, message_id, getattr(self, 'continuation', CONTINUATION))
+        if message_id is not None:
+            params['parentTurnId'] = turn['turnId']
+            root = turn['params'].get('rootTurnId')
+            if root:
+                params['rootTurnId'] = root
         # The thread is already loaded in the original daemon. Omitting model,
         # cwd, permissions and collaboration overrides inherits its live settings.
         result = self._request('turn/start', params)
