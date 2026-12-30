@@ -15,6 +15,38 @@ from codex_relay.util import RelayError
 
 
 class PlatformTests(unittest.TestCase):
+    @unittest.skipUnless(sys.platform.startswith("linux"), "Linux desktop")
+    def test_linux_launcher_and_guard(self):
+        from codex_relay.guard_cli import binary_for
+        from desktop_guard.desktop import check_version, open_selected_thread, AppError
+
+        with tempfile.TemporaryDirectory() as tmp:
+            launcher = Path(tmp) / "chatgpt"
+            launcher.touch(mode=0o755)
+            embedded = launcher.parent / "resources/codex"
+            embedded.parent.mkdir()
+            embedded.touch(mode=0o755)
+            with patch.object(codex_env, "_desktop_candidates", return_value=[launcher]):
+                self.assertEqual(codex_env.discover_desktop().embedded_cli, embedded)
+            self.assertEqual(binary_for(launcher), embedded)
+            with self.assertRaises(AppError):
+                check_version(embedded)
+            tid = "11111111-1111-4111-8111-111111111111"
+            with patch("subprocess.run") as run:
+                open_selected_thread(launcher, tid)
+            self.assertEqual(run.call_args.args[0], ["xdg-open", "codex://threads/" + tid])
+
+    @unittest.skipUnless(sys.platform.startswith("linux"), "Linux desktop")
+    def test_linux_desktop_owns_only_its_child_server(self):
+        rows = [(10, 1, "/usr/lib/chatgpt/ChatGPT"),
+                (11, 10, "/usr/lib/chatgpt/ChatGPT --type=renderer"),
+                (12, 10, "/usr/lib/chatgpt/resources/codex app-server"),
+                (13, 1, "/usr/lib/chatgpt/resources/codex app-server")]
+        listing = "".join(f"{pid} {parent} Mon Dec  7 01:02:03 2026 {cmd}\n" for pid, parent, cmd in rows)
+        with patch("subprocess.run", return_value=subprocess.CompletedProcess([], 0, listing)):
+            self.assertEqual([p.role for p in codex_env.process_table()],
+                             ["desktop-main", "desktop-helper", "desktop-app-server", "cli-app-server"])
+
     def test_process_roles_accept_windows_and_posix_paths(self) -> None:
         self.assertEqual(
             codex_env._role_for_command(r"C:\Program Files\ChatGPT\ChatGPT.exe --background"),

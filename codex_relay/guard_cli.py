@@ -46,12 +46,12 @@ def child_environment():
 def default_state_dir():
     return Path(os.environ.get('CODEX_RELAY_GUARD_HOME') or
                 (str(Path(os.environ['CODEX_RELAY_HOME']) / 'guard') if os.environ.get('CODEX_RELAY_HOME') else
-                 str(Path.home() / ('.codex-relay/guard' if os.name == 'nt' else 'Library/Application Support/CodexDesktopGuard'))))
+                 str(Path.home() / ('.codex-relay/guard' if sys.platform != 'darwin' else 'Library/Application Support/CodexDesktopGuard'))))
 
 
 def default_app():
     from .codex_env import discover_desktop
-    return discover_desktop().path or Path('/Applications/ChatGPT.app')
+    return discover_desktop().path or Path('/usr/bin/chatgpt' if sys.platform.startswith('linux') else '/Applications/ChatGPT.app')
 
 
 def stamp(value=None):
@@ -81,7 +81,11 @@ def uuid_arg(value):
 
 
 def binary_for(app):
-    if os.name == 'nt':
+    if sys.platform.startswith('linux'):
+        embedded = app.resolve().parent / 'resources/codex'
+        if embedded.is_file() and os.access(embedded, os.X_OK):
+            return embedded
+    if os.name == 'nt' or sys.platform.startswith('linux'):
         from .util import which_codex
         binary = which_codex()
         if binary:

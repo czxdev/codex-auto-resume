@@ -9,6 +9,7 @@ from pathlib import Path
 import tempfile
 import io
 import json
+import subprocess
 import sys
 import uuid
 
@@ -115,11 +116,12 @@ def dispatch(data):
             return call("guard", "--host", data["host"], "background" if op == "guard-start" else "stop", thread)
         if op == "restart":
             return call("restart", "--allow-chatgpt-restart", "--thread=" + thread)
-        if op == "folder":
-            os.startfile(relay_home())
-            return True
-        if op == "docs":
-            os.startfile("https://github.com/xiaodianshiuwu/codex-account-relay#readme")
+        if op in ("folder", "docs"):
+            target = str(relay_home()) if op == "folder" else "https://github.com/xiaodianshiuwu/codex-account-relay#readme"
+            if sys.platform == "win32":
+                os.startfile(target)
+            else:
+                subprocess.run(["xdg-open", target], check=True, timeout=10, capture_output=True)
             return True
         if op == "open" and thread != "none":
             return call("resume", "--desktop", "--allow-chatgpt-restart", "--", thread)
