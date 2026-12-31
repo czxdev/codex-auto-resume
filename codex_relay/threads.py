@@ -1,16 +1,13 @@
 from __future__ import annotations
 
-import collections
 import json
-import os
 import sqlite3
 from dataclasses import dataclass, field
-from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, Deque, Dict, Iterable, List, Optional, Tuple
+from typing import Any, Dict, Iterable, List, Optional
 
 from .store import RelayPaths
-from .util import RelayError, human_bytes, local_time, parse_epoch_maybe_ms, short_text, sqlite_uri
+from .util import RelayError, human_bytes, local_time, parse_epoch_maybe_ms, sqlite_uri
 
 
 @dataclass
@@ -27,8 +24,6 @@ class ThreadInfo:
     tokens_used: int
     archived: bool
     git_branch: Optional[str]
-    creator_account_id: Optional[str]
-    creator_user_id: Optional[str]
     reasoning_effort: Optional[str]
     name: Optional[str]
 
@@ -55,8 +50,6 @@ class ThreadInfo:
             "tokens_used": self.tokens_used,
             "archived": self.archived,
             "git_branch": self.git_branch,
-            "creator_account_id": self.creator_account_id,
-            "creator_user_id": self.creator_user_id,
         }
 
 
@@ -136,8 +129,6 @@ class RolloutMetrics:
     path: str
     size_bytes: int
     session_id: Optional[str] = None
-    creator_account_id: Optional[str] = None
-    creator_user_id: Optional[str] = None
     created_at: Optional[str] = None
     model_provider: Optional[str] = None
     record_types: Dict[str, int] = field(default_factory=dict)
@@ -148,10 +139,6 @@ class RolloutMetrics:
     compactions: List[CompactionInfo] = field(default_factory=list)
     turns: List[TurnUsage] = field(default_factory=list)
     malformed_lines: int = 0
-
-    @property
-    def latest_turn(self) -> Optional[TurnUsage]:
-        return self.turns[-1] if self.turns else None
 
     def totals(self) -> Dict[str, Any]:
         input_tokens = sum(turn.input_total for turn in self.turns)
@@ -176,8 +163,6 @@ class RolloutMetrics:
             "size_bytes": self.size_bytes,
             "size_human": human_bytes(self.size_bytes),
             "session_id": self.session_id,
-            "creator_account_id": self.creator_account_id,
-            "creator_user_id": self.creator_user_id,
             "created_at": self.created_at,
             "model_provider": self.model_provider,
             "record_types": self.record_types,
@@ -214,7 +199,6 @@ def list_threads(
     *,
     limit: int = 20,
     cwd: Optional[str] = None,
-    account_id: Optional[str] = None,
     search: Optional[str] = None,
     include_archived: bool = False,
 ) -> List[ThreadInfo]:
@@ -236,8 +220,6 @@ def list_threads(
             "tokens_used",
             "archived",
             "git_branch" if "git_branch" in columns else "NULL AS git_branch",
-            "creator_account_id" if "creator_account_id" in columns else "NULL AS creator_account_id",
-            "creator_user_id" if "creator_user_id" in columns else "NULL AS creator_user_id",
             "reasoning_effort" if "reasoning_effort" in columns else "NULL AS reasoning_effort",
             "name" if "name" in columns else "NULL AS name",
         ]
@@ -248,9 +230,6 @@ def list_threads(
         if cwd:
             sql += " AND cwd = ?"
             params.append(cwd)
-        if account_id:
-            sql += " AND creator_account_id = ?"
-            params.append(account_id)
         if search:
             searchable = [name for name in ("title", "preview", "name") if name in columns]
             sql += " AND (" + " OR ".join(name + " LIKE ?" for name in searchable) + ")"
@@ -274,8 +253,6 @@ def list_threads(
                 tokens_used=int(row["tokens_used"] or 0),
                 archived=bool(row["archived"]),
                 git_branch=row["git_branch"],
-                creator_account_id=row["creator_account_id"],
-                creator_user_id=row["creator_user_id"],
                 reasoning_effort=row["reasoning_effort"],
                 name=row["name"],
             )
@@ -308,53 +285,9 @@ def get_thread(paths: RelayPaths, thread_id: str) -> Optional[ThreadInfo]:
             tokens_used=int(row["tokens_used"] or 0),
             archived=bool(row["archived"]),
             git_branch=row["git_branch"] if "git_branch" in keys else None,
-            creator_account_id=row["creator_account_id"] if "creator_account_id" in keys else None,
-            creator_user_id=row["creator_user_id"] if "creator_user_id" in keys else None,
             reasoning_effort=row["reasoning_effort"] if "reasoning_effort" in keys else None,
             name=row["name"] if "name" in keys else None,
         )
-    finally:
-        connection.close()
-
-
-def most_recent_thread(paths: RelayPaths, cwd: Optional[str] = None) -> Optional[ThreadInfo]:
-    threads = list_threads(paths, limit=1, cwd=cwd, include_archived=False)
-    if threads:
-        return threads[0]
-    if cwd:
-        threads = list_threads(paths, limit=1, include_archived=False)
-        if threads:
-            return threads[0]
-    return None
-
-
-def active_turn_status(paths: RelayPaths) -> List[Dict[str, Any]]:
-    if not paths.thread_history_db.exists():
-        return []
-    connection = _connect_readonly(paths.thread_history_db)
-    try:
-        columns = _table_columns(connection, "thread_turns")
-        if not columns:
-            return []
-        rows = connection.execute(
-            "SELECT thread_id, turn_id, status, started_at, completed_at "
-            "FROM thread_turns WHERE status IN ('inProgress', 'in_progress', 'running') "
-            "ORDER BY started_at DESC"
-        ).fetchall()
-        result = []
-        for row in rows:
-            started = parse_epoch_maybe_ms(row["started_at"])
-            result.append(
-                {
-                    "thread_id": row["thread_id"],
-                    "turn_id": row["turn_id"],
-                    "status": row["status"],
-                    "started_at": started,
-                    "started_local": local_time(started),
-                    "completed_at": row["completed_at"],
-                }
-            )
-        return result
     finally:
         connection.close()
 
@@ -368,95 +301,6 @@ def rollout_path_for(paths: RelayPaths, thread: ThreadInfo) -> Path:
         if compressed.is_file():
             return compressed
     return path
-
-
-def _read_tail_lines(path: Path, tail_lines: int = 500, chunk_size: int = 65536) -> List[str]:
-    if tail_lines <= 0:
-        return []
-    with path.open("rb") as handle:
-        handle.seek(0, os.SEEK_END)
-        file_size = handle.tell()
-        if file_size == 0:
-            return []
-        pos = file_size
-        chunks: List[bytes] = []
-        newlines = 0
-        # Need tail_lines + 1 newlines when pos > 0 so any leading partial line
-        # (which may split a multi-byte UTF-8 sequence) sits before the first b"\n"
-        # while still retaining at least tail_lines complete lines after it.
-        target_newlines = tail_lines + 2
-        while pos > 0 and newlines < target_newlines:
-            read_size = min(chunk_size, pos)
-            pos -= read_size
-            handle.seek(pos)
-            chunk = handle.read(read_size)
-            chunks.append(chunk)
-            newlines += chunk.count(b"\n")
-        data = b"".join(reversed(chunks))
-    if pos > 0:
-        first_nl = data.find(b"\n")
-        if first_nl >= 0:
-            data = data[first_nl + 1 :]
-    if data.endswith(b"\n"):
-        data = data[:-1]
-    if not data:
-        return []
-    # Split strictly on JSONL newline delimiter b"\n" so valid JSON strings
-    # containing U+2028/U+2029 are never fragmented by str.splitlines().
-    raw_lines = data.split(b"\n")
-    if len(raw_lines) > tail_lines:
-        raw_lines = raw_lines[-tail_lines:]
-    return [raw.decode("utf-8", errors="replace") for raw in raw_lines]
-
-
-def rollout_activity(path: Path, tail_lines: int = 500) -> Dict[str, Any]:
-    """Inspect the rollout tail for an unmatched tool call.
-
-    A long-running shell tool may not append anything for minutes while the
-    turn is definitely still active. A trailing call without its output is a
-    stronger signal than mtime alone.
-    """
-    if not path.exists() or path.suffix == ".zst":
-        return {"available": False, "pending_tool_calls": 0, "last_type": None}
-    tail = _read_tail_lines(path, tail_lines=tail_lines)
-    pending: Dict[str, str] = {}
-    last_type = None
-    last_timestamp = None
-    for line in tail:
-        try:
-            record = json.loads(line)
-        except ValueError:
-            continue
-        if not isinstance(record, dict):
-            continue
-        last_type = record.get("type")
-        last_timestamp = record.get("timestamp")
-        payload = record.get("payload")
-        if not isinstance(payload, dict):
-            continue
-        if record.get("type") == "response_item":
-            item_type = payload.get("type")
-            call_id = payload.get("call_id") or payload.get("id")
-            if item_type in ("custom_tool_call", "function_call", "local_shell_call") and call_id:
-                pending[str(call_id)] = str(item_type)
-            elif item_type in (
-                "custom_tool_call_output",
-                "function_call_output",
-                "local_shell_call_output",
-            ):
-                if call_id:
-                    pending.pop(str(call_id), None)
-        elif record.get("type") == "event_msg":
-            event_type = payload.get("type")
-            if event_type in ("turn_complete", "task_complete", "turn_aborted"):
-                pending.clear()
-    return {
-        "available": True,
-        "pending_tool_calls": len(pending),
-        "pending_types": sorted(set(pending.values())),
-        "last_type": last_type,
-        "last_timestamp": last_timestamp,
-    }
 
 
 def _read_lines(path: Path) -> Iterable[str]:
@@ -500,8 +344,6 @@ def rollout_metrics(path: Path, *, max_turns: Optional[int] = None) -> RolloutMe
             continue
         if rtype == "session_meta":
             metrics.session_id = payload.get("id") or payload.get("session_id")
-            metrics.creator_account_id = payload.get("creator_account_id")
-            metrics.creator_user_id = payload.get("creator_user_id")
             metrics.created_at = payload.get("timestamp")
             metrics.model_provider = payload.get("model_provider")
         elif rtype == "response_item":
@@ -569,32 +411,3 @@ def rollout_metrics(path: Path, *, max_turns: Optional[int] = None) -> RolloutMe
     if max_turns is not None:
         metrics.turns = metrics.turns[-max_turns:]
     return metrics
-
-
-def handoff_metrics(
-    metrics: RolloutMetrics, boundary_iso: Optional[str]
-) -> Optional[Dict[str, Any]]:
-    """Compare the last turn before a switch with the first turn after it."""
-    if not metrics.turns:
-        return None
-    if not boundary_iso:
-        return None
-    before = None
-    after = None
-    for turn in metrics.turns:
-        if turn.first_ts and turn.first_ts < boundary_iso:
-            before = turn
-        elif turn.first_ts and turn.first_ts >= boundary_iso:
-            after = turn
-            break
-    if before is None or after is None:
-        return None
-    return {
-        "boundary": boundary_iso,
-        "before": before.as_dict(),
-        "after": after.as_dict(),
-        "cache_drop_points": round(before.last_cache_ratio - after.first_cache_ratio, 2),
-        "input_delta": after.first_input - before.last_input,
-        "recovered_after_requests": after.requests,
-        "recovered_cache_ratio": round(after.last_cache_ratio, 2),
-    }

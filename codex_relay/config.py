@@ -1,4 +1,4 @@
-"""Persistent, user-editable discovery settings for Codex Relay.
+"""Persistent, user-editable discovery settings for Codex Auto Resume.
 
 The automatic discovery path remains the default.  This module only records a
 validated manual fallback (Codex executable and/or Codex data directory) so a

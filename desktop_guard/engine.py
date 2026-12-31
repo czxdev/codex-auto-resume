@@ -39,7 +39,7 @@ class Engine:
         if any(a.get('status') == 'intent' for a in self.store.data['attempts'].values()):
             return self.end('uncertain', '上次操作结果未确认，请检查原聊天；不会自动重试')
         if not self.store.live():
-            return self.end('stopped', '已停止守护')
+            return self.end('stopped', '已停止监控')
         tid = self.store.thread_id
         try:
             with self.desktop_factory() as app:
@@ -77,7 +77,7 @@ class Engine:
                         if receipt.get('status') != 'confirmed' or receipt.get('resultId') != paused['turnId']:
                             return self.end('attention', '缺少匹配的中断确认，不能认定这轮由本工具暂停')
                     if t.turn_id != paused['turnId'] or identity(state) != paused['identity']:
-                        return self.end('attention', '会话或设置已变化，请重新选择要守护的会话')
+                        return self.end('attention', '会话或设置已变化，请重新选择要监控的会话')
                     if t.kind == 'finished' or t.kind == 'goal_wait':
                         return self.end('finished', '本次执行已结束')
                     if t.kind == 'running':
@@ -135,7 +135,7 @@ class Engine:
                 if t.kind == 'finished':
                     return self.end('finished', t.reason)
                 if t.kind == 'interrupted':
-                    return self.end('stopped', '任务已中断，守护已停止')
+                    return self.end('stopped', '任务已中断，监控已停止')
                 if t.kind == 'goal_wait':
                     return self.update(t.reason)
                 if t.kind == 'quota_error':

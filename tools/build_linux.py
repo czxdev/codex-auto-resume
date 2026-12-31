@@ -45,9 +45,9 @@ def _unpack_runtime(archive: Path, runtime: Path) -> None:
 
 
 def build() -> None:
-    app_name = os.getenv("RELAY_LINUX_APP", "CodexRelay")
-    gui_name = os.getenv("RELAY_LINUX_GUI", "codex-relay-gui")
-    zip_name = os.getenv("RELAY_LINUX_ZIP", "CodexRelay-Linux-x64")
+    app_name = os.getenv("RELAY_LINUX_APP", "CodexAutoResume")
+    gui_name = os.getenv("RELAY_LINUX_GUI", "codex-auto-resume-gui")
+    zip_name = os.getenv("RELAY_LINUX_ZIP", "CodexAutoResume-Linux-x64")
     dist = ROOT / "dist"
     dist.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory(dir=dist) as tmp:

@@ -1,4 +1,4 @@
-module github.com/xiaodianshiuwu/codex-account-relay/windows
+module codex-auto-resume/windows
 
 go 1.23
 

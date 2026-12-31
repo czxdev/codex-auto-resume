@@ -24,15 +24,13 @@ build-cli/
 *.msi
 *.tar.gz
 
-# Local Codex / Relay data
+# Local Codex data
 .codex/
 .codex-relay/
 auth.json
 credentials.json
 portable-ui.json
-auto.json
 config.json
-avatars.json
 state_*.sqlite
 thread_history_*.sqlite
 *.jsonl

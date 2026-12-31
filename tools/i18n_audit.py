@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Audit Codex Relay UI localization coverage.
+"""Audit Codex Auto Resume UI localization coverage.
 
 This is intentionally dependency-free.  It validates the JSON catalogs, the
 generated .strings files, explicit localization calls, and CJK literals that
@@ -64,10 +64,6 @@ def load_catalog() -> Tuple[Dict[str, Dict[str, str]], List[str]]:
 
 def validate_catalog(table: Dict[str, Dict[str, str]], allowlist: Dict[str, Any]) -> List[str]:
     errors: List[str] = []
-    allowed_same = {
-        language: set(allowlist.get("same_as_key", {}).get(language, []))
-        for language in LANGUAGES
-    }
     for key, entry in sorted(table.items()):
         if not key.strip():
             errors.append("empty translation key")
@@ -94,9 +90,7 @@ def python_sources() -> Iterable[pathlib.Path]:
     paths = [
         ROOT / "codex_relay" / "portable_gui.py",
         ROOT / "codex_relay" / "cli.py",
-        ROOT / "codex_relay" / "doctor.py",
         ROOT / "codex_relay" / "usage.py",
-        ROOT / "codex_relay" / "auto_continue.py",
     ]
     return [path for path in paths if path.exists()]
 

@@ -393,42 +393,6 @@ class Translator:
             return self.t("{value} 小时", value=_trim_number(total / 60))
         return self.t("{value} 分钟", value=_trim_number(total))
 
-    def role(self, role: Any) -> str:
-        mapping = {
-            "desktop-main": "桌面主进程",
-            "desktop-app-server": "桌面 app-server",
-            "desktop-exec-server": "桌面 exec-server",
-            "desktop-codex": "桌面 Codex",
-            "cli": "CLI",
-            "cli-app-server": "CLI app-server",
-            "daemon": "共享 daemon",
-            "helper": "辅助进程",
-            "other": "其他进程",
-        }
-        key = mapping.get(str(role))
-        return self.t(key) if key else str(role or "-")
-
-    def status(self, status: Any) -> str:
-        mapping = {
-            "ok": "正常",
-            "error": "错误",
-            "needs_relogin": "需重新登录",
-            "exhausted": "额度已耗尽",
-        }
-        key = mapping.get(str(status or "ok"))
-        return self.t(key) if key else str(status or "-")
-
-    def mode(self, mode: Any) -> str:
-        mapping = {"desktop": "桌面", "cli": "CLI", "none": "仅文件"}
-        key = mapping.get(str(mode))
-        return self.t(key) if key else str(mode or "-")
-
-    def level(self, level: Any) -> str:
-        mapping = {"pass": "通过", "warn": "警告", "fail": "失败"}
-        key = mapping.get(str(level))
-        return self.t(key) if key else str(level or "-")
-
-
 def _trim_number(value: float) -> str:
     text = f"{value:.1f}" if value < 10 else f"{value:.0f}"
     if "." in text:

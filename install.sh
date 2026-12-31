@@ -2,7 +2,7 @@
 set -eu
 
 ROOT="$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"
-SHARE="${CODEX_RELAY_SHARE:-$HOME/.local/share/codex-relay}"
+SHARE="${CODEX_RELAY_SHARE:-$HOME/.local/share/codex-auto-resume}"
 BIN_DIR="${CODEX_RELAY_BIN_DIR:-$HOME/.local/bin}"
 
 case "${1:-}" in
@@ -21,8 +21,8 @@ if [ ! -x "$ROOT/runtime/bin/python3.14" ]; then
   echo "发布包不完整：内置 Python 3.14 不可执行" >&2
   exit 1
 fi
-if [ ! -x "$ROOT/codex-relay-gui" ]; then
-  echo "发布包不完整：缺少 codex-relay-gui" >&2
+if [ ! -x "$ROOT/codex-auto-resume-gui" ]; then
+  echo "发布包不完整：缺少 codex-auto-resume-gui" >&2
   exit 1
 fi
 if [ "${1:-}" = "--chatgpt-share" ]; then
@@ -52,19 +52,19 @@ fi
 
 PYTHON="$SHARE/runtime/bin/python3.14"
 
-cat > "$BIN_DIR/codex-relay" <<EOF
+cat > "$BIN_DIR/codex-auto-resume" <<EOF
 #!/bin/sh
 PYTHONPATH="$SHARE\${PYTHONPATH:+:\$PYTHONPATH}" exec "$PYTHON" -m codex_relay "\$@"
 EOF
-chmod 755 "$BIN_DIR/codex-relay"
+chmod 755 "$BIN_DIR/codex-auto-resume"
 
-cp "$ROOT/codex-relay-gui" "$SHARE/codex-relay-gui"
-chmod 755 "$SHARE/codex-relay-gui"
-cat > "$BIN_DIR/codex-relay-gui" <<EOF
+cp "$ROOT/codex-auto-resume-gui" "$SHARE/codex-auto-resume-gui"
+chmod 755 "$SHARE/codex-auto-resume-gui"
+cat > "$BIN_DIR/codex-auto-resume-gui" <<EOF
 #!/bin/sh
-CODEX_RELAY_PYTHON="$PYTHON" exec "$SHARE/codex-relay-gui" "\$@"
+CODEX_RELAY_PYTHON="$PYTHON" exec "$SHARE/codex-auto-resume-gui" "\$@"
 EOF
-chmod 755 "$BIN_DIR/codex-relay-gui"
+chmod 755 "$BIN_DIR/codex-auto-resume-gui"
 
 if [ "${1:-}" = "--chatgpt-share" ]; then
   cp "$ROOT/linux/chatgpt-share" "$BIN_DIR/chatgpt-share"
@@ -75,4 +75,4 @@ if [ "${1:-}" = "--chatgpt-share" ]; then
 fi
 
 echo "安装完成"
-echo "启动应用：$BIN_DIR/codex-relay-gui"
+echo "启动应用：$BIN_DIR/codex-auto-resume-gui"

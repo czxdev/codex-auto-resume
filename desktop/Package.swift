@@ -2,10 +2,10 @@
 import PackageDescription
 
 let package = Package(
-    name: "CodexRelayDesktop",
+    name: "CodexAutoResumeDesktop",
     platforms: [.macOS(.v14)],
     products: [
-        .executable(name: "CodexRelay", targets: ["CodexRelayApp"])
+        .executable(name: "CodexAutoResume", targets: ["CodexRelayApp"])
     ],
     targets: [
         .target(

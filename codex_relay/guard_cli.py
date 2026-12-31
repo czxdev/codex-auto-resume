@@ -17,6 +17,7 @@ from desktop_guard.desktop import Desktop, check_version
 from desktop_guard.engine import Engine
 from desktop_guard.policy import task, quota, interrupted_identity
 from .guard_queue import GuardQueue
+from .config import relay_codex_home
 from desktop_guard.rpc import ReadOnlyServer
 from desktop_guard.remote import hosts, selected_host, RemoteReadOnlyServer, daemon_version, connection_key
 from desktop_guard.remote_control import LocalController, RemoteController
@@ -24,7 +25,6 @@ from desktop_guard.store import Store, statuses, running
 from desktop_guard.diagnostics import diagnostic
 from desktop_guard import settings
 from desktop_guard.forecast import forecast
-import tempfile
 
 ENTRY = Path(sys.executable).resolve() if getattr(sys, 'frozen', False) else Path(__file__).resolve()
 ROOT = ENTRY.parent
@@ -53,7 +53,6 @@ def default_state_dir():
 def default_app():
     if sys.platform.startswith('linux'):
         from .util import which_codex
-        from .config import relay_codex_home
         return Path(which_codex() or relay_codex_home() / 'packages/standalone/current/bin/codex')
     from .codex_env import discover_desktop
     return discover_desktop().path or Path('/Applications/ChatGPT.app')
@@ -275,7 +274,7 @@ def watch(args):
         if cancelled or store.cancel_path.exists():
             uncertain = any(a.get('status') == 'intent' for a in store.data['attempts'].values())
             store.end('uncertain' if uncertain else 'stopped',
-                      '守护已停止，请在 Codex 中查看任务进度' if uncertain else '已停止守护')
+                      '监控已停止，请在 Codex 中查看任务进度' if uncertain else '已停止监控')
     finally:
         if client is not None:
             client.close()
@@ -359,14 +358,7 @@ def can_enroll(eligibility, record):
 
 
 def background(args):
-    # Run read-only desktop/SSH check outside the account-store lock so network
-    # or IPC waits never block concurrent relay commands.
-    eligibility = check(args, args.thread_id)
-    if args.host == 'local':
-        from .store import Store as AccountStore
-        with AccountStore().lock():
-            return _background_locked(args, eligibility)
-    return _background_locked(args, eligibility)
+    return _background_locked(args, check(args, args.thread_id))
 
 
 def _terminate_process_group(process):
@@ -448,7 +440,7 @@ def _background_locked(args, eligibility=None):
     finally:
         config_path.unlink(missing_ok=True)
     emit({'pid': current['pid'], 'threadId': args.thread_id, 'hostId': args.host, 'log': str(log),
-          'stop': './guard --host ' + args.host + ' stop ' + args.thread_id})
+          'stop': 'codex-auto-resume auto-resume --host ' + args.host + ' stop ' + args.thread_id})
 
 
 def host_snapshot(args, descriptor, deadline=None):
@@ -555,7 +547,7 @@ def interactive(args):
 def parser():
     p = argparse.ArgumentParser(description='个人 Codex 桌面用量监控与原聊天续跑')
     p.add_argument('--app', type=Path, default=default_app())
-    p.add_argument('--home', type=Path, default=__import__('codex_relay.store', fromlist=['default_paths']).default_paths().codex_home)
+    p.add_argument('--home', type=Path, default=relay_codex_home())
     p.add_argument('--state-dir', type=Path, default=default_state_dir())
     p.add_argument('--host', default='local', help='原聊天所属的桌面 hostId；本机或已配置的 SSH 主机')
     sub = p.add_subparsers(dest='command', required=True)

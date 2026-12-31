@@ -19,7 +19,7 @@ func backend(dir string) *exec.Cmd {
 }
 
 func newWindow() WebView {
-	w := webview.NewWithOptions(webview.WebViewOptions{AutoFocus: true, DataPath: filepath.Join(os.Getenv("LOCALAPPDATA"), "CodexRelay", "WebView2"), WindowOptions: webview.WindowOptions{Title: "Codex Relay", Width: 1180, Height: 800, Center: true}})
+	w := webview.NewWithOptions(webview.WebViewOptions{AutoFocus: true, DataPath: filepath.Join(os.Getenv("LOCALAPPDATA"), "CodexAutoResume", "WebView2"), WindowOptions: webview.WindowOptions{Title: "Codex Auto Resume", Width: 1180, Height: 800, Center: true}})
 	if w == nil {
 		panic("WebView2 unavailable")
 	}

@@ -86,40 +86,6 @@ enum RelayTheme {
         }
     }
 
-    static func usageColor(_ usedPercent: Double) -> Color {
-        quotaTextColor(usedPercent: usedPercent, mode: .used)
-    }
-
-    static func quotaTextColor(usedPercent: Double?, mode: QuotaDisplayMode) -> Color {
-        guard let used = usedPercent.map({ min(max($0, 0), 100) }) else {
-            return textMuted
-        }
-        if mode == .remaining {
-            let remaining = max(0, 100 - used)
-            if remaining <= 5 { return red }
-            if remaining <= 20 { return amberText }
-            return green
-        }
-        if used >= 95 { return red }
-        if used >= 75 { return amberText }
-        return green
-    }
-
-    static func quotaBarColor(usedPercent: Double?, mode: QuotaDisplayMode) -> Color {
-        guard let used = usedPercent.map({ min(max($0, 0), 100) }) else {
-            return textMuted
-        }
-        if mode == .remaining {
-            let remaining = max(0, 100 - used)
-            if remaining <= 5 { return red }
-            if remaining <= 20 { return amberFill }
-            return green
-        }
-        if used >= 95 { return red }
-        if used >= 75 { return amberFill }
-        return green
-    }
-
     /// Cache hit rate is the opposite of quota usage: higher is better.
     static func cacheColor(_ percent: Double) -> Color {
         if percent >= 90 { return green }
@@ -223,59 +189,6 @@ struct StatusBadge: View {
         .padding(.vertical, 3)
         .background(color.opacity(0.10))
         .clipShape(RoundedRectangle(cornerRadius: 3, style: .continuous))
-    }
-}
-
-struct UsageBar: View {
-    @Environment(\.locale) private var locale
-    let title: String
-    let window: RelayUsageWindow?
-    var compact: Bool = false
-    var mode: QuotaDisplayMode = .remaining
-    var showsModeLabel: Bool = true
-
-    var body: some View {
-        let used = window?.clampedUsedPercent
-        let shown = window?.percent(for: mode)
-        let textColor = RelayTheme.quotaTextColor(usedPercent: used, mode: mode)
-        let barColor = RelayTheme.quotaBarColor(usedPercent: used, mode: mode)
-        VStack(alignment: .leading, spacing: compact ? 4 : 7) {
-            HStack(spacing: 5) {
-                Text(title.localized(locale: locale))
-                    .font(.hudLabel(compact ? 8 : 9))
-                    .foregroundStyle(RelayTheme.textMuted)
-                if showsModeLabel {
-                    Text(mode.shortTitle.localized(locale: locale))
-                        .font(.hudLabel(compact ? 7 : 8))
-                        .foregroundStyle(textColor.opacity(0.9))
-                }
-                Spacer()
-                Text(shown.map { String(format: "%.0f%%", $0) } ?? "-")
-                    .font(.hudMono(compact ? 9 : 11, weight: .semibold))
-                    .foregroundStyle(textColor)
-            }
-            GeometryReader { proxy in
-                ZStack(alignment: .leading) {
-                    RoundedRectangle(cornerRadius: 9, style: .continuous)
-                        .fill(RelayTheme.track)
-                    RoundedRectangle(cornerRadius: 9, style: .continuous)
-                        .fill(
-                            LinearGradient(
-                                colors: [barColor.opacity(0.72), barColor],
-                                startPoint: .leading,
-                                endPoint: .trailing
-                            )
-                        )
-                        .frame(width: max(0, proxy.size.width * CGFloat((shown ?? 0) / 100)))
-                }
-            }
-            .frame(height: compact ? 4 : 6)
-            if let reset = window?.resetDate, !compact {
-                Text(L10n.format("重置 // %@", reset.localizedString(locale: locale)))
-                    .font(.hudLabel(8))
-                    .foregroundStyle(RelayTheme.textMuted)
-            }
-        }
     }
 }
 
@@ -414,46 +327,6 @@ struct HudNotice<Content: View>: View {
     }
 }
 
-struct SwitchProgressBar: View {
-    let active: Bool
-
-    var body: some View {
-        TimelineView(.animation(minimumInterval: 1.0 / 30.0)) { timeline in
-            GeometryReader { proxy in
-                let width = max(proxy.size.width, 1)
-                let segment = min(max(width * 0.28, 72), 150)
-                let cycle = 1.45
-                let phase = CGFloat(
-                    timeline.date.timeIntervalSinceReferenceDate
-                        .truncatingRemainder(dividingBy: cycle) / cycle
-                )
-                let secondPhase = (phase + 0.52).truncatingRemainder(dividingBy: 1)
-                ZStack(alignment: .leading) {
-                    RoundedRectangle(cornerRadius: 2, style: .continuous)
-                        .fill(RelayTheme.track)
-                    RoundedRectangle(cornerRadius: 2, style: .continuous)
-                        .fill(
-                            LinearGradient(
-                                colors: [.clear, RelayTheme.accent.opacity(0.9), .clear],
-                                startPoint: .leading,
-                                endPoint: .trailing
-                            )
-                        )
-                        .frame(width: segment)
-                        .offset(x: -segment + (width + segment) * phase)
-                        .opacity(active ? 0.92 : 0)
-                    RoundedRectangle(cornerRadius: 2, style: .continuous)
-                        .fill(RelayTheme.accent.opacity(active ? 0.38 : 0))
-                        .frame(width: segment * 0.72)
-                        .offset(x: -segment + (width + segment) * secondPhase)
-                }
-                .clipShape(RoundedRectangle(cornerRadius: 2, style: .continuous))
-            }
-        }
-        .frame(height: 6)
-    }
-}
-
 struct HudProgressLine: View {
     var value: Double? = nil
     var color: Color = RelayTheme.accent
@@ -498,43 +371,19 @@ extension Error {
         }
         switch error {
         case .binaryNotFound:
-            return L10n.text("找不到 codex-relay。请确认已运行 install.sh，或设置 CODEX_RELAY_BIN。")
+            return L10n.text("找不到 codex-auto-resume。请确认已运行 install.sh，或设置 CODEX_RELAY_BIN。")
         case .launchFailed(let message):
-            return L10n.format("无法启动 codex-relay：%@", message)
+            return L10n.format("无法启动 codex-auto-resume：%@", message)
         case .timeout(let command):
             return L10n.format("命令超时：%@", command)
         case .commandFailed(_, let message):
             // `message` is already cleaned of progress-event JSON and the
-            // `codex-relay:` prefix; omit the exit-code noise from the alert.
+            // `codex-auto-resume:` prefix; omit the exit-code noise from the alert.
             return message.isEmpty ? L10n.text("未知错误") : message
         case .decoding(let message):
             let detail = message == "输出为空" ? L10n.text("输出为空") : message
-            return L10n.format("无法解析 codex-relay 输出：%@", detail)
+            return L10n.format("无法解析 codex-auto-resume 输出：%@", detail)
         }
-    }
-}
-
-extension RelayUsageWindow {
-    /// Localized window duration (for example 5 hours / 1 week), independent
-    /// of the raw `windowMinutes` value returned by Codex.
-    func displayWindowLabel(locale: Locale) -> String {
-        guard let windowMinutes else { return "" }
-        if windowMinutes >= 24 * 60 {
-            return L10n.format("%d 天", windowMinutes / (24 * 60))
-        }
-        if windowMinutes >= 60 {
-            return L10n.format("%d 小时", windowMinutes / 60)
-        }
-        return L10n.format("%d 分钟", windowMinutes)
-    }
-}
-
-extension RelayAccount {
-    /// The core model uses a Chinese fallback marker for unnamed accounts;
-    /// localize it at the presentation boundary without touching user data.
-    func displayName(locale: Locale) -> String {
-        let name = preferredName
-        return name == "未命名账号" ? "未命名账号".localized(locale: locale) : name
     }
 }
 

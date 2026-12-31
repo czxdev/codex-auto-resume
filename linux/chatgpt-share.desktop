@@ -1,10 +1,10 @@
 [Desktop Entry]
 Type=Application
 Name=ChatGPT (Shared Codex)
-Comment=Open ChatGPT for use with Codex Relay
-Comment[zh_CN]=打开 ChatGPT，使用 Codex Relay 守护本机会话
-Comment[zh_TW]=開啟 ChatGPT，使用 Codex Relay 守護本機會話
-Comment[ja]=Codex Relay でローカルのチャットを監視できるように ChatGPT を開きます
+Comment=Open ChatGPT for use with Codex Auto Resume
+Comment[zh_CN]=打开 ChatGPT，使用 Codex Auto Resume 监控本机会话
+Comment[zh_TW]=開啟 ChatGPT，使用 Codex Auto Resume 監控本機會話
+Comment[ja]=Codex Auto Resume でローカルのチャットを監視できるように ChatGPT を開きます
 Exec=chatgpt-share %U
 Icon=chatgpt
 Terminal=false

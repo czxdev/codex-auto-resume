@@ -49,7 +49,7 @@ class GuardQueue:
             order = state['order']
             if action in ('parallel', 'queue'):
                 if order or any(m['processAlive'] for m in statuses(self.root)):
-                    raise ValueError('切换模式前，请先停止所有守护并清空队列')
+                    raise ValueError('切换模式前，请先停止所有监控并清空队列')
                 state['mode'] = action
             elif action == 'start' and order:
                 state['started'] = True
@@ -60,7 +60,7 @@ class GuardQueue:
             elif action == 'remove' and 0 <= index < len(order):
                 host, thread = order[index]
                 if running(self.root, thread, host):
-                    raise ValueError('请先停止守护，再将会话移出队列')
+                    raise ValueError('请先停止监控，再将会话移出队列')
                 order.pop(index)
                 if index == 0:
                     state['started'] = False

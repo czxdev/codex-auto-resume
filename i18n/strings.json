@@ -1,52 +1,4 @@
 {
-  "%@ · %@": {
-    "en": "%@ · %@",
-    "ja": "%@ · %@",
-    "zh-Hans": "%@ · %@",
-    "zh-Hant": "%@ · %@"
-  },
-  "%@ 同步失败：%@": {
-    "en": "%@ sync failed: %@",
-    "ja": "%@ の同期に失敗しました：%@",
-    "zh-Hans": "%@ 同步失败：%@",
-    "zh-Hant": "%@ 同步失敗：%@"
-  },
-  "%@ 用量已同步": {
-    "en": "%@ quota synced",
-    "ja": "%@ の利用枠を同期しました",
-    "zh-Hans": "%@ 用量已同步",
-    "zh-Hant": "%@ 額度已同步"
-  },
-  "%@ 需要重新登录": {
-    "en": "%@ needs to sign in again",
-    "ja": "%@ は再サインインが必要です",
-    "zh-Hans": "%@ 需要重新登录",
-    "zh-Hant": "%@ 需要重新登入"
-  },
-  "%@。捕获后才能安全地切走并切回。": {
-    "en": "%@. Capture this account before switching away and back.",
-    "ja": "%@。安全に切り替えて戻るには、先にこのアカウントを取り込んでください。",
-    "zh-Hans": "%@。捕获后才能安全地切走并切回。",
-    "zh-Hant": "%@。擷取後才能安全地切換離開並切回。"
-  },
-  "%d 个已保存账号": {
-    "en": "%d saved accounts",
-    "ja": "保存済みアカウント %d 件",
-    "zh-Hans": "%d 个已保存账号",
-    "zh-Hant": "%d 個已儲存帳號"
-  },
-  "%d 个账号同步失败：%@": {
-    "en": "%d accounts failed to sync: %@",
-    "ja": "%d 件のアカウントの同期に失敗しました：%@",
-    "zh-Hans": "%d 个账号同步失败：%@",
-    "zh-Hant": "%d 個帳號同步失敗：%@"
-  },
-  "%d 个进程": {
-    "en": "%d processes",
-    "ja": "%d 個のプロセス",
-    "zh-Hans": "%d 个进程",
-    "zh-Hant": "%d 個程序"
-  },
   "%d 分钟": {
     "en": "%d min",
     "ja": "%d分",
@@ -65,11 +17,11 @@
     "zh-Hans": "%d 小时",
     "zh-Hant": "%d 小時"
   },
-  "%d 条 · 恢复原会话": {
-    "en": "%d sessions · restore original session",
-    "ja": "%d 件 · 元のセッションを復元",
-    "zh-Hans": "%d 条 · 恢复原会话",
-    "zh-Hant": "%d 筆 · 恢復原始工作階段"
+  "%d 条会话": {
+    "en": "Sessions · %d",
+    "ja": "セッション数 · %d",
+    "zh-Hans": "%d 条会话",
+    "zh-Hant": "%d 個對話"
   },
   "%d 轮 · %d 请求": {
     "en": "%d turns · %d requests",
@@ -83,161 +35,17 @@
     "zh-Hans": "%d 项",
     "zh-Hant": "%d 項"
   },
-  "%d 项失败 · %d 项警告": {
-    "en": "%d failed · %d warnings",
-    "ja": "%d 件失敗 · %d 件警告",
-    "zh-Hans": "%d 项失败 · %d 项警告",
-    "zh-Hant": "%d 項失敗 · %d 項警告"
-  },
   "(未命名会话)": {
     "en": "(Untitled session)",
     "ja": "（無題のセッション）",
     "zh-Hans": "(未命名会话)",
     "zh-Hant": "（未命名工作階段）"
   },
-  "// 账号与会话接力": {
-    "en": "// Account & Session Handoff",
-    "ja": "// アカウントとセッションの引き継ぎ",
-    "zh-Hans": "// 账号与会话接力",
-    "zh-Hant": "// 帳號與工作階段接力"
-  },
-  "1 个进程": {
-    "en": "1 process",
-    "ja": "1 個のプロセス",
-    "zh-Hans": "1 个进程",
-    "zh-Hant": "1 個程序"
-  },
-  "1 周": {
-    "en": "1 week",
-    "ja": "1週間",
-    "zh-Hans": "1 周",
-    "zh-Hant": "1 週"
-  },
-  "5 小时": {
-    "en": "5 hours",
-    "ja": "5時間",
-    "zh-Hans": "5 小时",
-    "zh-Hant": "5 小時"
-  },
-  "5 小时%@ %@ · 1 周%@ %@": {
-    "en": "5 hours %@ %@ · 1 week %@ %@",
-    "ja": "5時間%@ %@ · 1週間%@ %@",
-    "zh-Hans": "5 小时%@ %@ · 1 周%@ %@",
-    "zh-Hant": "5 小時%@ %@ · 1 週%@ %@"
-  },
-  "5 小时额度": {
-    "en": "5-hour quota",
-    "ja": "5時間の利用枠",
-    "zh-Hans": "5 小时额度",
-    "zh-Hant": "5 小時額度"
-  },
-  "5小时%@ %.0f%%": {
-    "en": "5h %@ %.0f%%",
-    "ja": "5時間%@ %.0f%%",
-    "zh-Hans": "5小时%@ %.0f%%",
-    "zh-Hant": "5小時%@ %.0f%%"
-  },
-  "6–20 秒": {
-    "en": "6–20 seconds",
-    "ja": "6～20秒",
-    "zh-Hans": "6–20 秒",
-    "zh-Hant": "6–20 秒"
-  },
-  "< 5 秒": {
-    "en": "< 5 seconds",
-    "ja": "5秒未満",
-    "zh-Hans": "< 5 秒",
-    "zh-Hant": "< 5 秒"
-  },
-  "CLI 未返回 %@ 的用量结果": {
-    "en": "The CLI returned no quota result for %@",
-    "ja": "CLI が %@ の利用枠結果を返しませんでした",
-    "zh-Hans": "CLI 未返回 %@ 的用量结果",
-    "zh-Hant": "CLI 未回傳 %@ 的額度結果"
-  },
-  "CLI 版本": {
-    "en": "CLI version",
-    "ja": "CLI バージョン",
-    "zh-Hans": "CLI 版本",
-    "zh-Hant": "CLI 版本"
-  },
-  "CLI 退出码 %d": {
-    "en": "CLI exit code %d",
-    "ja": "CLI 終了コード %d",
-    "zh-Hans": "CLI 退出码 %d",
-    "zh-Hant": "CLI 退出碼 %d"
-  },
-  "ChatGPT App 已退出": {
-    "en": "ChatGPT app quit",
-    "ja": "ChatGPT App を終了しました",
-    "zh-Hans": "ChatGPT App 已退出",
-    "zh-Hant": "ChatGPT App 已結束"
-  },
-  "ChatGPT 已重启并恢复会话（%d ms）": {
-    "en": "ChatGPT restarted and restored the session (%d ms)",
-    "ja": "ChatGPT を再起動し、セッションを復元しました（%d ms）",
-    "zh-Hans": "ChatGPT 已重启并恢复会话（%d ms）",
-    "zh-Hant": "ChatGPT 已重新啟動並恢復工作階段（%d ms）"
-  },
-  "ChatGPT 桌面 App": {
-    "en": "ChatGPT desktop app",
-    "ja": "ChatGPT デスクトップアプリ",
-    "zh-Hans": "ChatGPT 桌面 App",
-    "zh-Hant": "ChatGPT 桌面 App"
-  },
-  "ChatGPT 桌面 App 未运行": {
-    "en": "ChatGPT desktop app is not running",
-    "ja": "ChatGPT デスクトップアプリは実行されていません",
-    "zh-Hans": "ChatGPT 桌面 App 未运行",
-    "zh-Hant": "ChatGPT 桌面 App 未執行"
-  },
-  "ChatGPT 桌面 App 运行中": {
-    "en": "ChatGPT desktop app is running",
-    "ja": "ChatGPT デスクトップアプリは実行中です",
-    "zh-Hans": "ChatGPT 桌面 App 运行中",
-    "zh-Hant": "ChatGPT 桌面 App 執行中"
-  },
-  "Codex app-server 已就绪": {
-    "en": "Codex app-server is ready",
-    "ja": "Codex app-server の準備ができました",
-    "zh-Hans": "Codex app-server 已就绪",
-    "zh-Hant": "Codex app-server 已就緒"
-  },
-  "Codex 数据": {
-    "en": "Codex data",
-    "ja": "Codex データ",
-    "zh-Hans": "Codex 数据",
-    "zh-Hant": "Codex 資料"
-  },
-  "Codex 未运行": {
-    "en": "Codex is not running",
-    "ja": "Codex は実行されていません",
-    "zh-Hans": "Codex 未运行",
-    "zh-Hant": "Codex 未執行"
-  },
-  "Codex 运行中": {
-    "en": "Codex is running",
-    "ja": "Codex は実行中です",
-    "zh-Hans": "Codex 运行中",
-    "zh-Hant": "Codex 執行中"
-  },
-  "English interface": {
-    "en": "English interface",
-    "ja": "英語インターフェース",
-    "zh-Hans": "英语界面",
-    "zh-Hant": "英文介面"
-  },
-  "Prompt Cache 按组织隔离，跨账号首轮不会命中。": {
-    "en": "Prompt cache is isolated by organization, so the first turn across accounts will not hit.",
-    "ja": "Prompt キャッシュは組織ごとに分離されるため、アカウントをまたぐ最初のターンではヒットしません。",
-    "zh-Hans": "Prompt Cache 按组织隔离，跨账号首轮不会命中。",
-    "zh-Hant": "Prompt Cache 依組織隔離，跨帳號首輪不會命中。"
-  },
-  "Relay 数据目录": {
-    "en": "Relay data directory",
-    "ja": "Relay データディレクトリ",
-    "zh-Hans": "Relay 数据目录",
-    "zh-Hant": "Relay 資料目錄"
+  "Codex 拒绝了操作，请检查原会话": {
+    "en": "Codex declined the action. Check the original chat.",
+    "ja": "Codex が操作を拒否しました。元のチャットを確認してください。",
+    "zh-Hans": "Codex 拒绝了操作，请检查原会话",
+    "zh-Hant": "Codex 拒絕了操作，請檢查原會話"
   },
   "SSH 主机连接或原聊天会话已改变，请重新选择监控": {
     "en": "SSH connection or original chat session changed; select monitoring again",
@@ -257,47 +65,17 @@
     "zh-Hans": "SSH 聊天不允许直接输入，或缺少执行模型信息",
     "zh-Hant": "SSH 聊天不允許直接輸入，或缺少執行模型信息"
   },
-  "Thread ID": {
-    "en": "Thread ID",
-    "ja": "Thread ID",
-    "zh-Hans": "Thread ID",
-    "zh-Hant": "Thread ID"
-  },
-  "Tkinter 不可用": {
-    "en": "Tkinter is unavailable",
-    "ja": "Tkinter を利用できません",
-    "zh-Hans": "Tkinter 不可用",
-    "zh-Hant": "Tkinter 無法使用"
+  "SSH 连接已变化，请重新选择会话": {
+    "en": "The SSH connection changed. Select the chat again.",
+    "ja": "SSH 接続が変わりました。チャットを選び直してください。",
+    "zh-Hans": "SSH 连接已变化，请重新选择会话",
+    "zh-Hant": "SSH 連線已變更，請重新選擇會話"
   },
   "Token 统计": {
     "en": "Token statistics",
     "ja": "トークン統計",
     "zh-Hans": "Token 统计",
     "zh-Hant": "Token 統計"
-  },
-  "Windows 自动接力说明": {
-    "en": "Leave blank to switch only. Select the original chat when entering a continuation prompt.",
-    "ja": "空欄なら切り替えのみ。続行メッセージを入力する場合は元のチャットを選択してください。",
-    "zh-Hans": "留空只切号。填写提示词后，需选择要续跑的原聊天。",
-    "zh-Hant": "留空只切換帳號。填寫提示詞後，需選擇要繼續的原聊天。"
-  },
-  "relay 仓库": {
-    "en": "Relay store",
-    "ja": "Relay ストア",
-    "zh-Hans": "relay 仓库",
-    "zh-Hant": "Relay 儲存庫"
-  },
-  "· 正在处理，请保持 ChatGPT 运行": {
-    "en": "· Working; keep ChatGPT running",
-    "ja": "· 処理中です。ChatGPT を実行したままにしてください",
-    "zh-Hans": "· 正在处理，请保持 ChatGPT 运行",
-    "zh-Hant": "· 正在處理，請保持 ChatGPT 執行"
-  },
-  "上次切换": {
-    "en": "Last switch",
-    "ja": "前回の切り替え",
-    "zh-Hans": "上次切换",
-    "zh-Hant": "上次切換"
   },
   "上次刷新失败": {
     "en": "Last refresh failed",
@@ -311,35 +89,11 @@
     "zh-Hans": "上次操作结果未确认，请检查原聊天；不会自动重试",
     "zh-Hant": "上次操作結果未確認，請檢查原聊天；不會自動重試"
   },
-  "不会退出或重启 ChatGPT，也不会修改账号凭据。": {
-    "en": "ChatGPT will not be quit or restarted, and account credentials will not be modified.",
-    "ja": "ChatGPT を終了・再起動せず、アカウント認証情報も変更しません。",
-    "zh-Hans": "不会退出或重启 ChatGPT，也不会修改账号凭据。",
-    "zh-Hant": "不會結束或重新啟動 ChatGPT，也不會修改帳號憑證。"
-  },
-  "不修改账号凭据": {
-    "en": "No credential changes",
-    "ja": "認証情報は変更しません",
-    "zh-Hans": "不修改账号凭据",
-    "zh-Hant": "不修改帳號憑證"
-  },
   "不可用": {
     "en": "Unavailable",
     "ja": "利用不可",
     "zh-Hans": "不可用",
     "zh-Hant": "無法使用"
-  },
-  "等待两分钟后仍无法确认任务是否已暂停，请检查原会话": {
-    "en": "After two minutes, Relay still cannot confirm that the task paused. Check the chat.",
-    "ja": "2 分経過しても一時停止を確認できません。元のチャットを確認してください。",
-    "zh-Hans": "等待两分钟后仍无法确认任务是否已暂停，请检查原会话",
-    "zh-Hant": "等候兩分鐘後仍無法確認工作是否已暫停，請檢查原會話"
-  },
-  "任务已暂停，正在等待额度恢复": {
-    "en": "Task paused. Waiting for quota to reset.",
-    "ja": "タスクを一時停止しました。利用枠の回復を待っています。",
-    "zh-Hans": "任务已暂停，正在等待额度恢复",
-    "zh-Hant": "工作已暫停，正在等待額度恢復"
   },
   "中断操作结果未确认，请检查原聊天；不会自动重试": {
     "en": "Interrupt result is unconfirmed; inspect the original chat; no automatic retry",
@@ -365,65 +119,35 @@
     "zh-Hans": "主窗口不是可识别的小时额度，暂不操作",
     "zh-Hant": "主窗口不是可識別的小時額度，暫不操作"
   },
-  "主题": {
-    "en": "Theme",
-    "ja": "テーマ",
-    "zh-Hans": "主题",
-    "zh-Hant": "主題"
-  },
   "亮色": {
     "en": "Light",
     "ja": "ライト",
     "zh-Hans": "亮色",
     "zh-Hant": "淺色"
   },
-  "仅切换账号": {
-    "en": "Switch account only",
-    "ja": "アカウントのみ切り替え",
-    "zh-Hans": "仅切换账号",
-    "zh-Hant": "僅切換帳號"
+  "任务已中断，监控已停止": {
+    "en": "The task was interrupted. Monitoring stopped.",
+    "ja": "タスクが中断されたため、監視を停止しました。",
+    "zh-Hans": "任务已中断，监控已停止",
+    "zh-Hant": "工作已中斷，監控已停止"
   },
-  "仅打开会话": {
-    "en": "Open session only",
-    "ja": "セッションを開くだけ",
-    "zh-Hans": "仅打开会话",
-    "zh-Hant": "僅開啟工作階段"
+  "任务已恢复，正在更新会话": {
+    "en": "Task resumed. Updating the chat.",
+    "ja": "タスクを再開しました。チャットを更新しています。",
+    "zh-Hans": "任务已恢复，正在更新会话",
+    "zh-Hant": "工作已恢復，正在更新會話"
   },
-  "仅重启 ChatGPT": {
-    "en": "Restart ChatGPT only",
-    "ja": "ChatGPT のみ再起動",
-    "zh-Hans": "仅重启 ChatGPT",
-    "zh-Hant": "僅重新啟動 ChatGPT"
+  "任务已暂停，正在等待额度恢复": {
+    "en": "Task paused. Waiting for quota to reset.",
+    "ja": "タスクを一時停止しました。利用枠の回復を待っています。",
+    "zh-Hans": "任务已暂停，正在等待额度恢复",
+    "zh-Hant": "工作已暫停，正在等待額度恢復"
   },
-  "仅重启 ChatGPT 并恢复最近会话，不切换账号？": {
-    "en": "Restart ChatGPT and resume the most recent session without switching accounts?",
-    "ja": "アカウントを切り替えずに ChatGPT を再起動し、最新のセッションを再開しますか？",
-    "zh-Hans": "仅重启 ChatGPT 并恢复最近会话，不切换账号？",
-    "zh-Hant": "僅重新啟動 ChatGPT 並恢復最近工作階段，不切換帳號？"
-  },
-  "仅重启 ChatGPT，不切换账号": {
-    "en": "Restart ChatGPT without switching accounts",
-    "ja": "ChatGPT のみを再起動し、アカウントは切り替えません",
-    "zh-Hans": "仅重启 ChatGPT，不切换账号",
-    "zh-Hant": "僅重新啟動 ChatGPT，不切換帳號"
-  },
-  "仍可切换账号。额度恢复前，新请求可能失败。": {
-    "en": "You can still switch. New requests may fail until the quota resets.",
-    "ja": "切り替えは可能です。枠が回復するまで新しいリクエストは失敗する場合があります。",
-    "zh-Hans": "仍可切换账号。额度恢复前，新请求可能失败。",
-    "zh-Hant": "仍可切換帳號。額度恢復前，新請求可能失敗。"
-  },
-  "仓库": {
-    "en": "Stored",
-    "ja": "ストア",
-    "zh-Hans": "仓库",
-    "zh-Hant": "儲存庫"
-  },
-  "会备份 auth.json 和 state，再写入目标凭据。": {
-    "en": "auth.json and state are backed up before writing the target credentials.",
-    "ja": "auth.json と state をバックアップしてから対象の認証情報を書き込みます。",
-    "zh-Hans": "会备份 auth.json 和 state，再写入目标凭据。",
-    "zh-Hant": "會備份 auth.json 和 state，再寫入目標憑證。"
+  "任务恢复后会话已变化，请在 Codex 中查看进度": {
+    "en": "The chat changed after the task resumed. Check its progress in Codex.",
+    "ja": "再開後にチャットが変わりました。Codex で進み具合を確認してください。",
+    "zh-Hans": "任务恢复后会话已变化，请在 Codex 中查看进度",
+    "zh-Hant": "工作恢復後會話已變更，請在 Codex 中查看進度"
   },
   "会话": {
     "en": "Sessions",
@@ -449,17 +173,23 @@
     "zh-Hans": "会话信息",
     "zh-Hant": "工作階段資訊"
   },
-  "会话接力": {
-    "en": "Session handoff",
-    "ja": "セッションの引き継ぎ",
-    "zh-Hans": "会话接力",
-    "zh-Hant": "工作階段接力"
+  "会话已变化，请检查原会话后再继续": {
+    "en": "The chat changed. Check it before resuming.",
+    "ja": "チャットに変更があります。再開する前に内容を確認してください。",
+    "zh-Hans": "会话已变化，请检查原会话后再继续",
+    "zh-Hant": "會話已變更，請檢查原會話後再繼續"
   },
-  "会话数据库": {
-    "en": "Session database",
-    "ja": "セッションデータベース",
-    "zh-Hans": "会话数据库",
-    "zh-Hant": "工作階段資料庫"
+  "会话或设置已变化，请重新选择要监控的会话": {
+    "en": "The chat or its settings changed. Select the chat to monitor again.",
+    "ja": "チャットまたは設定が変わりました。監視するチャットを選び直してください。",
+    "zh-Hans": "会话或设置已变化，请重新选择要监控的会话",
+    "zh-Hant": "會話或設定已變更，請重新選擇要監控的會話"
+  },
+  "会话状态已变化，稍后会重新检查": {
+    "en": "The chat status changed. Checking again shortly.",
+    "ja": "チャットの状態が変わりました。まもなく再確認します。",
+    "zh-Hans": "会话状态已变化，稍后会重新检查",
+    "zh-Hant": "會話狀態已變更，稍後會重新檢查"
   },
   "会话记录内": {
     "en": "In session records",
@@ -467,59 +197,17 @@
     "zh-Hans": "会话记录内",
     "zh-Hant": "工作階段記錄內"
   },
+  "会话详情": {
+    "en": "Session details",
+    "ja": "セッションの詳細",
+    "zh-Hans": "会话详情",
+    "zh-Hant": "對話詳情"
+  },
   "使用 K / M / B 简写，例如 1.2M。": {
     "en": "Use K / M / B abbreviations, for example 1.2M.",
     "ja": "K / M / B の短縮表記を使用します（例：1.2M）。",
     "zh-Hans": "使用 K / M / B 简写，例如 1.2M。",
     "zh-Hant": "使用 K / M / B 簡寫，例如 1.2M。"
-  },
-  "使用设备码登录（浏览器不方便打开时）": {
-    "en": "Use device-code sign-in when a browser is inconvenient",
-    "ja": "デバイスコードでサインイン（ブラウザを開きにくい場合）",
-    "zh-Hans": "使用设备码登录（浏览器不方便打开时）",
-    "zh-Hant": "使用裝置碼登入（瀏覽器不方便開啟時）"
-  },
-  "使用隔离 CODEX_HOME 登录，不撤销当前账号": {
-    "en": "Sign in with an isolated CODEX_HOME without revoking the current account session",
-    "ja": "隔離された CODEX_HOME でログインし、現在のアカウントのセッションを取り消しません",
-    "zh-Hans": "使用隔离 CODEX_HOME 登录，不撤销当前账号",
-    "zh-Hant": "使用隔離的 CODEX_HOME 登入，不撤銷目前帳號"
-  },
-  "例如：工作账号、个人账号": {
-    "en": "e.g. Work account, Personal account",
-    "ja": "例：仕事用、個人用",
-    "zh-Hans": "例如：工作账号、个人账号",
-    "zh-Hant": "例如：工作帳號、個人帳號"
-  },
-  "例如：继续": {
-    "en": "For example: Continue",
-    "ja": "例：続行",
-    "zh-Hans": "例如：继续",
-    "zh-Hant": "例如：繼續"
-  },
-  "保存名称": {
-    "en": "Save name",
-    "ja": "名前を保存",
-    "zh-Hans": "保存名称",
-    "zh-Hant": "儲存名稱"
-  },
-  "保存名称…": {
-    "en": "Save name…",
-    "ja": "名前を保存…",
-    "zh-Hans": "保存名称…",
-    "zh-Hant": "儲存名稱…"
-  },
-  "保存头像配置失败": {
-    "en": "Failed to save avatar settings",
-    "ja": "アバター設定の保存に失敗しました",
-    "zh-Hans": "保存头像配置失败",
-    "zh-Hant": "儲存頭像設定失敗"
-  },
-  "保存自动续跑设置": {
-    "en": "Save auto-continue settings",
-    "ja": "自動継続設定を保存",
-    "zh-Hans": "保存自动续跑设置",
-    "zh-Hant": "儲存自動續跑設定"
   },
   "保存设置": {
     "en": "Save settings",
@@ -533,11 +221,11 @@
     "zh-Hans": "修改只影响下次开始的监控",
     "zh-Hant": "修改只影響下次開始的監控"
   },
-  "停止守护": {
-    "en": "Stop guard",
+  "停止监控": {
+    "en": "Stop monitoring",
     "ja": "監視を停止",
-    "zh-Hans": "停止守护",
-    "zh-Hant": "停止守護"
+    "zh-Hans": "停止监控",
+    "zh-Hant": "停止監控"
   },
   "停止阈值（%）": {
     "en": "Pause threshold (%)",
@@ -545,221 +233,23 @@
     "zh-Hans": "停止阈值（%）",
     "zh-Hant": "停止閾值（%）"
   },
-  "先捕获当前账号，或添加另一个 ChatGPT 账号。": {
-    "en": "Capture the current account or add another ChatGPT account.",
-    "ja": "現在のアカウントを取り込むか、別の ChatGPT アカウントを追加してください。",
-    "zh-Hans": "先捕获当前账号，或添加另一个 ChatGPT 账号。",
-    "zh-Hant": "先擷取目前帳號，或新增另一個 ChatGPT 帳號。"
-  },
-  "全部账号": {
-    "en": "All accounts",
-    "ja": "すべてのアカウント",
-    "zh-Hans": "全部账号",
-    "zh-Hant": "所有帳號"
-  },
-  "全部通过": {
-    "en": "All checks passed",
-    "ja": "すべて合格",
-    "zh-Hans": "全部通过",
-    "zh-Hant": "全部通過"
-  },
-  "共享 daemon": {
-    "en": "Shared daemon",
-    "ja": "共有 daemon",
-    "zh-Hans": "共享 daemon",
-    "zh-Hant": "共用 daemon"
-  },
-  "关于": {
-    "en": "About",
-    "ja": "このアプリについて",
-    "zh-Hans": "关于",
-    "zh-Hant": "關於"
-  },
   "关闭": {
     "en": "Close",
     "ja": "閉じる",
     "zh-Hans": "关闭",
     "zh-Hant": "關閉"
   },
-  "内置 CLI": {
-    "en": "Bundled CLI",
-    "ja": "組み込み CLI",
-    "zh-Hans": "内置 CLI",
-    "zh-Hant": "內建 CLI"
-  },
-  "内置 Codex CLI": {
-    "en": "Embedded Codex CLI",
-    "ja": "内蔵 Codex CLI",
-    "zh-Hans": "内置 Codex CLI",
-    "zh-Hant": "內建 Codex CLI"
-  },
-  "内部别名": {
-    "en": "Internal alias",
-    "ja": "内部別名",
-    "zh-Hans": "内部别名",
-    "zh-Hant": "內部別名"
-  },
-  "准备中…": {
-    "en": "Preparing…",
-    "ja": "準備中…",
-    "zh-Hans": "准备中…",
-    "zh-Hant": "準備中…"
-  },
-  "准备切换…": {
-    "en": "Preparing switch…",
-    "ja": "切り替え準備中…",
-    "zh-Hans": "准备切换…",
-    "zh-Hant": "準備切換…"
-  },
-  "准备重启…": {
-    "en": "Preparing restart…",
-    "ja": "再起動準備中…",
-    "zh-Hans": "准备重启…",
-    "zh-Hant": "準備重新啟動…"
-  },
-  "凭据存储方式": {
-    "en": "Credential storage",
-    "ja": "認証情報の保存方法",
-    "zh-Hans": "凭据存储方式",
-    "zh-Hant": "憑證儲存方式"
-  },
-  "分析会话缓存…": {
-    "en": "Analyze session cache…",
-    "ja": "セッションキャッシュを分析…",
-    "zh-Hans": "分析会话缓存…",
-    "zh-Hant": "分析工作階段快取…"
+  "关闭窗口后仍会在后台监控。停止监控不会中断当前任务。周额度仅供参考。": {
+    "en": "Monitoring continues in the background when you close the window. Stopping monitoring leaves running tasks alone. Weekly quota is for reference only.",
+    "ja": "ウィンドウを閉じても監視は続きます。監視を停止しても実行中のタスクは続きます。週間の残量は参考値です。",
+    "zh-Hans": "关闭窗口后仍会在后台监控。停止监控不会中断当前任务。周额度仅供参考。",
+    "zh-Hant": "關閉視窗後仍會在背景監控。停止監控不會中斷目前的任務。每週額度僅供參考。"
   },
   "分析失败": {
     "en": "Analysis failed",
     "ja": "分析に失敗しました",
     "zh-Hans": "分析失败",
     "zh-Hant": "分析失敗"
-  },
-  "切号后继续原聊天": {
-    "en": "Continue the original chat after switching",
-    "ja": "切り替え後に元のチャットを続行",
-    "zh-Hans": "切号后继续原聊天",
-    "zh-Hant": "切號後繼續原聊天"
-  },
-  "切换到": {
-    "en": "Switch to",
-    "ja": "切り替え先",
-    "zh-Hans": "切换到",
-    "zh-Hant": "切換到"
-  },
-  "切换到 %@ 并打开": {
-    "en": "Switch to %@ and open",
-    "ja": "%@ に切り替えて開く",
-    "zh-Hans": "切换到 %@ 并打开",
-    "zh-Hant": "切換到 %@ 並開啟"
-  },
-  "切换到 %@ 并重启 ChatGPT？": {
-    "en": "Switch to %@ and restart ChatGPT?",
-    "ja": "%@ に切り替えて ChatGPT を再起動しますか？",
-    "zh-Hans": "切换到 %@ 并重启 ChatGPT？",
-    "zh-Hant": "切換到 %@ 並重新啟動 ChatGPT？"
-  },
-  "切换到此账号并恢复": {
-    "en": "Switch to this account and restore",
-    "ja": "このアカウントに切り替えて復元",
-    "zh-Hans": "切换到此账号并恢复",
-    "zh-Hant": "切換到此帳號並恢復"
-  },
-  "切换外观": {
-    "en": "Switch appearance",
-    "ja": "外観を切り替え",
-    "zh-Hans": "切换外观",
-    "zh-Hant": "切換外觀"
-  },
-  "切换失败": {
-    "en": "Switch failed",
-    "ja": "切り替えに失敗しました",
-    "zh-Hans": "切换失败",
-    "zh-Hant": "切換失敗"
-  },
-  "切换完成": {
-    "en": "Switch complete",
-    "ja": "切り替えが完了しました",
-    "zh-Hans": "切换完成",
-    "zh-Hant": "切換完成"
-  },
-  "切换并恢复": {
-    "en": "Switch and restore",
-    "ja": "切り替えて復元",
-    "zh-Hans": "切换并恢复",
-    "zh-Hant": "切換並恢復"
-  },
-  "切换期间不要操作 ChatGPT。": {
-    "en": "Do not interact with ChatGPT during the switch.",
-    "ja": "切り替え中は ChatGPT を操作しないでください。",
-    "zh-Hans": "切换期间不要操作 ChatGPT。",
-    "zh-Hant": "切換期間請勿操作 ChatGPT。"
-  },
-  "切换策略": {
-    "en": "Switch strategy",
-    "ja": "切り替え方法",
-    "zh-Hans": "切换策略",
-    "zh-Hant": "切換策略"
-  },
-  "切换账号": {
-    "en": "Switch account",
-    "ja": "アカウントを切り替え",
-    "zh-Hans": "切换账号",
-    "zh-Hant": "切換帳號"
-  },
-  "切换账号…": {
-    "en": "Switch account…",
-    "ja": "アカウントを切り替え…",
-    "zh-Hans": "切换账号…",
-    "zh-Hant": "切換帳號…"
-  },
-  "切换账号并恢复": {
-    "en": "Switch account and restore",
-    "ja": "アカウントを切り替えて復元",
-    "zh-Hans": "切换账号并恢复",
-    "zh-Hant": "切換帳號並恢復"
-  },
-  "切换过程中请勿操作 ChatGPT。通常需要 6–20 秒。": {
-    "en": "Do not interact with ChatGPT while switching. This usually takes 6–20 seconds.",
-    "ja": "切り替え中は ChatGPT を操作しないでください。通常 6～20 秒かかります。",
-    "zh-Hans": "切换过程中请勿操作 ChatGPT。通常需要 6–20 秒。",
-    "zh-Hant": "切換過程中請勿操作 ChatGPT。通常需要 6–20 秒。"
-  },
-  "创建者": {
-    "en": "Created by",
-    "ja": "作成元",
-    "zh-Hans": "创建者",
-    "zh-Hant": "建立者"
-  },
-  "创建账号": {
-    "en": "Created by",
-    "ja": "作成アカウント",
-    "zh-Hans": "创建账号",
-    "zh-Hant": "建立帳號"
-  },
-  "别名": {
-    "en": "Alias",
-    "ja": "別名",
-    "zh-Hans": "别名",
-    "zh-Hant": "別名"
-  },
-  "别名不能为空、包含控制字符或以短横线开头": {
-    "en": "Enter an alias without control characters or a leading hyphen.",
-    "ja": "別名は必須です。制御文字や先頭のハイフンは使えません。",
-    "zh-Hans": "别名不能为空、包含控制字符或以短横线开头",
-    "zh-Hant": "別名不能為空、包含控制字元或以短橫線開頭"
-  },
-  "别名仅用于内部识别和历史 CLI 命令；列表优先显示账号真实名称。实际身份按 chatgpt_account_id 匹配。": {
-    "en": "Aliases are for internal identification and legacy CLI commands. The list prioritizes the real account name; identity is matched by chatgpt_account_id.",
-    "ja": "別名は内部識別と従来の CLI コマンド用です。一覧では実際のアカウント名を優先し、身元は chatgpt_account_id で照合します。",
-    "zh-Hans": "别名仅用于内部识别和历史 CLI 命令；列表优先显示账号真实名称。实际身份按 chatgpt_account_id 匹配。",
-    "zh-Hant": "別名僅用於內部識別與歷史 CLI 指令；列表優先顯示帳號真實名稱。實際身分依 chatgpt_account_id 比對。"
-  },
-  "别名无效": {
-    "en": "Invalid alias",
-    "ja": "別名が無効です",
-    "zh-Hans": "别名无效",
-    "zh-Hant": "別名無效"
   },
   "刷新": {
     "en": "Refresh",
@@ -773,42 +263,6 @@
     "zh-Hans": "刷新失败",
     "zh-Hant": "重新整理失敗"
   },
-  "刷新用量": {
-    "en": "Refresh quota",
-    "ja": "利用枠を更新",
-    "zh-Hans": "刷新用量",
-    "zh-Hant": "重新整理額度"
-  },
-  "刷新用量失败": {
-    "en": "Failed to refresh quota",
-    "ja": "利用枠の更新に失敗しました",
-    "zh-Hans": "刷新用量失败",
-    "zh-Hant": "重新整理額度失敗"
-  },
-  "刷新账号与会话": {
-    "en": "Refresh accounts and sessions",
-    "ja": "アカウントとセッションを更新",
-    "zh-Hans": "刷新账号与会话",
-    "zh-Hant": "重新整理帳號與工作階段"
-  },
-  "刷新账号用量": {
-    "en": "Refresh account quota",
-    "ja": "アカウントの利用枠を更新",
-    "zh-Hans": "刷新账号用量",
-    "zh-Hant": "重新整理帳號額度"
-  },
-  "刷新额度": {
-    "en": "Refresh quota",
-    "ja": "利用枠を更新",
-    "zh-Hans": "刷新额度",
-    "zh-Hant": "重新整理額度"
-  },
-  "刷新额度…": {
-    "en": "Refresh quota…",
-    "ja": "利用枠を更新…",
-    "zh-Hans": "刷新额度…",
-    "zh-Hant": "重新整理額度…"
-  },
   "剩余": {
     "en": "remaining",
     "ja": "残り",
@@ -821,47 +275,17 @@
     "zh-Hans": "剩余额度",
     "zh-Hant": "剩餘額度"
   },
-  "剩余额度低于该百分比时准备切换；0% 表示只在额度耗尽时切换。": {
-    "en": "Prepare to switch when remaining quota falls below this percentage; 0% means switch only when exhausted.",
-    "ja": "残り枠がこの割合を下回ったら切り替えを準備します。0% は枠を使い切った時だけ切り替えます。",
-    "zh-Hans": "剩余额度低于该百分比时准备切换；0% 表示只在额度耗尽时切换。",
-    "zh-Hant": "剩餘額度低於此百分比時準備切換；0% 表示只在額度耗盡時切換。"
-  },
-  "剩余额度阈值": {
-    "en": "Remaining quota threshold",
-    "ja": "残り枠のしきい値",
-    "zh-Hans": "剩余额度阈值",
-    "zh-Hant": "剩餘額度閾值"
-  },
-  "剩余额度阈值必须在 0 到 100 之间": {
-    "en": "The remaining quota threshold must be between 0 and 100.",
-    "ja": "残り枠のしきい値は 0 から 100 の間で指定してください。",
-    "zh-Hans": "剩余额度阈值必须在 0 到 100 之间",
-    "zh-Hant": "剩餘額度閾值必須在 0 到 100 之間"
-  },
-  "剩余额度阈值必须是数字": {
-    "en": "The remaining quota threshold must be a number.",
-    "ja": "残り枠のしきい値は数値で入力してください。",
-    "zh-Hans": "剩余额度阈值必须是数字",
-    "zh-Hant": "剩餘額度閾值必須是數字"
-  },
-  "剩余额度阈值（%）": {
-    "en": "Remaining quota threshold (%)",
-    "ja": "残り枠のしきい値（%）",
-    "zh-Hans": "剩余额度阈值（%）",
-    "zh-Hant": "剩餘額度閾值（%）"
+  "剩余额度已降至暂停阈值，正在暂停任务": {
+    "en": "Remaining quota reached the pause threshold. Pausing the task.",
+    "ja": "残りの利用枠が設定値に達したため、タスクを一時停止しています。",
+    "zh-Hans": "剩余额度已降至暂停阈值，正在暂停任务",
+    "zh-Hant": "剩餘額度已降至暫停門檻，正在暫停工作"
   },
   "加密推理项": {
     "en": "Encrypted reasoning items",
     "ja": "暗号化された推論項目",
     "zh-Hans": "加密推理项",
     "zh-Hant": "加密推理項目"
-  },
-  "加密推理项会原样回放，但服务端是否实际复用无法从客户端证明。": {
-    "en": "Encrypted reasoning items are replayed unchanged, but whether the server actually reuses them cannot be proven from the client.",
-    "ja": "暗号化された推論項目はそのまま再送されますが、サーバー側で実際に再利用されたかはクライアント側では確認できません。",
-    "zh-Hans": "加密推理项会原样回放，但服务端是否实际复用无法从客户端证明。",
-    "zh-Hant": "加密推理項目會原樣重送，但伺服器是否實際重用，用戶端無法證明。"
   },
   "压缩检查点": {
     "en": "Compaction checkpoints",
@@ -881,23 +305,11 @@
     "zh-Hans": "取消",
     "zh-Hant": "取消"
   },
-  "取消登录": {
-    "en": "Cancel sign-in",
-    "ja": "サインインをキャンセル",
-    "zh-Hans": "取消登录",
-    "zh-Hant": "取消登入"
-  },
   "另一条会话正在分析": {
     "en": "Another session is being analyzed",
     "ja": "別のセッションを分析中です",
     "zh-Hans": "另一条会话正在分析",
     "zh-Hant": "另一個工作階段正在分析"
-  },
-  "可正常使用": {
-    "en": "Ready",
-    "ja": "正常に使用できます",
-    "zh-Hans": "可正常使用",
-    "zh-Hant": "可正常使用"
   },
   "可用": {
     "en": "Available",
@@ -905,41 +317,11 @@
     "zh-Hans": "可用",
     "zh-Hant": "可用"
   },
-  "可留空，自动使用 accountN": {
-    "en": "Leave blank to use accountN",
-    "ja": "空欄の場合は accountN を使用",
-    "zh-Hans": "可留空，自动使用 accountN",
-    "zh-Hant": "可留空，自動使用 accountN"
-  },
   "同步": {
     "en": "Sync",
     "ja": "同期",
     "zh-Hans": "同步",
     "zh-Hant": "同步"
-  },
-  "同步失败": {
-    "en": "Sync failed",
-    "ja": "同期に失敗しました",
-    "zh-Hans": "同步失败",
-    "zh-Hant": "同步失敗"
-  },
-  "同步用量失败": {
-    "en": "Failed to sync quota",
-    "ja": "利用枠の同期に失敗しました",
-    "zh-Hans": "同步用量失败",
-    "zh-Hant": "同步額度失敗"
-  },
-  "名称不能为空": {
-    "en": "Name is required",
-    "ja": "名前を入力してください",
-    "zh-Hans": "名称不能为空",
-    "zh-Hant": "名稱不能為空"
-  },
-  "后端网络": {
-    "en": "Backend network",
-    "ja": "バックエンドネットワーク",
-    "zh-Hans": "后端网络",
-    "zh-Hant": "後端網路"
   },
   "后续窗口估算": {
     "en": "Estimated future windows",
@@ -959,29 +341,11 @@
     "zh-Hans": "含推理",
     "zh-Hant": "含推理"
   },
-  "启动登录…": {
-    "en": "Start sign-in…",
-    "ja": "サインインを開始…",
-    "zh-Hans": "启动登录…",
-    "zh-Hant": "啟動登入…"
-  },
   "启动队列": {
     "en": "Start queue",
     "ja": "キューを開始",
     "zh-Hans": "启动队列",
     "zh-Hant": "啟動佇列"
-  },
-  "启用自动接力": {
-    "en": "Enable auto relay",
-    "ja": "自動切り替えを有効化",
-    "zh-Hans": "启用自动接力",
-    "zh-Hant": "啟用自動接力"
-  },
-  "启用自动续跑": {
-    "en": "Enable auto-continue",
-    "ja": "自動継続を有効にする",
-    "zh-Hans": "启用自动续跑",
-    "zh-Hant": "啟用自動續跑"
   },
   "命中": {
     "en": "hit",
@@ -995,47 +359,11 @@
     "zh-Hans": "命令超时：%@",
     "zh-Hant": "命令逾時：%@"
   },
-  "图片文件": {
-    "en": "Images",
-    "ja": "画像ファイル",
-    "zh-Hans": "图片文件",
-    "zh-Hant": "圖片檔案"
-  },
-  "在 ChatGPT 中打开会话": {
-    "en": "Open in ChatGPT",
-    "ja": "ChatGPT で開く",
-    "zh-Hans": "在 ChatGPT 中打开会话",
-    "zh-Hant": "在 ChatGPT 中開啟對話"
-  },
-  "在 ChatGPT 中打开会话？": {
-    "en": "Open the session in ChatGPT?",
-    "ja": "ChatGPT でセッションを開きますか？",
-    "zh-Hans": "在 ChatGPT 中打开会话？",
-    "zh-Hant": "在 ChatGPT 中開啟工作階段？"
-  },
-  "在线": {
-    "en": "Online",
-    "ja": "オンライン",
-    "zh-Hans": "在线",
-    "zh-Hant": "線上"
-  },
-  "填写续跑提示词后会先中断所选轮次，再切号并发送提示词。": {
-    "en": "A prompt interrupts the selected active turn before switching and continuing the chat.",
-    "ja": "入力すると対象の実行中のターンを中断し、切り替え後にメッセージを送信します。",
-    "zh-Hans": "填写续跑提示词后会先中断所选轮次，再切号并发送提示词。",
-    "zh-Hant": "填寫續跑提示詞後會先中斷所選輪次，再切換帳號並傳送提示詞。"
-  },
   "处理中…": {
     "en": "Working…",
     "ja": "処理中…",
     "zh-Hans": "处理中…",
     "zh-Hant": "處理中…"
-  },
-  "备份": {
-    "en": "Backups",
-    "ja": "バックアップ",
-    "zh-Hans": "备份",
-    "zh-Hant": "備份"
   },
   "复制 ID": {
     "en": "Copy ID",
@@ -1049,65 +377,11 @@
     "zh-Hans": "外观",
     "zh-Hant": "外觀"
   },
-  "外观主题": {
-    "en": "Appearance",
-    "ja": "外観",
-    "zh-Hans": "外观主题",
-    "zh-Hant": "外觀主題"
-  },
-  "多账号 · 原会话接力 · 推理与缓存诊断": {
-    "en": "Multi-account · session handoff · reasoning and cache diagnostics",
-    "ja": "マルチアカウント · セッションの引き継ぎ · 推論とキャッシュの診断",
-    "zh-Hans": "多账号 · 原会话接力 · 推理与缓存诊断",
-    "zh-Hant": "多帳號 · 原工作階段接力 · 推理與快取診斷"
-  },
   "失败": {
     "en": "Fail",
     "ja": "失敗",
     "zh-Hans": "失败",
     "zh-Hant": "失敗"
-  },
-  "失败会自动恢复备份并重启 ChatGPT。": {
-    "en": "On failure, the backup is restored and ChatGPT is restarted automatically.",
-    "ja": "失敗時はバックアップを復元し、ChatGPT を自動で再起動します。",
-    "zh-Hans": "失败会自动恢复备份并重启 ChatGPT。",
-    "zh-Hant": "失敗時會自動恢復備份並重新啟動 ChatGPT。"
-  },
-  "失败处理": {
-    "en": "Failure handling",
-    "ja": "失敗時の処理",
-    "zh-Hans": "失败处理",
-    "zh-Hant": "失敗處理"
-  },
-  "失败项": {
-    "en": "Failures",
-    "ja": "失敗",
-    "zh-Hans": "失败项",
-    "zh-Hant": "失敗項"
-  },
-  "头像已更新": {
-    "en": "Avatar updated",
-    "ja": "アバターを更新しました",
-    "zh-Hans": "头像已更新",
-    "zh-Hant": "頭像已更新"
-  },
-  "头像更新失败": {
-    "en": "Failed to update avatar",
-    "ja": "アバターの更新に失敗しました",
-    "zh-Hans": "头像更新失败",
-    "zh-Hant": "頭像更新失敗"
-  },
-  "好": {
-    "en": "OK",
-    "ja": "OK",
-    "zh-Hans": "好",
-    "zh-Hant": "好"
-  },
-  "如果 ChatGPT 未运行，macOS 会按需启动它。": {
-    "en": "If ChatGPT is not running, macOS will start it when needed.",
-    "ja": "ChatGPT が起動していない場合は、macOS が必要に応じて起動します。",
-    "zh-Hans": "如果 ChatGPT 未运行，macOS 会按需启动它。",
-    "zh-Hant": "如果 ChatGPT 未執行，macOS 會視需要啟動它。"
   },
   "存在结果不确定的操作，请先检查原聊天；禁止自动重试": {
     "en": "An operation has an uncertain result; inspect the original chat before retrying",
@@ -1127,35 +401,11 @@
     "zh-Hans": "存在额外账户限制，需在 Codex 中检查",
     "zh-Hant": "存在額外賬戶限制，需在 Codex 中檢查"
   },
-  "守护设置": {
-    "en": "Guard settings",
-    "ja": "監視設定",
-    "zh-Hans": "守护设置",
-    "zh-Hant": "守護設定"
-  },
-  "安全边界": {
-    "en": "Safety boundaries",
-    "ja": "安全上の制約",
-    "zh-Hans": "安全边界",
-    "zh-Hant": "安全邊界"
-  },
-  "安装、认证、进程、数据库、网络与切换记录": {
-    "en": "Installation, authentication, processes, databases, network, and switch history",
-    "ja": "インストール、認証、プロセス、データベース、ネットワーク、切り替え履歴",
-    "zh-Hans": "安装、认证、进程、数据库、网络与切换记录",
-    "zh-Hant": "安裝、認證、程序、資料庫、網路與切換記錄"
-  },
   "完整数值": {
     "en": "Full values",
     "ja": "省略なしの数値",
     "zh-Hans": "完整数值",
     "zh-Hant": "完整數值"
-  },
-  "小时额度低时中断，恢复后在原聊天继续；无需重启 ChatGPT": {
-    "en": "Pause at low hourly quota and continue the original chat after recovery; no ChatGPT restart",
-    "ja": "時間枠の残量が少ないと中断し、回復後に元のチャットで続行。ChatGPT の再起動は不要",
-    "zh-Hans": "小时额度低时中断，恢复后在原聊天继续；无需重启 ChatGPT",
-    "zh-Hant": "小時額度低時中斷，恢復後在原聊天繼續；無需重啟 ChatGPT"
   },
   "小时额度尚未达到续跑阈值": {
     "en": "Hourly quota has not reached the recovery threshold",
@@ -1187,29 +437,11 @@
     "zh-Hans": "小时额度重置时间已过期，等待服务刷新",
     "zh-Hant": "小時額度重置時間已過期，等待服務刷新"
   },
-  "尚未运行诊断": {
-    "en": "Diagnostics have not run yet",
-    "ja": "診断はまだ実行されていません",
-    "zh-Hans": "尚未运行诊断",
-    "zh-Hant": "尚未執行診斷"
-  },
-  "就绪": {
-    "en": "Ready",
-    "ja": "準備完了",
-    "zh-Hans": "就绪",
-    "zh-Hant": "就緒"
-  },
   "工作目录": {
     "en": "Working directory",
     "ja": "作業ディレクトリ",
     "zh-Hans": "工作目录",
     "zh-Hant": "工作目錄"
-  },
-  "已使用": {
-    "en": "Used",
-    "ja": "使用済み",
-    "zh-Hans": "已使用",
-    "zh-Hant": "已使用"
   },
   "已保存": {
     "en": "Saved",
@@ -1217,23 +449,11 @@
     "zh-Hans": "已保存",
     "zh-Hant": "已儲存"
   },
-  "已切换到": {
-    "en": "Switched to",
-    "ja": "切り替えました",
-    "zh-Hans": "已切换到",
-    "zh-Hant": "已切換到"
-  },
-  "已切换到 %@": {
-    "en": "Switched to %@",
-    "ja": "%@ に切り替えました",
-    "zh-Hans": "已切换到 %@",
-    "zh-Hant": "已切換到 %@"
-  },
-  "已切换到 %@（%@，%d ms）": {
-    "en": "Switched to %@ (%@, %d ms)",
-    "ja": "%@ に切り替えました（%@、%d ms）",
-    "zh-Hans": "已切换到 %@（%@，%d ms）",
-    "zh-Hant": "已切換到 %@（%@，%d ms）"
+  "已停止监控": {
+    "en": "Monitoring stopped",
+    "ja": "監視を停止しました",
+    "zh-Hans": "已停止监控",
+    "zh-Hant": "已停止監控"
   },
   "已取消": {
     "en": "Cancelled",
@@ -1241,35 +461,11 @@
     "zh-Hans": "已取消",
     "zh-Hant": "已取消"
   },
-  "已取消登录": {
-    "en": "Sign-in cancelled",
-    "ja": "サインインをキャンセルしました",
-    "zh-Hans": "已取消登录",
-    "zh-Hant": "已取消登入"
-  },
-  "已在 ChatGPT 中打开会话": {
-    "en": "Opened the session in ChatGPT",
-    "ja": "ChatGPT でセッションを開きました",
-    "zh-Hans": "已在 ChatGPT 中打开会话",
-    "zh-Hant": "已在 ChatGPT 中開啟工作階段"
-  },
   "已复制": {
     "en": "Copied",
     "ja": "コピーしました",
     "zh-Hans": "已复制",
     "zh-Hant": "已複製"
-  },
-  "已恢复默认头像": {
-    "en": "Default avatar restored",
-    "ja": "既定のアバターに戻しました",
-    "zh-Hans": "已恢复默认头像",
-    "zh-Hant": "已恢復預設頭像"
-  },
-  "已打开 ChatGPT 最近会话": {
-    "en": "Opened the recent ChatGPT session",
-    "ja": "ChatGPT の最近のセッションを開きました",
-    "zh-Hans": "已打开 ChatGPT 最近会话",
-    "zh-Hant": "已開啟 ChatGPT 最近的工作階段"
   },
   "已用": {
     "en": "used",
@@ -1277,11 +473,11 @@
     "zh-Hans": "已用",
     "zh-Hant": "已用"
   },
-  "已用时 %d 秒": {
-    "en": "Elapsed %d s",
-    "ja": "経過時間 %d 秒",
-    "zh-Hans": "已用时 %d 秒",
-    "zh-Hant": "已用時 %d 秒"
+  "已结束": {
+    "en": "Finished",
+    "ja": "終了",
+    "zh-Hans": "已结束",
+    "zh-Hant": "已結束"
   },
   "已续跑 %d 次": {
     "en": "Continued %d times",
@@ -1301,35 +497,11 @@
     "zh-Hans": "并行",
     "zh-Hant": "並行"
   },
-  "并重启 ChatGPT？": {
-    "en": "and restart ChatGPT?",
-    "ja": "して ChatGPT を再起動しますか？",
-    "zh-Hans": "并重启 ChatGPT？",
-    "zh-Hant": "並重新啟動 ChatGPT？"
-  },
-  "退出 Relay 后，守护仍会在后台运行。停止守护会保留正在执行的任务。周额度仅供参考。": {
-    "en": "Quota Guard keeps running after you quit Relay. Stopping it leaves active tasks running. Weekly quota is shown for reference.",
-    "ja": "Relay を終了しても監視は続きます。監視を停止しても実行中のタスクは続きます。週間の利用枠は参考値です。",
-    "zh-Hans": "退出 Relay 后，守护仍会在后台运行。停止守护会保留正在执行的任务。周额度仅供参考。",
-    "zh-Hant": "退出 Relay 後，守護仍會在背景執行。停止守護不會中斷執行中的工作。週額度僅供參考。"
-  },
-  "开始守护": {
-    "en": "Start guard",
+  "开始监控": {
+    "en": "Start monitoring",
     "ja": "監視を開始",
-    "zh-Hans": "开始守护",
-    "zh-Hant": "開始守護"
-  },
-  "开始登录": {
-    "en": "Start sign-in",
-    "ja": "サインインを開始",
-    "zh-Hans": "开始登录",
-    "zh-Hant": "開始登入"
-  },
-  "开始诊断": {
-    "en": "Run diagnostics",
-    "ja": "診断を実行",
-    "zh-Hans": "开始诊断",
-    "zh-Hant": "開始診斷"
+    "zh-Hans": "开始监控",
+    "zh-Hant": "開始監控"
   },
   "异常": {
     "en": "Error",
@@ -1349,59 +521,11 @@
     "zh-Hans": "当前分析完成后会自动读取这条会话；也可以稍后手动重试。",
     "zh-Hant": "目前分析完成後會自動讀取這個工作階段；也可以稍後手動重試。"
   },
-  "当前未登录 Codex": {
-    "en": "Not signed in to Codex",
-    "ja": "Codex にログインしていません",
-    "zh-Hans": "当前未登录 Codex",
-    "zh-Hant": "目前尚未登入 Codex"
-  },
-  "当前账号": {
-    "en": "Current account",
-    "ja": "現在",
-    "zh-Hans": "当前账号",
-    "zh-Hant": "目前帳號"
-  },
-  "当前账号创建": {
-    "en": "Created by active account",
-    "ja": "現在のアカウントで作成",
-    "zh-Hans": "当前账号创建",
-    "zh-Hant": "由目前帳號建立"
-  },
-  "当前账号尚未纳入仓库": {
-    "en": "This account is not in the account store yet",
-    "ja": "このアカウントはアカウント保管庫に未登録です",
-    "zh-Hans": "当前账号尚未纳入仓库",
-    "zh-Hant": "目前帳號尚未加入帳號庫"
-  },
-  "当前账号已捕获": {
-    "en": "Active account captured",
-    "ja": "現在のアカウントを取り込みました",
-    "zh-Hans": "当前账号已捕获",
-    "zh-Hant": "目前已擷取帳號"
-  },
-  "当前账号已捕获为 %@": {
-    "en": "Active account captured as %@",
-    "ja": "現在のアカウントを %@ として取り込みました",
-    "zh-Hans": "当前账号已捕获为 %@",
-    "zh-Hant": "目前已擷取帳號為 %@"
-  },
-  "当前额度已耗尽": {
-    "en": "Current quota is exhausted",
-    "ja": "現在の利用枠に達しました",
-    "zh-Hans": "当前额度已耗尽",
-    "zh-Hant": "目前額度已用完"
-  },
-  "当前：%@ · %@": {
-    "en": "Current: %@ · %@",
-    "ja": "現在：%@ · %@",
-    "zh-Hans": "当前：%@ · %@",
-    "zh-Hant": "目前：%@ · %@"
-  },
-  "影响 Token、缓存和推理等大数字的显示方式；简写只改变展示，不改变统计数据。": {
-    "en": "Controls how large Token, cache, and reasoning numbers are shown. Compact mode only changes display, not statistics.",
-    "ja": "Token、キャッシュ、推論などの大きな数値の表示方法を変更します。短縮表示は見た目だけで、統計値は変わりません。",
-    "zh-Hans": "影响 Token、缓存和推理等大数字的显示方式；简写只改变展示，不改变统计数据。",
-    "zh-Hant": "影響 Token、快取與推理等大數字的顯示方式；簡寫只改變顯示，不改變統計資料。"
+  "待确认": {
+    "en": "Needs confirmation",
+    "ja": "要確認",
+    "zh-Hans": "待确认",
+    "zh-Hant": "待確認"
   },
   "总 Token（输入 + 输出）": {
     "en": "Total tokens (input + output)",
@@ -1409,47 +533,17 @@
     "zh-Hans": "总 Token（输入 + 输出）",
     "zh-Hant": "總 Token（輸入 + 輸出）"
   },
-  "总缓存": {
-    "en": "Total cached",
-    "ja": "合計キャッシュ",
-    "zh-Hans": "总缓存",
-    "zh-Hant": "總快取"
-  },
-  "恢复会话": {
-    "en": "Restore session",
-    "ja": "セッションを復元",
-    "zh-Hans": "恢复会话",
-    "zh-Hant": "恢復工作階段"
-  },
   "恢复阈值（%）": {
     "en": "Recovery threshold (%)",
     "ja": "回復しきい値（%）",
     "zh-Hans": "恢复阈值（%）",
     "zh-Hant": "恢復閾值（%）"
   },
-  "恢复默认头像": {
-    "en": "Reset avatar",
-    "ja": "既定のアバターに戻す",
-    "zh-Hans": "恢复默认头像",
-    "zh-Hant": "恢復預設頭像"
-  },
-  "我确认现在退出并重启 ChatGPT": {
-    "en": "I confirm that I want to quit and restart ChatGPT now",
-    "ja": "ChatGPT を終了して再起動することに同意します",
-    "zh-Hans": "我确认现在退出并重启 ChatGPT",
-    "zh-Hant": "我確認現在結束並重新啟動 ChatGPT"
-  },
   "所有主机": {
     "en": "All hosts",
     "ja": "すべてのホスト",
     "zh-Hans": "所有主机",
     "zh-Hant": "所有主機"
-  },
-  "所有文件": {
-    "en": "All files",
-    "ja": "すべてのファイル",
-    "zh-Hans": "所有文件",
-    "zh-Hant": "所有檔案"
   },
   "所选对话暂未连接到 App": {
     "en": "Selected chat is not currently connected to the app",
@@ -1469,83 +563,17 @@
     "zh-Hans": "所选聊天已经归档",
     "zh-Hant": "所選聊天已經歸檔"
   },
-  "打开 ChatGPT 失败": {
-    "en": "Failed to open ChatGPT",
-    "ja": "ChatGPT を開けませんでした",
-    "zh-Hans": "打开 ChatGPT 失败",
-    "zh-Hant": "開啟 ChatGPT 失敗"
+  "打开 Codex Auto Resume": {
+    "en": "Open Codex Auto Resume",
+    "ja": "Codex Auto Resume を開く",
+    "zh-Hans": "打开 Codex Auto Resume",
+    "zh-Hant": "開啟 Codex Auto Resume"
   },
-  "打开 ChatGPT 最近会话？": {
-    "en": "Open the recent ChatGPT session?",
-    "ja": "ChatGPT の最近のセッションを開きますか？",
-    "zh-Hans": "打开 ChatGPT 最近会话？",
-    "zh-Hant": "開啟 ChatGPT 最近的工作階段？"
-  },
-  "打开 Codex Relay": {
-    "en": "Open Codex Relay",
-    "ja": "Codex Relay を開く",
-    "zh-Hans": "打开 Codex Relay",
-    "zh-Hant": "開啟 Codex Relay"
-  },
-  "打开使用文档": {
-    "en": "Open usage guide",
-    "ja": "使い方ドキュメントを開く",
-    "zh-Hans": "打开使用文档",
-    "zh-Hant": "開啟使用文件"
-  },
-  "打开凭据仓库": {
-    "en": "Open credential store",
-    "ja": "認証情報ストアを開く",
-    "zh-Hans": "打开凭据仓库",
-    "zh-Hant": "開啟憑證倉庫"
-  },
-  "打开完整文档": {
-    "en": "Open full documentation",
-    "ja": "ドキュメント全体を開く",
-    "zh-Hans": "打开完整文档",
-    "zh-Hant": "開啟完整文件"
-  },
-  "打开指定会话": {
-    "en": "Open selected session",
-    "ja": "指定したセッションを開く",
-    "zh-Hans": "打开指定会话",
-    "zh-Hant": "開啟指定工作階段"
-  },
-  "打开文档": {
-    "en": "Open documentation",
-    "ja": "ドキュメントを開く",
-    "zh-Hans": "打开文档",
-    "zh-Hant": "開啟文件"
-  },
-  "打开文档失败": {
-    "en": "Failed to open documentation",
-    "ja": "ドキュメントを開けませんでした",
-    "zh-Hans": "打开文档失败",
-    "zh-Hant": "開啟文件失敗"
-  },
-  "打开最近会话": {
-    "en": "Open the most recent session",
-    "ja": "最新のセッションを開く",
-    "zh-Hans": "打开最近会话",
-    "zh-Hant": "開啟最近的對話"
-  },
-  "打开目录失败": {
-    "en": "Failed to open directory",
-    "ja": "ディレクトリを開けませんでした",
-    "zh-Hans": "打开目录失败",
-    "zh-Hant": "開啟目錄失敗"
-  },
-  "打开账号管理": {
-    "en": "Open account management",
-    "ja": "アカウント管理を開く",
-    "zh-Hans": "打开账号管理",
-    "zh-Hant": "開啟帳號管理"
-  },
-  "找不到 codex-relay。请确认已运行 install.sh，或设置 CODEX_RELAY_BIN。": {
-    "en": "codex-relay was not found. Run install.sh or set CODEX_RELAY_BIN.",
-    "ja": "codex-relay が見つかりません。install.sh を実行するか、CODEX_RELAY_BIN を設定してください。",
-    "zh-Hans": "找不到 codex-relay。请确认已运行 install.sh，或设置 CODEX_RELAY_BIN。",
-    "zh-Hant": "找不到 codex-relay。請確認已執行 install.sh，或設定 CODEX_RELAY_BIN。"
+  "找不到 codex-auto-resume。请确认已运行 install.sh，或设置 CODEX_RELAY_BIN。": {
+    "en": "codex-auto-resume was not found. Run install.sh or set CODEX_RELAY_BIN.",
+    "ja": "codex-auto-resume が見つかりません。install.sh を実行するか、CODEX_RELAY_BIN を設定してください。",
+    "zh-Hans": "找不到 codex-auto-resume。请确认已运行 install.sh，或设置 CODEX_RELAY_BIN。",
+    "zh-Hant": "找不到 codex-auto-resume。請確認已執行 install.sh，或設定 CODEX_RELAY_BIN。"
   },
   "找不到可识别的 Codex App": {
     "en": "Recognized Codex app not found",
@@ -1558,18 +586,6 @@
     "ja": "チャットをドラッグして並べ替えます。キューを開始すると、前のタスクが終了してから次のタスクが再開します。実行中のタスクには影響しません。",
     "zh-Hans": "拖动会话排序。启动队列后，上一个任务结束才会继续下一个。正在运行的任务不受影响。",
     "zh-Hant": "拖曳會話排序。啟動佇列後，上一項工作結束才會繼續下一項。執行中的工作不受影響。"
-  },
-  "捕获失败": {
-    "en": "Capture failed",
-    "ja": "取り込みに失敗しました",
-    "zh-Hans": "捕获失败",
-    "zh-Hant": "擷取失敗"
-  },
-  "捕获当前账号": {
-    "en": "Capture active account",
-    "ja": "現在のアカウントを取り込む",
-    "zh-Hans": "捕获当前账号",
-    "zh-Hant": "擷取目前帳號"
   },
   "接口重置时间": {
     "en": "Reported reset time",
@@ -1631,23 +647,11 @@
     "zh-Hans": "操作完成",
     "zh-Hant": "操作完成"
   },
-  "操作摘要": {
-    "en": "Action summary",
-    "ja": "操作の概要",
-    "zh-Hans": "操作摘要",
-    "zh-Hant": "操作摘要"
-  },
   "数字格式": {
     "en": "Number format",
     "ja": "数値の表示形式",
     "zh-Hans": "数字格式",
     "zh-Hant": "數字格式"
-  },
-  "数据与同步": {
-    "en": "Data & sync",
-    "ja": "データと同期",
-    "zh-Hans": "数据与同步",
-    "zh-Hant": "資料與同步"
   },
   "无推理": {
     "en": "No reasoning",
@@ -1655,35 +659,41 @@
     "zh-Hans": "无推理",
     "zh-Hant": "無推理"
   },
-  "无法启动 codex-relay：%@": {
-    "en": "Could not start codex-relay: %@",
-    "ja": "codex-relay を起動できません：%@",
-    "zh-Hans": "无法启动 codex-relay：%@",
-    "zh-Hant": "無法啟動 codex-relay：%@"
+  "无法启动 codex-auto-resume：%@": {
+    "en": "Could not start codex-auto-resume: %@",
+    "ja": "codex-auto-resume を起動できません：%@",
+    "zh-Hans": "无法启动 codex-auto-resume：%@",
+    "zh-Hant": "無法啟動 codex-auto-resume：%@"
   },
-  "无法打开图形界面（无桌面环境或缺少显示服务）：%@": {
-    "en": "Cannot open the graphical interface (no desktop environment or display service): %@",
-    "ja": "グラフィカルインターフェースを開けません（デスクトップ環境または表示サービスがありません）：%@",
-    "zh-Hans": "无法打开图形界面（无桌面环境或缺少显示服务）：%@",
-    "zh-Hant": "無法開啟圖形介面（無桌面環境或缺少顯示服務）：%@"
+  "无法确认任务状态，请在 Codex 中重新打开会话": {
+    "en": "Could not check the task status. Reopen the chat in Codex.",
+    "ja": "タスクの状態を確認できません。Codex でチャットを開き直してください。",
+    "zh-Hans": "无法确认任务状态，请在 Codex 中重新打开会话",
+    "zh-Hant": "無法確認工作狀態，請在 Codex 中重新開啟會話"
   },
-  "无法解析 codex-relay 输出：%@": {
-    "en": "Could not parse codex-relay output: %@",
-    "ja": "codex-relay の出力を解析できません：%@",
-    "zh-Hans": "无法解析 codex-relay 输出：%@",
-    "zh-Hant": "無法解析 codex-relay 輸出：%@"
+  "无法获取任务进度，请检查网络和登录状态": {
+    "en": "Could not check task progress. Check your connection and make sure you are signed in.",
+    "ja": "タスクの進み具合を取得できません。ネットワークとログイン状態を確認してください。",
+    "zh-Hans": "无法获取任务进度，请检查网络和登录状态",
+    "zh-Hant": "無法取得工作進度，請檢查網路和登入狀態"
   },
-  "无法读取图片文件。": {
-    "en": "Could not read the image file.",
-    "ja": "画像ファイルを読み込めません。",
-    "zh-Hans": "无法读取图片文件。",
-    "zh-Hant": "無法讀取圖片檔案。"
+  "无法解析 codex-auto-resume 输出：%@": {
+    "en": "Could not parse codex-auto-resume output: %@",
+    "ja": "codex-auto-resume の出力を解析できません：%@",
+    "zh-Hans": "无法解析 codex-auto-resume 输出：%@",
+    "zh-Hant": "無法解析 codex-auto-resume 輸出：%@"
   },
-  "无法转换为 PNG 图片。": {
-    "en": "Could not convert the image to PNG.",
-    "ja": "画像を PNG に変換できません。",
-    "zh-Hans": "无法转换为 PNG 图片。",
-    "zh-Hant": "無法轉換為 PNG 圖片。"
+  "无法读取 Codex 返回的结果，请检查原会话": {
+    "en": "Could not read the result from Codex. Check the original chat.",
+    "ja": "Codex から結果を読み取れません。元のチャットを確認してください。",
+    "zh-Hans": "无法读取 Codex 返回的结果，请检查原会话",
+    "zh-Hant": "無法讀取 Codex 傳回的結果，請檢查原會話"
+  },
+  "无法读取任务设置，请在 Codex 中重新打开会话": {
+    "en": "Could not read task settings. Reopen the chat in Codex.",
+    "ja": "タスクの設定を読み取れません。Codex でチャットを開き直してください。",
+    "zh-Hans": "无法读取任务设置，请在 Codex 中重新打开会话",
+    "zh-Hant": "無法讀取工作設定，請在 Codex 中重新開啟會話"
   },
   "日本語": {
     "en": "日本語",
@@ -1691,29 +701,17 @@
     "zh-Hans": "日本語",
     "zh-Hant": "日本語"
   },
-  "显示 5 小时 / 每周窗口已经消耗了多少。": {
-    "en": "Show how much of the 5-hour / weekly window has been used.",
-    "ja": "5時間枠／週間枠の使用量を表示します。",
-    "zh-Hans": "显示 5 小时 / 每周窗口已经消耗了多少。",
-    "zh-Hant": "顯示 5 小時／每週窗口已消耗多少。"
-  },
-  "显示名称": {
-    "en": "Display name",
-    "ja": "表示名",
-    "zh-Hans": "显示名称",
-    "zh-Hant": "顯示名稱"
+  "是否在额度充足时自动继续这项已中断的任务？": {
+    "en": "Resume this interrupted task automatically when quota is available?",
+    "ja": "利用枠に余裕があるときに、中断したタスクを自動的に再開しますか？",
+    "zh-Hans": "是否在额度充足时自动继续这项已中断的任务？",
+    "zh-Hant": "是否在額度充足時自動繼續這項已中斷的工作？"
   },
   "显示完整数字，例如 1,234,567。": {
     "en": "Show full numbers, for example 1,234,567.",
     "ja": "全桁で表示します（例：1,234,567）。",
     "zh-Hans": "显示完整数字，例如 1,234,567。",
     "zh-Hant": "顯示完整數字，例如 1,234,567。"
-  },
-  "显示还有多少可用额度，第一眼更直观。": {
-    "en": "Show how much quota remains at a glance.",
-    "ja": "残りの利用可能量をひと目で確認できます。",
-    "zh-Hans": "显示还有多少可用额度，第一眼更直观。",
-    "zh-Hant": "顯示還剩多少可用額度，一眼就能看懂。"
   },
   "暂无会话": {
     "en": "No sessions yet",
@@ -1727,11 +725,11 @@
     "zh-Hans": "暂无可显示的聊天",
     "zh-Hant": "暫無可顯示的聊天"
   },
-  "暂无数据": {
-    "en": "No data",
-    "ja": "データはありません",
-    "zh-Hans": "暂无数据",
-    "zh-Hant": "尚無資料"
+  "暂时无法获取任务进度，稍后会重试": {
+    "en": "Could not check task progress. Retrying shortly.",
+    "ja": "タスクの進み具合を取得できません。まもなく再試行します。",
+    "zh-Hans": "暂时无法获取任务进度，稍后会重试",
+    "zh-Hant": "暫時無法取得工作進度，稍後會重試"
   },
   "暂未核验聊天持久性，请在 Codex 中打开原聊天后刷新": {
     "en": "Persistence not verified; open the original chat in Codex and refresh",
@@ -1745,29 +743,11 @@
     "zh-Hans": "暗色",
     "zh-Hant": "深色"
   },
-  "更换头像": {
-    "en": "Change avatar",
-    "ja": "アバターを変更",
-    "zh-Hans": "更换头像",
-    "zh-Hant": "更換頭像"
-  },
-  "更换头像…": {
-    "en": "Change avatar…",
-    "ja": "アバターを変更…",
-    "zh-Hans": "更换头像…",
-    "zh-Hant": "更換頭像…"
-  },
   "更新时间": {
     "en": "Updated",
     "ja": "更新日時",
     "zh-Hans": "更新时间",
     "zh-Hant": "更新時間"
-  },
-  "最佳额度": {
-    "en": "Most remaining quota",
-    "ja": "残量の多い順",
-    "zh-Hans": "最佳额度",
-    "zh-Hant": "最佳額度"
   },
   "最新会话": {
     "en": "Latest session",
@@ -1775,29 +755,11 @@
     "zh-Hans": "最新会话",
     "zh-Hant": "最新工作階段"
   },
-  "最近事件": {
-    "en": "Last event",
-    "ja": "最新イベント",
-    "zh-Hans": "最近事件",
-    "zh-Hant": "最近事件"
-  },
   "最近会话": {
     "en": "Recent sessions",
     "ja": "最近のセッション",
     "zh-Hans": "最近会话",
     "zh-Hant": "最近的工作階段"
-  },
-  "最近刷新": {
-    "en": "Last refreshed",
-    "ja": "最終更新",
-    "zh-Hans": "最近刷新",
-    "zh-Hant": "最近更新"
-  },
-  "最近校验": {
-    "en": "Last verified",
-    "ja": "最終検証",
-    "zh-Hans": "最近校验",
-    "zh-Hant": "最近驗證"
   },
   "有结构化额度耗尽错误": {
     "en": "The turn has a structured quota-exhaustion error",
@@ -1811,54 +773,6 @@
     "zh-Hans": "服务器仍报告额度限制，等待状态刷新",
     "zh-Hant": "服務器仍報告額度限制，等待狀態刷新"
   },
-  "未刷新": {
-    "en": "Not refreshed",
-    "ja": "未更新",
-    "zh-Hans": "未刷新",
-    "zh-Hant": "尚未更新"
-  },
-  "未命名账号": {
-    "en": "Unnamed account",
-    "ja": "名前のないアカウント",
-    "zh-Hans": "未命名账号",
-    "zh-Hant": "未命名帳號"
-  },
-  "未归属": {
-    "en": "Unassigned",
-    "ja": "未割り当て",
-    "zh-Hans": "未归属",
-    "zh-Hant": "未歸屬"
-  },
-  "未找到": {
-    "en": "Not found",
-    "ja": "見つかりません",
-    "zh-Hans": "未找到",
-    "zh-Hant": "找不到"
-  },
-  "未找到文档": {
-    "en": "Documentation not found",
-    "ja": "ドキュメントが見つかりません",
-    "zh-Hans": "未找到文档",
-    "zh-Hant": "找不到文件"
-  },
-  "未检测到桌面 App；请使用 CLI 或切换账号。": {
-    "en": "Desktop app not detected; use the CLI or switch accounts.",
-    "ja": "デスクトップ App が見つかりません。CLI を使用するか、アカウントを切り替えてください。",
-    "zh-Hans": "未检测到桌面 App；请使用 CLI 或切换账号。",
-    "zh-Hant": "未偵測到桌面 App；請使用 CLI 或切換帳號。"
-  },
-  "未检测到活动账号": {
-    "en": "No active account detected",
-    "ja": "使用中のアカウントがありません",
-    "zh-Hans": "未检测到活动账号",
-    "zh-Hant": "未偵測到使用中帳號"
-  },
-  "未登录 Codex": {
-    "en": "Not signed in to Codex",
-    "ja": "Codex にログインしていません",
-    "zh-Hans": "未登录 Codex",
-    "zh-Hant": "尚未登入 Codex"
-  },
   "未知": {
     "en": "Unknown",
     "ja": "不明",
@@ -1871,29 +785,11 @@
     "zh-Hans": "未知错误",
     "zh-Hant": "未知錯誤"
   },
-  "未纳入账号仓库": {
-    "en": "Not in account store",
-    "ja": "アカウント保管庫に未登録",
-    "zh-Hans": "未纳入账号仓库",
-    "zh-Hant": "未加入帳號倉庫"
-  },
-  "未运行": {
-    "en": "Not running",
-    "ja": "停止中",
-    "zh-Hans": "未运行",
-    "zh-Hant": "未執行"
-  },
   "未连接": {
     "en": "Disconnected",
     "ja": "未接続",
     "zh-Hans": "未连接",
     "zh-Hant": "未連線"
-  },
-  "末缓存": {
-    "en": "Last cached",
-    "ja": "最後のキャッシュ",
-    "zh-Hans": "末缓存",
-    "zh-Hant": "最後快取"
   },
   "末轮缓存命中率": {
     "en": "Last-turn cache hit rate",
@@ -1919,6 +815,12 @@
     "zh-Hans": "本机",
     "zh-Hant": "本機"
   },
+  "本次执行已结束": {
+    "en": "This run has finished.",
+    "ja": "今回の実行は終了しました。",
+    "zh-Hans": "本次执行已结束",
+    "zh-Hant": "本次執行已結束"
+  },
   "本轮已中断": {
     "en": "Turn interrupted",
     "ja": "ターンは中断されています",
@@ -1943,17 +845,11 @@
     "zh-Hans": "查看全部",
     "zh-Hant": "查看全部"
   },
-  "查看创建账号、工作目录，并切换账号后继续同一会话。": {
-    "en": "View the creator, working directory, and continue the same session after switching accounts.",
-    "ja": "作成アカウント、作業ディレクトリを確認し、アカウント切り替え後に同じセッションを続行します。",
-    "zh-Hans": "查看创建账号、工作目录，并切换账号后继续同一会话。",
-    "zh-Hant": "查看建立帳號、工作目錄，並在切換帳號後繼續同一個工作階段。"
-  },
-  "查看额度、状态，并切换后恢复原会话。": {
-    "en": "View quota and status, then restore the original session after switching.",
-    "ja": "利用枠と状態を確認し、切り替え後に元のセッションを復元します。",
-    "zh-Hans": "查看额度、状态，并切换后恢复原会话。",
-    "zh-Hant": "查看額度、狀態，並在切換後恢復原始工作階段。"
+  "查看工作目录和 Token 用量。": {
+    "en": "View the working directory and token usage.",
+    "ja": "作業ディレクトリとトークン使用量を確認できます。",
+    "zh-Hans": "查看工作目录和 Token 用量。",
+    "zh-Hant": "檢視工作目錄和 Token 用量。"
   },
   "校验": {
     "en": "Verify",
@@ -1961,53 +857,11 @@
     "zh-Hans": "校验",
     "zh-Hant": "驗證"
   },
-  "校验 // %@": {
-    "en": "Verified at %@",
-    "ja": "検証日時 · %@",
-    "zh-Hans": "校验 · %@",
-    "zh-Hant": "驗證時間 · %@"
-  },
-  "桌面 App": {
-    "en": "Desktop app",
-    "ja": "デスクトップ App",
-    "zh-Hans": "桌面 App",
-    "zh-Hant": "桌面 App"
-  },
-  "桌面 App 通过官方支持的“替换 auth.json + 重启”切换，不做进程内凭据注入。": {
-    "en": "The desktop app switches via the supported “replace auth.json + restart” path; no in-process credential injection is used.",
-    "ja": "デスクトップ App は公式にサポートされた「auth.json を置換して再起動」で切り替え、プロセス内への認証情報注入は行いません。",
-    "zh-Hans": "桌面 App 通过官方支持的“替换 auth.json + 重启”切换，不做进程内凭据注入。",
-    "zh-Hant": "桌面 App 透過官方支援的「替換 auth.json + 重新啟動」切換，不做程序內憑證注入。"
-  },
-  "桌面版 %@": {
-    "en": "Desktop %@",
-    "ja": "デスクトップ版 %@",
-    "zh-Hans": "桌面版 %@",
-    "zh-Hant": "桌面版 %@"
-  },
-  "会话状态已变化，稍后会重新检查": {
-    "en": "The chat status changed. Relay will check again shortly.",
-    "ja": "チャットの状態が変わりました。まもなく再確認します。",
-    "zh-Hans": "会话状态已变化，稍后会重新检查",
-    "zh-Hant": "會話狀態已變更，稍後會重新檢查"
-  },
   "桌面端已确认续跑，继续监控原聊天": {
     "en": "Continuation confirmed; monitoring the original chat",
     "ja": "続行を確認しました。元のチャットを引き続き監視します",
     "zh-Hans": "桌面端已确认续跑，继续监控原聊天",
     "zh-Hant": "桌面端已確認續跑，繼續監控原聊天"
-  },
-  "桌面进程": {
-    "en": "Desktop processes",
-    "ja": "デスクトッププロセス",
-    "zh-Hans": "桌面进程",
-    "zh-Hant": "桌面程序"
-  },
-  "检查详情": {
-    "en": "Check details",
-    "ja": "チェック詳細",
-    "zh-Hans": "检查详情",
-    "zh-Hant": "檢查詳情"
   },
   "检查间隔必须为有限正数": {
     "en": "Check interval must be a finite positive number",
@@ -2021,12 +875,6 @@
     "zh-Hans": "检查间隔（秒）",
     "zh-Hant": "檢查間隔（秒）"
   },
-  "检查项": {
-    "en": "Checks",
-    "ja": "チェック項目",
-    "zh-Hans": "检查项",
-    "zh-Hant": "檢查項目"
-  },
   "概览": {
     "en": "Overview",
     "ja": "概要",
@@ -2039,41 +887,11 @@
     "zh-Hans": "模型",
     "zh-Hant": "模型"
   },
-  "正在刷新账号用量": {
-    "en": "Refreshing account quotas",
-    "ja": "アカウントの利用枠を更新中",
-    "zh-Hans": "正在刷新账号用量",
-    "zh-Hant": "正在重新整理帳號額度"
-  },
-  "正在启动 ChatGPT App": {
-    "en": "Launching the ChatGPT app",
-    "ja": "ChatGPT App を起動しています",
-    "zh-Hans": "正在启动 ChatGPT App",
-    "zh-Hant": "正在啟動 ChatGPT App"
-  },
-  "正在启动官方登录流程…": {
-    "en": "Starting the official sign-in flow…",
-    "ja": "公式のサインインフローを開始しています…",
-    "zh-Hans": "正在启动官方登录流程…",
-    "zh-Hant": "正在啟動官方登入流程…"
-  },
-  "正在安全退出 ChatGPT App": {
-    "en": "Safely quitting the ChatGPT app",
-    "ja": "ChatGPT App を安全に終了しています",
-    "zh-Hans": "正在安全退出 ChatGPT App",
-    "zh-Hant": "正在安全結束 ChatGPT App"
-  },
-  "正在恢复原会话": {
-    "en": "Restoring the original session",
-    "ja": "元のセッションを復元しています",
-    "zh-Hans": "正在恢复原会话",
-    "zh-Hant": "正在恢復原始工作階段"
-  },
-  "正在打开 ChatGPT": {
-    "en": "Opening ChatGPT",
-    "ja": "ChatGPT を起動中",
-    "zh-Hans": "正在打开 ChatGPT",
-    "zh-Hant": "正在開啟 ChatGPT"
+  "正在停止监控": {
+    "en": "Stopping monitoring",
+    "ja": "監視を停止中",
+    "zh-Hans": "正在停止监控",
+    "zh-Hant": "正在停止監控"
   },
   "正在执行": {
     "en": "Running",
@@ -2087,23 +905,17 @@
     "zh-Hans": "正在执行，小时额度高于暂停阈值",
     "zh-Hant": "正在執行，小時額度高於暫停閾值"
   },
-  "正在等待桌面界面就绪": {
-    "en": "Waiting for the desktop UI",
-    "ja": "デスクトップ UI の準備を待っています",
-    "zh-Hans": "正在等待桌面界面就绪",
-    "zh-Hant": "正在等待桌面介面就緒"
+  "正在暂停": {
+    "en": "Pausing",
+    "ja": "一時停止中",
+    "zh-Hans": "正在暂停",
+    "zh-Hant": "正在暫停"
   },
   "正在读取缓存与推理数据…": {
     "en": "Reading cache and reasoning data…",
     "ja": "キャッシュと推論データを読み込み中…",
     "zh-Hans": "正在读取缓存与推理数据…",
     "zh-Hant": "正在讀取快取與推理資料…"
-  },
-  "每周额度": {
-    "en": "Weekly quota",
-    "ja": "週間の利用枠",
-    "zh-Hans": "每周额度",
-    "zh-Hant": "每週額度"
   },
   "没有匹配的会话": {
     "en": "No matching sessions",
@@ -2117,113 +929,11 @@
     "zh-Hans": "没有找到可分析的缓存数据",
     "zh-Hant": "找不到可分析的快取資料"
   },
-  "活动账号": {
-    "en": "Active account",
-    "ja": "使用中のアカウント",
-    "zh-Hans": "活动账号",
-    "zh-Hant": "使用中帳號"
-  },
-  "活动账号每 10 秒同步；上次同步": {
-    "en": "Active account syncs every 10 seconds; last sync",
-    "ja": "使用中のアカウントは10秒ごとに同期。前回の同期",
-    "zh-Hans": "活动账号每 10 秒同步；上次同步",
-    "zh-Hant": "使用中帳號每 10 秒同步；上次同步"
-  },
-  "活动账号每 10 秒同步；上次同步 %@。": {
-    "en": "Active account syncs every 10 seconds; last sync %@.",
-    "ja": "使用中のアカウントは10秒ごとに同期。前回の同期 %@。",
-    "zh-Hans": "活动账号每 10 秒同步；上次同步 %@。",
-    "zh-Hant": "使用中帳號每 10 秒同步；上次同步 %@。"
-  },
-  "活动账号每 10 秒同步；启动时及每 5 分钟全量刷新。": {
-    "en": "Active account syncs every 10 seconds; full refresh runs on launch and every 5 minutes.",
-    "ja": "アクティブアカウントは10秒ごとに同期し、起動時と5分ごとに全アカウントを更新します。",
-    "zh-Hans": "活动账号每 10 秒同步；启动时及每 5 分钟全量刷新。",
-    "zh-Hant": "使用中帳號每 10 秒同步；啟動時及每 5 分鐘全量重新整理。"
-  },
-  "浏览器打开后，请选择要添加的那个 ChatGPT 账号。": {
-    "en": "After the browser opens, choose the ChatGPT account to add.",
-    "ja": "ブラウザが開いたら、追加する ChatGPT アカウントを選択してください。",
-    "zh-Hans": "浏览器打开后，请选择要添加的那个 ChatGPT 账号。",
-    "zh-Hant": "瀏覽器開啟後，請選擇要新增的 ChatGPT 帳號。"
-  },
-  "添加 ChatGPT 账号": {
-    "en": "Add ChatGPT account",
-    "ja": "ChatGPT アカウントを追加",
-    "zh-Hans": "添加 ChatGPT 账号",
-    "zh-Hant": "新增 ChatGPT 帳號"
-  },
-  "添加/重新登录": {
-    "en": "Add / sign in again",
-    "ja": "追加／再サインイン",
-    "zh-Hans": "添加/重新登录",
-    "zh-Hant": "新增／重新登入"
-  },
-  "添加另一个 ChatGPT 账号": {
-    "en": "Add another ChatGPT account",
-    "ja": "別の ChatGPT アカウントを追加",
-    "zh-Hans": "添加另一个 ChatGPT 账号",
-    "zh-Hant": "新增另一個 ChatGPT 帳號"
-  },
-  "添加账号": {
-    "en": "Add account",
-    "ja": "アカウントを追加",
-    "zh-Hans": "添加账号",
-    "zh-Hant": "新增帳號"
-  },
-  "添加账号失败": {
-    "en": "Failed to add account",
-    "ja": "アカウントの追加に失敗しました",
-    "zh-Hans": "添加账号失败",
-    "zh-Hant": "新增帳號失敗"
-  },
-  "清理残留临时目录": {
-    "en": "Clean up leftover temp directories",
-    "ja": "残留一時ディレクトリを整理",
-    "zh-Hans": "清理残留临时目录",
-    "zh-Hant": "清理殘留暫存目錄"
-  },
-  "点击开始后会在浏览器打开官方登录页。请选择要添加的那个账号；建议使用无痕窗口，避免又登进当前账号。": {
-    "en": "A browser will open the official sign-in page. Choose the account to add; an incognito window is recommended to avoid signing in to the active account again.",
-    "ja": "開始するとブラウザで公式サインインページが開きます。追加するアカウントを選択してください。現在のアカウントに再度サインインしないよう、シークレットウィンドウを推奨します。",
-    "zh-Hans": "点击开始后会在浏览器打开官方登录页。请选择要添加的那个账号；建议使用无痕窗口，避免又登进当前账号。",
-    "zh-Hant": "點擊開始後會在瀏覽器開啟官方登入頁。請選擇要新增的帳號；建議使用無痕視窗，避免再次登入目前帳號。"
-  },
-  "点击更换或恢复头像": {
-    "en": "Click to change or reset the avatar",
-    "ja": "クリックしてアバターを変更・リセット",
-    "zh-Hans": "点击更换或恢复头像",
-    "zh-Hant": "點擊更換或恢復頭像"
-  },
   "状态": {
     "en": "Status",
     "ja": "状態",
     "zh-Hans": "状态",
     "zh-Hant": "狀態"
-  },
-  "状态数据库": {
-    "en": "State database",
-    "ja": "状態データベース",
-    "zh-Hans": "状态数据库",
-    "zh-Hant": "狀態資料庫"
-  },
-  "状态文件": {
-    "en": "State file",
-    "ja": "状態ファイル",
-    "zh-Hans": "状态文件",
-    "zh-Hant": "狀態檔案"
-  },
-  "环境信息": {
-    "en": "Environment",
-    "ja": "環境情報",
-    "zh-Hans": "环境信息",
-    "zh-Hant": "環境資訊"
-  },
-  "用量同步失败": {
-    "en": "Quota sync failed",
-    "ja": "利用枠の同期に失敗しました",
-    "zh-Hans": "用量同步失败",
-    "zh-Hant": "額度同步失敗"
   },
   "界面语言": {
     "en": "Language",
@@ -2231,65 +941,29 @@
     "zh-Hans": "界面语言",
     "zh-Hant": "介面語言"
   },
-  "登录输出": {
-    "en": "Sign-in output",
-    "ja": "サインイン出力",
-    "zh-Hans": "登录输出",
-    "zh-Hant": "登入輸出"
+  "监控中": {
+    "en": "Monitoring",
+    "ja": "監視中",
+    "zh-Hans": "监控中",
+    "zh-Hant": "監控中"
   },
-  "登录进行中…": {
-    "en": "Signing in…",
-    "ja": "サインイン中…",
-    "zh-Hans": "登录进行中…",
-    "zh-Hant": "登入進行中…"
+  "监控已停止，请在 Codex 中查看任务进度": {
+    "en": "Monitoring stopped. Check the task in Codex.",
+    "ja": "監視を停止しました。Codex でタスクの進み具合を確認してください。",
+    "zh-Hans": "监控已停止，请在 Codex 中查看任务进度",
+    "zh-Hant": "監控已停止，請在 Codex 中查看工作進度"
   },
-  "已停止守护": {
-    "en": "Monitoring stopped",
-    "ja": "監視を停止しました",
-    "zh-Hans": "已停止守护",
-    "zh-Hant": "已停止守護"
+  "监控已离线": {
+    "en": "Monitor offline",
+    "ja": "監視がオフラインです",
+    "zh-Hans": "监控已离线",
+    "zh-Hant": "監控已離線"
   },
-  "目标会话：%@": {
-    "en": "Target session: %@",
-    "ja": "対象セッション：%@",
-    "zh-Hans": "目标会话：%@",
-    "zh-Hant": "目標工作階段：%@"
-  },
-  "目标账号": {
-    "en": "Target account",
-    "ja": "対象アカウント",
-    "zh-Hans": "目标账号",
-    "zh-Hant": "目標帳號"
-  },
-  "目标账号已经是当前账号": {
-    "en": "The target account is already active.",
-    "ja": "対象アカウントはすでにアクティブです。",
-    "zh-Hans": "目标账号已经是当前账号",
-    "zh-Hant": "目標帳號已經是目前帳號"
-  },
-  "目标账号：%@": {
-    "en": "Target account: %@",
-    "ja": "対象アカウント：%@",
-    "zh-Hans": "目标账号：%@",
-    "zh-Hant": "目標帳號：%@"
-  },
-  "目标额度": {
-    "en": "Target quota",
-    "ja": "対象の利用枠",
-    "zh-Hans": "目标额度",
-    "zh-Hant": "目標額度"
-  },
-  "确认并继续": {
-    "en": "Confirm and continue",
-    "ja": "確認して続行",
-    "zh-Hans": "确认并继续",
-    "zh-Hant": "確認並繼續"
-  },
-  "是否在额度充足时自动继续这项已中断的任务？": {
-    "en": "Resume this interrupted task automatically when quota is available?",
-    "ja": "利用枠に余裕があるときに、中断したタスクを自動的に再開しますか？",
-    "zh-Hans": "是否在额度充足时自动继续这项已中断的任务？",
-    "zh-Hant": "是否在額度充足時自動繼續這項已中斷的工作？"
+  "监控设置": {
+    "en": "Monitoring settings",
+    "ja": "監視設定",
+    "zh-Hans": "监控设置",
+    "zh-Hant": "監控設定"
   },
   "移出队列": {
     "en": "Remove from queue",
@@ -2309,23 +983,23 @@
     "zh-Hans": "立即分析",
     "zh-Hant": "立即分析"
   },
-  "立即刷新用量": {
-    "en": "Refresh usage now",
-    "ja": "利用枠を今すぐ更新",
-    "zh-Hans": "立即刷新用量",
-    "zh-Hant": "立即重新整理用量"
-  },
-  "立即同步": {
-    "en": "Sync now",
-    "ja": "今すぐ同期",
-    "zh-Hans": "立即同步",
-    "zh-Hant": "立即同步"
-  },
   "等待 Codex 的目标继续执行": {
     "en": "Waiting for Codex to continue the active goal",
     "ja": "Codex がアクティブな目標を続行するのを待っています",
     "zh-Hans": "等待 Codex 的目标继续执行",
     "zh-Hant": "等待 Codex 的目標繼續執行"
+  },
+  "等待两分钟后仍无法确认任务是否已暂停，请检查原会话": {
+    "en": "Pause unconfirmed after two minutes. Check the task in Codex.",
+    "ja": "2 分経過しても一時停止を確認できません。元のチャットを確認してください。",
+    "zh-Hans": "等待两分钟后仍无法确认任务是否已暂停，请检查原会话",
+    "zh-Hant": "等候兩分鐘後仍無法確認工作是否已暫停，請檢查原會話"
+  },
+  "等待中": {
+    "en": "Waiting",
+    "ja": "待機中",
+    "zh-Hans": "等待中",
+    "zh-Hant": "等待中"
   },
   "等待原聊天加载完成": {
     "en": "Waiting for the original chat to load",
@@ -2344,12 +1018,6 @@
     "ja": "待機中に終了理由が変化したため自動続行しません",
     "zh-Hans": "等待期间终止原因改变，不再自动续跑",
     "zh-Hant": "等待期間終止原因改變，不再自動續跑"
-  },
-  "会话或设置已变化，请重新选择要守护的会话": {
-    "en": "The chat or its settings changed. Select the chat to monitor again.",
-    "ja": "チャットまたは設定が変わりました。監視するチャットを選び直してください。",
-    "zh-Hans": "会话或设置已变化，请重新选择要守护的会话",
-    "zh-Hant": "會話或設定已變更，請重新選擇要守護的會話"
   },
   "等待桌面端状态同步": {
     "en": "Waiting for desktop state synchronization",
@@ -2381,12 +1049,6 @@
     "zh-Hans": "系统",
     "zh-Hant": "系統"
   },
-  "系统状态": {
-    "en": "System status",
-    "ja": "システム状態",
-    "zh-Hans": "系统状态",
-    "zh-Hant": "系統狀態"
-  },
   "累计 Token": {
     "en": "Total tokens",
     "ja": "累計トークン",
@@ -2411,35 +1073,11 @@
     "zh-Hans": "继续",
     "zh-Hant": "繼續"
   },
-  "会话已变化，请检查原会话后再继续": {
-    "en": "The chat changed. Check it before resuming.",
-    "ja": "チャットに変更があります。再開する前に内容を確認してください。",
-    "zh-Hans": "会话已变化，请检查原会话后再继续",
-    "zh-Hant": "會話已變更，請檢查原會話後再繼續"
-  },
-  "额度仍然不足，请在 Codex 中查看使用限制": {
-    "en": "Quota is still unavailable. Check your usage limits in Codex.",
-    "ja": "利用枠がまだ足りません。Codex で利用制限を確認してください。",
-    "zh-Hans": "额度仍然不足，请在 Codex 中查看使用限制",
-    "zh-Hant": "額度仍然不足，請在 Codex 中查看使用限制"
-  },
-  "任务已恢复，正在更新会话": {
-    "en": "Task resumed. Updating the chat.",
-    "ja": "タスクを再開しました。チャットを更新しています。",
-    "zh-Hans": "任务已恢复，正在更新会话",
-    "zh-Hant": "工作已恢復，正在更新會話"
-  },
   "续跑提示词": {
     "en": "Continuation prompt",
     "ja": "継続プロンプト",
     "zh-Hans": "续跑提示词",
     "zh-Hant": "續跑提示詞"
-  },
-  "请在 Codex 中确认任务是否已恢复": {
-    "en": "Check Codex to see if the task resumed.",
-    "ja": "Codex でタスクが再開したか確認してください。",
-    "zh-Hans": "请在 Codex 中确认任务是否已恢复",
-    "zh-Hant": "請在 Codex 中確認工作是否已恢復"
   },
   "续跑文字不能为空，不能包含空字符": {
     "en": "Continuation text must be nonempty and contain no NUL",
@@ -2459,17 +1097,11 @@
     "zh-Hans": "续跑次数已用完，停止监控；没有中断当前工作",
     "zh-Hant": "續跑次數已用完，停止監控；沒有中斷當前工作"
   },
-  "续跑目标聊天": {
-    "en": "Continuation target chat",
-    "ja": "続行先のチャット",
-    "zh-Hans": "续跑目标聊天",
-    "zh-Hant": "續跑目標聊天"
-  },
-  "任务恢复后会话已变化，请在 Codex 中查看进度": {
-    "en": "The chat changed after the task resumed. Check its progress in Codex.",
-    "ja": "再開後にチャットが変わりました。Codex で進み具合を確認してください。",
-    "zh-Hans": "任务恢复后会话已变化，请在 Codex 中查看进度",
-    "zh-Hant": "工作恢復後會話已變更，請在 Codex 中查看進度"
+  "续跑设置": {
+    "en": "Resume settings",
+    "ja": "再開設定",
+    "zh-Hans": "续跑设置",
+    "zh-Hant": "續跑設定"
   },
   "缓存": {
     "en": "Cached",
@@ -2567,107 +1199,17 @@
     "zh-Hans": "聊天需要用户处理审批、输入或排队消息",
     "zh-Hant": "聊天需要用戶處理審批、輸入或排隊消息"
   },
-  "自动切换会重启 ChatGPT；只有在你启用自动续跑后才会执行。": {
-    "en": "Automatic switching restarts ChatGPT; it only runs after you enable auto-continue.",
-    "ja": "自動切り替えは ChatGPT を再起動します。自動継続を有効にした場合にのみ実行されます。",
-    "zh-Hans": "自动切换会重启 ChatGPT；只有在你启用自动续跑后才会执行。",
-    "zh-Hant": "自動切換會重新啟動 ChatGPT；只有在你啟用自動續跑後才會執行。"
-  },
-  "自动恢复备份并重启 ChatGPT": {
-    "en": "Restore the backup and restart ChatGPT automatically",
-    "ja": "バックアップを復元し、ChatGPT を自動で再起動します",
-    "zh-Hans": "自动恢复备份并重启 ChatGPT",
-    "zh-Hant": "自動恢復備份並重新啟動 ChatGPT"
-  },
-  "自动接力": {
-    "en": "Auto relay",
-    "ja": "自動切り替え",
-    "zh-Hans": "自动接力",
-    "zh-Hant": "自動接力"
-  },
-  "自动接力已启用：剩余额度低于 %d%% 时将自动切换账号并重启 ChatGPT。可在设置页随时关闭。": {
-    "en": "Auto-relay is enabled: when remaining quota falls below %d%%, Codex Relay will automatically switch accounts and restart ChatGPT. You can disable this anytime in Settings.",
-    "ja": "自動リレー有効：残りの利用枠が %d%% を下回ると、自動でアカウントを切り替えて ChatGPT を再起動します。設定からいつでもオフにできます。",
-    "zh-Hans": "自动接力已启用：剩余额度低于 %d%% 时将自动切换账号并重启 ChatGPT。可在设置页随时关闭。",
-    "zh-Hant": "自動接力已啟用：剩餘額度低於 %d%% 時將自動切換帳號並重啟 ChatGPT。可在設定頁隨時關閉。"
-  },
   "自动续跑": {
-    "en": "Auto-continue",
-    "ja": "自動継続",
+    "en": "Auto Resume",
+    "ja": "自動再開",
     "zh-Hans": "自动续跑",
     "zh-Hant": "自動續跑"
-  },
-  "自动续跑会在 App 运行时按间隔检查；退出 App 后停止。达到阈值会切换账号并在原 thread 发送续跑提示词。": {
-    "en": "Auto-continue checks on an interval while the app is running and stops when the app quits. At the threshold it switches accounts and sends the continuation prompt to the original thread.",
-    "ja": "自動継続は App の実行中に一定間隔で確認し、App を終了すると停止します。しきい値に達するとアカウントを切り替え、元の thread に継続プロンプトを送ります。",
-    "zh-Hans": "自动续跑会在 App 运行时按间隔检查；退出 App 后停止。达到阈值会切换账号并在原 thread 发送续跑提示词。",
-    "zh-Hant": "自動續跑會在 App 執行時按間隔檢查；結束 App 後停止。達到閾值會切換帳號並在原 thread 傳送續跑提示詞。"
-  },
-  "自动续跑检查正在进行，请稍后再试": {
-    "en": "An auto-continue check is in progress. Please try again in a moment.",
-    "ja": "自動再開チェックを実行中です。しばらくしてからもう一度お試しください。",
-    "zh-Hans": "自动续跑检查正在进行，请稍后再试",
-    "zh-Hant": "自動續跑檢查正在進行，請稍後再試"
-  },
-  "自动续跑检查被阻止": {
-    "en": "Auto-continue check was blocked.",
-    "ja": "自動継続チェックがブロックされました。",
-    "zh-Hans": "自动续跑检查被阻止",
-    "zh-Hant": "自動續跑檢查被封鎖"
-  },
-  "自动续跑设置已保存": {
-    "en": "Auto-continue settings saved.",
-    "ja": "自動継続設定を保存しました。",
-    "zh-Hans": "自动续跑设置已保存",
-    "zh-Hant": "自動續跑設定已儲存"
-  },
-  "自定义名称会保存在账号仓库中，刷新和切换后仍会保留。": {
-    "en": "Custom names are saved in the account store and survive refresh and switching.",
-    "ja": "カスタム名はアカウント保管庫に保存され、更新や切り替え後も保持されます。",
-    "zh-Hans": "自定义名称会保存在账号仓库中，刷新和切换后仍会保留。",
-    "zh-Hant": "自訂名稱會保存在帳號倉庫中，重新整理與切換後仍會保留。"
-  },
-  "本次执行已结束": {
-    "en": "This run has finished.",
-    "ja": "今回の実行は終了しました。",
-    "zh-Hans": "本次执行已结束",
-    "zh-Hant": "本次執行已結束"
   },
   "要求：0 ≤ 停止阈值 < 恢复阈值 ≤ 100": {
     "en": "Required: 0 ≤ pause threshold < recovery threshold ≤ 100",
     "ja": "0 ≤ 中断しきい値 < 回復しきい値 ≤ 100 にしてください",
     "zh-Hans": "要求：0 ≤ 停止阈值 < 恢复阈值 ≤ 100",
     "zh-Hant": "要求：0 ≤ 停止閾值 < 恢復閾值 ≤ 100"
-  },
-  "警告": {
-    "en": "Warning",
-    "ja": "警告",
-    "zh-Hans": "警告",
-    "zh-Hant": "警告"
-  },
-  "警告项": {
-    "en": "Warnings",
-    "ja": "警告",
-    "zh-Hans": "警告项",
-    "zh-Hant": "警告項"
-  },
-  "计划": {
-    "en": "Plan",
-    "ja": "プラン",
-    "zh-Hans": "计划",
-    "zh-Hant": "方案"
-  },
-  "认证网络": {
-    "en": "Auth network",
-    "ja": "認証ネットワーク",
-    "zh-Hans": "认证网络",
-    "zh-Hant": "認證網路"
-  },
-  "让额度、数字和界面更符合你的使用习惯": {
-    "en": "Tune quota, numbers, and appearance to your workflow",
-    "ja": "利用枠・数値・外観を使いやすく調整します",
-    "zh-Hans": "让额度、数字和界面更符合你的使用习惯",
-    "zh-Hant": "讓額度、數字與介面更符合你的使用習慣"
   },
   "记录大小": {
     "en": "Record size",
@@ -2681,29 +1223,11 @@
     "zh-Hans": "设置",
     "zh-Hant": "設定"
   },
-  "设置保存失败": {
-    "en": "Could not save settings",
-    "ja": "設定を保存できませんでした",
-    "zh-Hans": "设置保存失败",
-    "zh-Hant": "設定儲存失敗"
-  },
   "设置格式不正确": {
     "en": "Invalid settings format",
     "ja": "設定の形式が正しくありません",
     "zh-Hans": "设置格式不正确",
     "zh-Hant": "設置格式不正確"
-  },
-  "诊断": {
-    "en": "Diagnostics",
-    "ja": "診断",
-    "zh-Hans": "诊断",
-    "zh-Hant": "診斷"
-  },
-  "诊断失败": {
-    "en": "Diagnostics failed",
-    "ja": "診断に失敗しました",
-    "zh-Hans": "诊断失败",
-    "zh-Hant": "診斷失敗"
   },
   "该聊天已有监控进程；不会重复启动": {
     "en": "A monitor already owns this chat; no duplicate start",
@@ -2711,41 +1235,41 @@
     "zh-Hans": "该聊天已有监控进程；不会重复启动",
     "zh-Hant": "該聊天已有監控進程；不會重復啓動"
   },
-  "该账号的 refresh token 已被撤销或失效。切换前请重新登录。": {
-    "en": "This account's refresh token is revoked or invalid. Sign in again before switching.",
-    "ja": "このアカウントの refresh token は取り消されたか無効です。切り替える前に再サインインしてください。",
-    "zh-Hans": "该账号的 refresh token 已被撤销或失效。切换前请重新登录。",
-    "zh-Hant": "此帳號的 refresh token 已被撤銷或失效。切換前請重新登入。"
-  },
-  "该账号需要重新登录": {
-    "en": "This account needs to sign in again",
-    "ja": "このアカウントは再サインインが必要です",
-    "zh-Hans": "该账号需要重新登录",
-    "zh-Hant": "此帳號需要重新登入"
-  },
   "语言": {
     "en": "Language",
     "ja": "言語",
     "zh-Hans": "语言",
     "zh-Hant": "語言"
   },
-  "请使用纯 CLI：codex-relay status / list / sessions / usage / switch": {
-    "en": "Use the CLI instead: codex-relay status / list / sessions / usage / switch",
-    "ja": "CLI を使用してください：codex-relay status / list / sessions / usage / switch",
-    "zh-Hans": "请使用纯 CLI：codex-relay status / list / sessions / usage / switch",
-    "zh-Hant": "請使用純 CLI：codex-relay status / list / sessions / usage / switch"
-  },
-  "请先在 ChatGPT/Codex 中登录，或添加账号。": {
-    "en": "Sign in to ChatGPT/Codex first, or add an account.",
-    "ja": "先に ChatGPT/Codex にサインインするか、アカウントを追加してください。",
-    "zh-Hans": "请先在 ChatGPT/Codex 中登录，或添加账号。",
-    "zh-Hant": "請先在 ChatGPT/Codex 中登入，或新增帳號。"
-  },
   "请先在 Codex 中打开目标聊天；开始后会检查原轮次、模型、目录和权限。": {
-    "en": "Open the target chat in Codex first. The guard checks its turn, model, directory and permissions.",
+    "en": "Open the target chat in Codex first. Auto Resume checks the task, model, directory and permissions.",
     "ja": "先に Codex で対象チャットを開いてください。元のターン、モデル、ディレクトリ、権限を確認します。",
     "zh-Hans": "请先在 Codex 中打开目标聊天；开始后会检查原轮次、模型、目录和权限。",
     "zh-Hant": "請先在 Codex 中開啟目標聊天；開始後會檢查原輪次、模型、目錄和權限。"
+  },
+  "请先登录 Codex": {
+    "en": "Sign in to Codex first.",
+    "ja": "先に Codex にログインしてください。",
+    "zh-Hans": "请先登录 Codex",
+    "zh-Hant": "請先登入 Codex"
+  },
+  "请在 Codex 中确认任务是否已恢复": {
+    "en": "Check Codex to see if the task resumed.",
+    "ja": "Codex でタスクが再開したか確認してください。",
+    "zh-Hans": "请在 Codex 中确认任务是否已恢复",
+    "zh-Hant": "請在 Codex 中確認工作是否已恢復"
+  },
+  "请在 Codex 中确认任务是否已暂停": {
+    "en": "Check Codex to see if the task paused.",
+    "ja": "Codex でタスクが一時停止したか確認してください。",
+    "zh-Hans": "请在 Codex 中确认任务是否已暂停",
+    "zh-Hant": "請在 Codex 中確認工作是否已暫停"
+  },
+  "请尝试其他关键词，或先在 Codex 中开始一个会话。": {
+    "en": "Try another search or start a session in Codex.",
+    "ja": "別のキーワードで検索するか、Codex でセッションを開始してください。",
+    "zh-Hans": "请尝试其他关键词，或先在 Codex 中开始一个会话。",
+    "zh-Hant": "請嘗試其他關鍵字，或先在 Codex 中開始對話。"
   },
   "请求": {
     "en": "Requests",
@@ -2753,17 +1277,11 @@
     "zh-Hans": "请求",
     "zh-Hant": "請求"
   },
-  "请输入一个容易辨认的账号名称。": {
-    "en": "Enter a name that is easy to recognize.",
-    "ja": "識別しやすいアカウント名を入力してください。",
-    "zh-Hans": "请输入一个容易辨认的账号名称。",
-    "zh-Hant": "請輸入一個容易辨識的帳號名稱。"
-  },
-  "请选择聊天": {
-    "en": "Select a chat",
-    "ja": "チャットを選択",
-    "zh-Hans": "请选择聊天",
-    "zh-Hant": "請選擇聊天"
+  "请重新登录 Codex": {
+    "en": "Sign in to Codex again.",
+    "ja": "Codex に再度ログインしてください。",
+    "zh-Hans": "请重新登录 Codex",
+    "zh-Hant": "請重新登入 Codex"
   },
   "读取于 %@": {
     "en": "Loaded at %@",
@@ -2771,143 +1289,11 @@
     "zh-Hans": "读取于 %@",
     "zh-Hant": "讀取時間：%@"
   },
-  "读取会话…": {
-    "en": "Loading sessions…",
-    "ja": "セッションを読み込み中…",
-    "zh-Hans": "读取会话…",
-    "zh-Hant": "讀取工作階段…"
-  },
   "读取会话记录、加密推理项、压缩检查点和逐轮缓存命中率。": {
     "en": "Reads the session log, encrypted reasoning items, compaction checkpoints, and per-turn cache hit rates.",
     "ja": "セッション記録、暗号化された推論項目、圧縮チェックポイント、ターン別キャッシュヒット率を読み取ります。",
     "zh-Hans": "读取会话记录、加密推理项、压缩检查点和逐轮缓存命中率。",
     "zh-Hant": "讀取工作階段紀錄、加密推理項目、壓縮檢查點與逐輪快取命中率。"
-  },
-  "读取概览…": {
-    "en": "Reading overview…",
-    "ja": "概要を読み込み中…",
-    "zh-Hans": "读取概览…",
-    "zh-Hant": "讀取概覽…"
-  },
-  "读取账号…": {
-    "en": "Reading accounts…",
-    "ja": "アカウントを読み込み中…",
-    "zh-Hans": "读取账号…",
-    "zh-Hant": "讀取帳號…"
-  },
-  "调整搜索或账号筛选，或先在 Codex 中开始一个会话。": {
-    "en": "Adjust the search or account filter, or start a session in Codex first.",
-    "ja": "検索やアカウント絞り込みを変更するか、先に Codex でセッションを開始してください。",
-    "zh-Hans": "调整搜索或账号筛选，或先在 Codex 中开始一个会话。",
-    "zh-Hant": "調整搜尋或帳號篩選，或先在 Codex 中開始工作階段。"
-  },
-  "账号": {
-    "en": "Accounts",
-    "ja": "アカウント",
-    "zh-Hans": "账号",
-    "zh-Hant": "帳號"
-  },
-  "账号 %@ 已添加": {
-    "en": "Account %@ added",
-    "ja": "アカウント %@ を追加しました",
-    "zh-Hans": "账号 %@ 已添加",
-    "zh-Hant": "帳號 %@ 已新增"
-  },
-  "账号 ID": {
-    "en": "Account ID",
-    "ja": "アカウント ID",
-    "zh-Hans": "账号 ID",
-    "zh-Hant": "帳號 ID"
-  },
-  "账号、额度与原会话接力状态": {
-    "en": "Account, quota, and original-session handoff status",
-    "ja": "アカウント、利用枠、元セッションの引き継ぎ状況",
-    "zh-Hans": "账号、额度与原会话接力状态",
-    "zh-Hant": "帳號、額度與原工作階段接力狀態"
-  },
-  "账号仓库": {
-    "en": "Account store",
-    "ja": "アカウントストア",
-    "zh-Hans": "账号仓库",
-    "zh-Hant": "帳號儲存庫"
-  },
-  "账号信息": {
-    "en": "Account info",
-    "ja": "アカウント情報",
-    "zh-Hans": "账号信息",
-    "zh-Hant": "帳號資訊"
-  },
-  "账号凭据按 0600 保存，切换前自动备份；工具不打印 token。": {
-    "en": "Account credentials are stored with mode 0600 and backed up before switching; the tool never prints tokens.",
-    "ja": "アカウント認証情報は 0600 で保存され、切り替え前に自動バックアップされます。token は表示しません。",
-    "zh-Hans": "账号凭据按 0600 保存，切换前自动备份；工具不打印 token。",
-    "zh-Hant": "帳號憑證以 0600 儲存，切換前自動備份；工具不會列印 token。"
-  },
-  "账号别名": {
-    "en": "Account alias",
-    "ja": "アカウントの別名",
-    "zh-Hans": "账号别名",
-    "zh-Hant": "帳號別名"
-  },
-  "账号别名（可留空自动生成）": {
-    "en": "Account alias (leave blank to generate)",
-    "ja": "アカウント別名（空欄で自動生成）",
-    "zh-Hans": "账号别名（可留空自动生成）",
-    "zh-Hant": "帳號別名（可留空自動產生）"
-  },
-  "账号名称已更新": {
-    "en": "Account name updated",
-    "ja": "アカウント名を更新しました",
-    "zh-Hans": "账号名称已更新",
-    "zh-Hant": "帳號名稱已更新"
-  },
-  "账号已切换，未能确认原聊天已打开": {
-    "en": "Account switched; opening the original chat could not be confirmed",
-    "ja": "アカウントは切り替わりましたが、元のチャットが開いたことを確認できませんでした",
-    "zh-Hans": "账号已切换，未能确认原聊天已打开",
-    "zh-Hant": "帳號已切換，未能確認原聊天已開啟"
-  },
-  "账号已切换，原聊天未续跑": {
-    "en": "Account switched; original chat not continued",
-    "ja": "アカウントは切り替わりましたが元のチャットは続行していません",
-    "zh-Hans": "账号已切换，原聊天未续跑",
-    "zh-Hant": "帳號已切換，原聊天未續跑"
-  },
-  "账号用量已刷新": {
-    "en": "Account quota refreshed",
-    "ja": "アカウントの利用枠を更新しました",
-    "zh-Hans": "账号用量已刷新",
-    "zh-Hant": "帳號額度已重新整理"
-  },
-  "账号管理": {
-    "en": "Account management",
-    "ja": "アカウント管理",
-    "zh-Hans": "账号管理",
-    "zh-Hant": "帳號管理"
-  },
-  "账号认证": {
-    "en": "Account authentication",
-    "ja": "アカウント認証",
-    "zh-Hans": "账号认证",
-    "zh-Hant": "帳號認證"
-  },
-  "账号顺序": {
-    "en": "Account order",
-    "ja": "アカウント順",
-    "zh-Hans": "账号顺序",
-    "zh-Hant": "帳號順序"
-  },
-  "账号：": {
-    "en": "Account:",
-    "ja": "アカウント：",
-    "zh-Hans": "账号：",
-    "zh-Hant": "帳號："
-  },
-  "账号：%@": {
-    "en": "Account: %@",
-    "ja": "アカウント：%@",
-    "zh-Hans": "账号：%@",
-    "zh-Hant": "帳號：%@"
   },
   "跟随系统": {
     "en": "System",
@@ -2915,23 +1301,11 @@
     "zh-Hans": "跟随系统",
     "zh-Hant": "跟隨系統"
   },
-  "跨平台客户端设置会保存在 ~/.codex-relay/portable-ui.json。": {
-    "en": "Cross-platform client settings are stored in ~/.codex-relay/portable-ui.json.",
-    "ja": "クロスプラットフォームクライアントの設定は ~/.codex-relay/portable-ui.json に保存されます。",
-    "zh-Hans": "跨平台客户端设置会保存在 ~/.codex-relay/portable-ui.json。",
-    "zh-Hant": "跨平台用戶端設定會儲存在 ~/.codex-relay/portable-ui.json。"
-  },
   "轮次与运行状态尚未同步，暂不操作": {
     "en": "Turn and runtime states are not synchronized; no action taken",
     "ja": "ターンと実行状態が同期していないため操作しません",
     "zh-Hans": "轮次与运行状态尚未同步，暂不操作",
     "zh-Hant": "輪次與運行狀態尚未同步，暫不操作"
-  },
-  "任务已中断，守护已停止": {
-    "en": "The task was interrupted. Monitoring stopped.",
-    "ja": "タスクが中断されたため、監視を停止しました。",
-    "zh-Hans": "任务已中断，守护已停止",
-    "zh-Hant": "工作已中斷，守護已停止"
   },
   "输入": {
     "en": "Input",
@@ -2957,59 +1331,11 @@
     "zh-Hans": "达到配置的累计续跑次数上限",
     "zh-Hant": "達到配置的累計續跑次數上限"
   },
-  "运行中": {
-    "en": "Running",
-    "ja": "実行中",
-    "zh-Hans": "运行中",
-    "zh-Hant": "執行中"
-  },
-  "运行中（可能缓存旧账号）": {
-    "en": "Running (may be caching an old account)",
-    "ja": "実行中（古いアカウントがキャッシュされている可能性）",
-    "zh-Hans": "运行中（可能缓存旧账号）",
-    "zh-Hant": "執行中（可能快取舊帳號）"
-  },
-  "运行信息": {
-    "en": "Runtime",
-    "ja": "実行情報",
-    "zh-Hans": "运行信息",
-    "zh-Hant": "執行資訊"
-  },
-  "运行平台": {
-    "en": "Platform",
-    "ja": "実行環境",
-    "zh-Hans": "运行平台",
-    "zh-Hant": "執行平台"
-  },
-  "运行诊断": {
-    "en": "Run diagnostics",
-    "ja": "診断を実行",
-    "zh-Hans": "运行诊断",
-    "zh-Hant": "執行診斷"
-  },
-  "运行诊断…": {
-    "en": "Run diagnostics…",
-    "ja": "診断を実行…",
-    "zh-Hans": "运行诊断…",
-    "zh-Hant": "執行診斷…"
-  },
-  "还没有账号": {
-    "en": "No accounts yet",
-    "ja": "アカウントがありません",
-    "zh-Hans": "还没有账号",
-    "zh-Hant": "尚無帳號"
-  },
   "这条会话可能没有可读取的会话记录，或统计文件已被清理。": {
     "en": "This session may have no readable record, or its statistics were cleaned up.",
     "ja": "このセッションには読み取り可能な記録がないか、統計ファイルが削除されています。",
     "zh-Hans": "这条会话可能没有可读取的会话记录，或统计文件已被清理。",
     "zh-Hant": "此工作階段可能沒有可讀取的記錄，或統計檔案已被清除。"
-  },
-  "进程控制 / 确认": {
-    "en": "Process control / confirm",
-    "ja": "プロセス制御 / 確認",
-    "zh-Hans": "进程控制 / 确认",
-    "zh-Hant": "程序控制 / 確認"
   },
   "连接已断开，正在等待重新连接 Codex": {
     "en": "Connection lost. Waiting to reconnect to Codex.",
@@ -3017,11 +1343,11 @@
     "zh-Hans": "连接已断开，正在等待重新连接 Codex",
     "zh-Hant": "連線已中斷，正在等待重新連線至 Codex"
   },
-  "退出 Codex Relay": {
-    "en": "Quit Codex Relay",
-    "ja": "Codex Relay を終了",
-    "zh-Hans": "退出 Codex Relay",
-    "zh-Hant": "結束 Codex Relay"
+  "退出 Codex Auto Resume": {
+    "en": "Quit Codex Auto Resume",
+    "ja": "Codex Auto Resume を終了",
+    "zh-Hans": "退出 Codex Auto Resume",
+    "zh-Hant": "結束 Codex Auto Resume"
   },
   "选择一个会话": {
     "en": "Choose a session",
@@ -3029,41 +1355,17 @@
     "zh-Hans": "选择一个会话",
     "zh-Hant": "選擇一個工作階段"
   },
-  "选择一个账号": {
-    "en": "Choose an account",
-    "ja": "アカウントを選択",
-    "zh-Hans": "选择一个账号",
-    "zh-Hant": "選擇一個帳號"
-  },
-  "选择一张图片作为 %@ 的头像": {
-    "en": "Choose an image for %@'s avatar",
-    "ja": "%@ のアバター画像を選択",
-    "zh-Hans": "选择一张图片作为 %@ 的头像",
-    "zh-Hant": "選擇一張圖片作為 %@ 的頭像"
-  },
-  "选择一条原会话；切换后会重启 ChatGPT，并用目标账号打开同一会话。": {
-    "en": "Choose an original session. Switching restarts ChatGPT and opens the same session with the target account.",
-    "ja": "元のセッションを選択してください。切り替えると ChatGPT を再起動し、対象アカウントで同じセッションを開きます。",
-    "zh-Hans": "选择一条原会话；切换后会重启 ChatGPT，并用目标账号打开同一会话。",
-    "zh-Hant": "選擇一個原始工作階段；切換後會重新啟動 ChatGPT，並用目標帳號開啟同一個工作階段。"
+  "选择会话": {
+    "en": "Choose a session",
+    "ja": "セッションを選択",
+    "zh-Hans": "选择会话",
+    "zh-Hant": "選擇對話"
   },
   "选择原聊天": {
     "en": "Select original chat",
     "ja": "元のチャットを選択",
     "zh-Hans": "选择原聊天",
     "zh-Hant": "選擇原聊天"
-  },
-  "选择所有额度卡和进度条统一使用的显示方式。原始数据始终按「已使用百分比」读取，切换显示不会改变额度含义。": {
-    "en": "Choose how all quota cards and progress bars are displayed. Raw data is still read as used percent; changing the display does not change its meaning.",
-    "ja": "すべての利用枠カードとバーで使う表示方法を選択します。元データは「使用率」のままなので、表示を変えても意味は変わりません。",
-    "zh-Hans": "选择所有额度卡和进度条统一使用的显示方式。原始数据始终按「已使用百分比」读取，切换显示不会改变额度含义。",
-    "zh-Hant": "選擇所有額度卡與進度條統一使用的顯示方式。原始資料仍以「已使用百分比」讀取，切換顯示不會改變額度含義。"
-  },
-  "选择账号头像": {
-    "en": "Choose account avatar",
-    "ja": "アカウントのアバターを選択",
-    "zh-Hans": "选择账号头像",
-    "zh-Hant": "選擇帳號頭像"
   },
   "逐轮缓存": {
     "en": "Per-turn cache",
@@ -3083,84 +1385,6 @@
     "zh-Hans": "逐轮缓存命中率",
     "zh-Hant": "逐輪快取命中率"
   },
-  "通过": {
-    "en": "Pass",
-    "ja": "合格",
-    "zh-Hans": "通过",
-    "zh-Hant": "通過"
-  },
-  "邮箱": {
-    "en": "Email",
-    "ja": "メールアドレス",
-    "zh-Hans": "邮箱",
-    "zh-Hant": "電子郵件"
-  },
-  "部分账号同步失败": {
-    "en": "Some accounts failed to sync",
-    "ja": "一部のアカウントの同期に失敗しました",
-    "zh-Hans": "部分账号同步失败",
-    "zh-Hant": "部分帳號同步失敗"
-  },
-  "重启 ChatGPT 并恢复会话？": {
-    "en": "Restart ChatGPT and restore the session?",
-    "ja": "ChatGPT を再起動してセッションを復元しますか？",
-    "zh-Hans": "重启 ChatGPT 并恢复会话？",
-    "zh-Hant": "重新啟動 ChatGPT 並恢復工作階段？"
-  },
-  "重启 ChatGPT…": {
-    "en": "Restart ChatGPT…",
-    "ja": "ChatGPT を再起動…",
-    "zh-Hans": "重启 ChatGPT…",
-    "zh-Hant": "重新啟動 ChatGPT…"
-  },
-  "重启失败": {
-    "en": "Restart failed",
-    "ja": "再起動に失敗しました",
-    "zh-Hans": "重启失败",
-    "zh-Hant": "重新啟動失敗"
-  },
-  "重启完成": {
-    "en": "Restart complete",
-    "ja": "再起動が完了しました",
-    "zh-Hans": "重启完成",
-    "zh-Hant": "重新啟動完成"
-  },
-  "重启并恢复": {
-    "en": "Restart and restore",
-    "ja": "再起動して復元",
-    "zh-Hans": "重启并恢复",
-    "zh-Hant": "重新啟動並恢復"
-  },
-  "重启并恢复此会话": {
-    "en": "Restart and restore this session",
-    "ja": "再起動してこのセッションを復元",
-    "zh-Hans": "重启并恢复此会话",
-    "zh-Hant": "重新啟動並恢復此工作階段"
-  },
-  "重启并打开": {
-    "en": "Restart and open",
-    "ja": "再起動して開く",
-    "zh-Hans": "重启并打开",
-    "zh-Hant": "重新啟動並開啟"
-  },
-  "重命名": {
-    "en": "Rename",
-    "ja": "名前を変更",
-    "zh-Hans": "重命名",
-    "zh-Hant": "重新命名"
-  },
-  "重命名失败": {
-    "en": "Rename failed",
-    "ja": "名前の変更に失敗しました",
-    "zh-Hans": "重命名失败",
-    "zh-Hant": "重新命名失敗"
-  },
-  "重命名账号": {
-    "en": "Rename account",
-    "ja": "アカウント名を変更",
-    "zh-Hans": "重命名账号",
-    "zh-Hant": "重新命名帳號"
-  },
   "重新分析": {
     "en": "Analyze again",
     "ja": "もう一度分析",
@@ -3172,12 +1396,6 @@
     "ja": "リセット",
     "zh-Hans": "重置",
     "zh-Hant": "重設"
-  },
-  "重置 // %@": {
-    "en": "Reset time · %@",
-    "ja": "リセット日時 · %@",
-    "zh-Hans": "重置 · %@",
-    "zh-Hant": "重設時間 · %@"
   },
   "重置时间": {
     "en": "Resets",
@@ -3209,18 +1427,6 @@
     "zh-Hans": "需要处理",
     "zh-Hant": "需要處理"
   },
-  "需要重新登录": {
-    "en": "Sign in again",
-    "ja": "再サインインが必要",
-    "zh-Hans": "需要重新登录",
-    "zh-Hant": "需要重新登入"
-  },
-  "需重登": {
-    "en": "Sign in again",
-    "ja": "再サインイン",
-    "zh-Hans": "需重登",
-    "zh-Hant": "需重新登入"
-  },
   "非额度错误或未知轮次状态": {
     "en": "Non-quota failure or unknown turn state",
     "ja": "利用枠以外のエラー、または不明なターン状態です",
@@ -3233,29 +1439,23 @@
     "zh-Hans": "预计下一轮",
     "zh-Hant": "預計下一輪"
   },
-  "预计耗时": {
-    "en": "Estimated time",
-    "ja": "所要時間の目安",
-    "zh-Hans": "预计耗时",
-    "zh-Hant": "預計耗時"
-  },
   "额度": {
     "en": "Quota",
     "ja": "利用枠",
     "zh-Hans": "额度",
     "zh-Hant": "額度"
   },
-  "额度同步": {
-    "en": "Quota sync",
-    "ja": "利用枠の同期",
-    "zh-Hans": "额度同步",
-    "zh-Hant": "額度同步"
+  "额度不足时暂停任务，额度恢复后继续。": {
+    "en": "Pause tasks when quota runs low and resume them when it resets.",
+    "ja": "残量が少なくなるとタスクを一時停止し、回復後に再開します。",
+    "zh-Hans": "额度不足时暂停任务，额度恢复后继续。",
+    "zh-Hant": "額度不足時暫停任務，額度恢復後繼續。"
   },
-  "额度同步失败：%@": {
-    "en": "Quota sync failed: %@",
-    "ja": "利用枠の同期に失敗しました：%@",
-    "zh-Hans": "额度同步失败：%@",
-    "zh-Hant": "額度同步失敗：%@"
+  "额度仍然不足，请在 Codex 中查看使用限制": {
+    "en": "Quota is still unavailable. Check your usage limits in Codex.",
+    "ja": "利用枠がまだ足りません。Codex で利用制限を確認してください。",
+    "zh-Hans": "额度仍然不足，请在 Codex 中查看使用限制",
+    "zh-Hant": "額度仍然不足，請在 Codex 中查看使用限制"
   },
   "额度响应不是可识别的数据": {
     "en": "Unrecognized quota response",
@@ -3263,23 +1463,11 @@
     "zh-Hans": "额度响应不是可识别的数据",
     "zh-Hant": "額度響應不是可識別的數據"
   },
-  "额度守护": {
-    "en": "Quota guard",
-    "ja": "利用枠ガード",
-    "zh-Hans": "额度守护",
-    "zh-Hant": "額度守護"
-  },
-  "额度已耗尽": {
-    "en": "Quota exhausted",
-    "ja": "利用枠に達しました",
-    "zh-Hans": "额度已耗尽",
-    "zh-Hant": "額度已用完"
-  },
-  "额度显示": {
-    "en": "Quota display",
-    "ja": "利用枠の表示",
-    "zh-Hans": "额度显示",
-    "zh-Hant": "額度顯示"
+  "额度用尽后继续任务时使用的提示词": {
+    "en": "Prompt for resuming a task after quota runs out",
+    "ja": "利用上限に達したタスクを再開するときのプロンプト",
+    "zh-Hans": "额度用尽后继续任务时使用的提示词",
+    "zh-Hant": "額度用盡後繼續工作時使用的提示詞"
   },
   "额度耗尽": {
     "en": "Quota exhausted",
@@ -3293,18 +1481,6 @@
     "zh-Hans": "额度耗尽，等待账户额度恢复",
     "zh-Hant": "額度耗盡，等待賬戶額度恢復"
   },
-  "剩余额度已降至暂停阈值，正在暂停任务": {
-    "en": "Remaining quota reached the pause threshold. Pausing the task.",
-    "ja": "残りの利用枠が設定値に達したため、タスクを一時停止しています。",
-    "zh-Hans": "剩余额度已降至暂停阈值，正在暂停任务",
-    "zh-Hant": "剩餘額度已降至暫停門檻，正在暫停工作"
-  },
-  "首缓存": {
-    "en": "First cached",
-    "ja": "最初のキャッシュ",
-    "zh-Hans": "首缓存",
-    "zh-Hant": "首次快取"
-  },
   "首轮缓存命中率": {
     "en": "First-turn cache hit rate",
     "ja": "初回キャッシュヒット率",
@@ -3316,113 +1492,5 @@
     "ja": "初回入力トークン",
     "zh-Hans": "首轮输入 Token",
     "zh-Hant": "首輪輸入 Token"
-  },
-  "首输入": {
-    "en": "First input",
-    "ja": "最初の入力",
-    "zh-Hans": "首输入",
-    "zh-Hant": "首次輸入"
-  },
-  "SSH 连接已变化，请重新选择会话": {
-    "en": "The SSH connection changed. Select the chat again.",
-    "ja": "SSH 接続が変わりました。チャットを選び直してください。",
-    "zh-Hans": "SSH 连接已变化，请重新选择会话",
-    "zh-Hant": "SSH 連線已變更，請重新選擇會話"
-  },
-  "请在 Codex 中确认任务是否已暂停": {
-    "en": "Check Codex to see if the task paused.",
-    "ja": "Codex でタスクが一時停止したか確認してください。",
-    "zh-Hans": "请在 Codex 中确认任务是否已暂停",
-    "zh-Hant": "請在 Codex 中確認工作是否已暫停"
-  },
-  "无法读取任务设置，请在 Codex 中重新打开会话": {
-    "en": "Could not read task settings. Reopen the chat in Codex.",
-    "ja": "タスクの設定を読み取れません。Codex でチャットを開き直してください。",
-    "zh-Hans": "无法读取任务设置，请在 Codex 中重新打开会话",
-    "zh-Hant": "無法讀取工作設定，請在 Codex 中重新開啟會話"
-  },
-  "无法确认任务状态，请在 Codex 中重新打开会话": {
-    "en": "Could not check the task status. Reopen the chat in Codex.",
-    "ja": "タスクの状態を確認できません。Codex でチャットを開き直してください。",
-    "zh-Hans": "无法确认任务状态，请在 Codex 中重新打开会话",
-    "zh-Hant": "無法確認工作狀態，請在 Codex 中重新開啟會話"
-  },
-  "Codex 拒绝了操作，请检查原会话": {
-    "en": "Codex declined the action. Check the original chat.",
-    "ja": "Codex が操作を拒否しました。元のチャットを確認してください。",
-    "zh-Hans": "Codex 拒绝了操作，请检查原会话",
-    "zh-Hant": "Codex 拒絕了操作，請檢查原會話"
-  },
-  "无法读取 Codex 返回的结果，请检查原会话": {
-    "en": "Could not read the result from Codex. Check the original chat.",
-    "ja": "Codex から結果を読み取れません。元のチャットを確認してください。",
-    "zh-Hans": "无法读取 Codex 返回的结果，请检查原会话",
-    "zh-Hant": "無法讀取 Codex 傳回的結果，請檢查原會話"
-  },
-  "守护中": {
-    "en": "Monitoring",
-    "ja": "監視中",
-    "zh-Hans": "守护中",
-    "zh-Hant": "守護中"
-  },
-  "等待中": {
-    "en": "Waiting",
-    "ja": "待機中",
-    "zh-Hans": "等待中",
-    "zh-Hant": "等待中"
-  },
-  "正在暂停": {
-    "en": "Pausing",
-    "ja": "一時停止中",
-    "zh-Hans": "正在暂停",
-    "zh-Hant": "正在暫停"
-  },
-  "正在停止守护": {
-    "en": "Stopping monitoring",
-    "ja": "監視を停止中",
-    "zh-Hans": "正在停止守护",
-    "zh-Hant": "正在停止守護"
-  },
-  "守护已离线": {
-    "en": "Monitor offline",
-    "ja": "監視がオフラインです",
-    "zh-Hans": "守护已离线",
-    "zh-Hant": "守護已離線"
-  },
-  "已结束": {
-    "en": "Finished",
-    "ja": "終了",
-    "zh-Hans": "已结束",
-    "zh-Hant": "已結束"
-  },
-  "待确认": {
-    "en": "Needs confirmation",
-    "ja": "要確認",
-    "zh-Hans": "待确认",
-    "zh-Hant": "待確認"
-  },
-  "守护已停止，请在 Codex 中查看任务进度": {
-    "en": "Monitoring stopped. Check the task in Codex.",
-    "ja": "監視を停止しました。Codex でタスクの進み具合を確認してください。",
-    "zh-Hans": "守护已停止，请在 Codex 中查看任务进度",
-    "zh-Hant": "守護已停止，請在 Codex 中查看工作進度"
-  },
-  "无法获取任务进度，请检查网络和登录状态": {
-    "en": "Could not check task progress. Check your connection and make sure you are signed in.",
-    "ja": "タスクの進み具合を取得できません。ネットワークとログイン状態を確認してください。",
-    "zh-Hans": "无法获取任务进度，请检查网络和登录状态",
-    "zh-Hant": "無法取得工作進度，請檢查網路和登入狀態"
-  },
-  "暂时无法获取任务进度，稍后会重试": {
-    "en": "Could not check task progress. Relay will try again shortly.",
-    "ja": "タスクの進み具合を取得できません。まもなく再試行します。",
-    "zh-Hans": "暂时无法获取任务进度，稍后会重试",
-    "zh-Hant": "暫時無法取得工作進度，稍後會重試"
-  },
-  "额度用尽后继续任务时使用的提示词": {
-    "en": "Prompt for resuming a task after quota runs out",
-    "ja": "利用上限に達したタスクを再開するときのプロンプト",
-    "zh-Hans": "额度用尽后继续任务时使用的提示词",
-    "zh-Hant": "額度用盡後繼續工作時使用的提示詞"
   }
 }

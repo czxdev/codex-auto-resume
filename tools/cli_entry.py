@@ -1,4 +1,4 @@
-"""PyInstaller entry point for the bundled Codex Relay backend."""
+"""PyInstaller entry point for the bundled Codex Auto Resume backend."""
 
 from codex_relay.cli import main
 

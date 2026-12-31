@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import errno
 import json
 import os
 import re
@@ -8,21 +7,10 @@ import shutil
 import subprocess
 import sys
 import tempfile
-import time
 
-try:  # POSIX only
-    import fcntl  # type: ignore[import-not-found]
-except ImportError:  # Windows
-    fcntl = None  # type: ignore[assignment]
-
-try:  # Windows only
-    import msvcrt  # type: ignore[import-not-found]
-except ImportError:  # POSIX
-    msvcrt = None  # type: ignore[assignment]
-from contextlib import contextmanager
-from datetime import datetime, timezone
+from datetime import datetime
 from pathlib import Path
-from typing import Any, Iterable, Iterator, Optional
+from typing import Any, Iterable, Optional
 
 from .config import configured_codex_binary, relay_codex_home
 
@@ -52,26 +40,6 @@ def ensure_tls_certificates() -> None:
             return
 
 
-def now_iso() -> str:
-    return datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
-
-
-def parse_iso(value: Optional[str]) -> Optional[datetime]:
-    if not value:
-        return None
-    text = value.strip()
-    if text.endswith("Z"):
-        text = text[:-1] + "+00:00"
-    try:
-        return datetime.fromisoformat(text)
-    except ValueError:
-        return None
-
-
-def epoch_seconds() -> int:
-    return int(time.time())
-
-
 def ensure_dir(path: Path, mode: int = 0o700) -> Path:
     path.mkdir(parents=True, exist_ok=True)
     try:
@@ -79,13 +47,6 @@ def ensure_dir(path: Path, mode: int = 0o700) -> Path:
     except OSError:
         pass
     return path
-
-
-def chmod_private(path: Path) -> None:
-    try:
-        os.chmod(path, 0o600)
-    except OSError:
-        pass
 
 
 def atomic_write_bytes(path: Path, data: bytes, mode: int = 0o600) -> None:
@@ -140,13 +101,6 @@ def read_bytes(path: Path) -> bytes:
         return handle.read()
 
 
-def safe_unlink(path: Path) -> None:
-    try:
-        path.unlink()
-    except FileNotFoundError:
-        pass
-
-
 def human_bytes(size: int) -> str:
     value = float(size)
     for unit in ("B", "KiB", "MiB", "GiB"):
@@ -156,13 +110,6 @@ def human_bytes(size: int) -> str:
             return f"{value:.1f} {unit}"
         value /= 1024
     return f"{size} B"
-
-
-def short_text(text: str, limit: int = 80) -> str:
-    text = " ".join((text or "").split())
-    if len(text) <= limit:
-        return text
-    return text[: max(0, limit - 1)] + "…"
 
 
 def redact(value: Any) -> Any:
@@ -188,10 +135,6 @@ def redact(value: Any) -> Any:
         )
         return re.sub(r"[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}", "<redacted-jwt>", value)
     return value
-
-
-def looks_like_jwt(value: str) -> bool:
-    return bool(re.match(r"^[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}$", value))
 
 
 def linux_codex_entrypoint(path: Path) -> Optional[Path]:
@@ -295,56 +238,6 @@ def version_of(command: str, timeout: float = 10.0) -> Optional[str]:
     return text[0].strip() if text else None
 
 
-@contextmanager
-def file_lock(path: Path, timeout: float = 15.0) -> Iterator[None]:
-    ensure_dir(path.parent, 0o700)
-    handle = path.open("a+b")
-    deadline = time.monotonic() + timeout
-    locked = False
-    try:
-        while True:
-            try:
-                if fcntl is not None:
-                    fcntl.flock(handle.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
-                elif msvcrt is not None:
-                    handle.seek(0)
-                    if handle.read(1) == b"":
-                        handle.seek(0)
-                        handle.write(b"\0")
-                        handle.flush()
-                    handle.seek(0)
-                    msvcrt.locking(handle.fileno(), msvcrt.LK_NBLCK, 1)
-                else:
-                    # Last-resort platforms: process-local operation lock only.
-                    pass
-                locked = True
-                break
-            except OSError as exc:
-                if exc.errno not in (errno.EACCES, errno.EAGAIN, 13):
-                    raise
-                if time.monotonic() >= deadline:
-                    raise RelayError(
-                        f"另一个 codex-relay 操作正在进行（锁文件：{path}）。稍后重试。"
-                    ) from exc
-                time.sleep(0.1)
-        yield
-    finally:
-        if locked:
-            try:
-                if fcntl is not None:
-                    fcntl.flock(handle.fileno(), fcntl.LOCK_UN)
-                elif msvcrt is not None:
-                    handle.seek(0)
-                    try:
-                        msvcrt.locking(handle.fileno(), msvcrt.LK_UNLCK, 1)
-                    except OSError:
-                        pass
-            finally:
-                handle.close()
-        else:
-            handle.close()
-
-
 def local_time(epoch_seconds_value: Optional[int]) -> str:
     if epoch_seconds_value is None:
         return "-"
@@ -367,7 +260,3 @@ def parse_epoch_maybe_ms(value: Optional[int]) -> Optional[int]:
     if value > 10_000_000_000:  # milliseconds
         return value // 1_000
     return value
-
-
-def json_dumps(value: Any) -> str:
-    return json.dumps(value, ensure_ascii=False, indent=2, sort_keys=True)

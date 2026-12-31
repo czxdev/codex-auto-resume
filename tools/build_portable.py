@@ -23,7 +23,7 @@ args = [
     "--onefile",
     "--windowed",
     "--name",
-    "CodexRelay",
+    "CodexAutoResume",
     "--paths",
     str(ROOT),
     "--hidden-import",

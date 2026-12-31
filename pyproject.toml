@@ -1,20 +1,20 @@
 [project]
-name = "codex-relay"
+name = "codex-auto-resume"
 version = "0.6.2"
-description = "Codex multi-account handoff with session continuity, reasoning replay and cache diagnostics"
+description = "Pause Codex tasks when quota runs low and resume them when it resets."
 readme = "README.md"
 license = { file = "LICENSE" }
-authors = [{ name = "Codex Relay contributors" }]
+authors = [{ name = "Codex Auto Resume contributors" }]
 classifiers = [
   "License :: OSI Approved :: MIT License",
   "Programming Language :: Python :: 3",
-  "Operating System :: MacOS",
+  "Operating System :: OS Independent",
 ]
 requires-python = ">=3.9"
 dependencies = []
 
 [project.scripts]
-codex-relay = "codex_relay.cli:main"
+codex-auto-resume = "codex_relay.cli:main"
 
 [build-system]
 requires = ["setuptools>=61"]

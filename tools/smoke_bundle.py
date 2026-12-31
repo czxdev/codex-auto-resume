@@ -1,17 +1,14 @@
 """Exercise the frozen daemon through a synthetic desktop and app-server.
 
 No real authentication, app lifecycle control or model calls. Usage:
-python tools/smoke_bundle.py /path/to/bundled/codex-relay
+python tools/smoke_bundle.py /path/to/bundled/codex-auto-resume
 """
 from __future__ import annotations
-import contextlib
 import json
 import os
 from pathlib import Path
 import plistlib
-import shutil
 import socket
-import sqlite3
 import struct
 import subprocess
 import sys
@@ -20,7 +17,6 @@ import threading
 import time
 
 THREAD = '11111111-1111-4111-8111-111111111111'
-ABANDONED = '22222222-2222-4222-8222-222222222222'
 STATE = {'id': THREAD, 'hostId':'local', 'ephemeral':False, 'resumeState':'resumed',
          'requests':[], 'queuedFollowUps':[], 'currentPermissions':{'sandbox':'workspace-write'},
          'latestModel':'fixture-model','cwd':'/synthetic/project',
@@ -34,21 +30,6 @@ def main(binary):
         (home/'ipc').mkdir(parents=True,mode=0o700)
         (app/'Contents/Resources').mkdir(parents=True)
         (app/'Contents/Info.plist').write_bytes(plistlib.dumps({'CFBundleIdentifier':'com.openai.codex','CFBundleShortVersionString':'999','CFBundleVersion':'1'}))
-        # A real synthetic process establishes a desktop generation for the
-        # frozen detector. Only this exact child PID is ever stopped.
-        # Keep the synthetic main outside the app bundle: macOS protects a
-        # running bundle and can block its fixture script from executing.
-        fake_main=root/'Applications/Codex.app/Contents/MacOS/Codex'
-        fake_main.parent.mkdir(parents=True)
-        shutil.copy('/bin/sleep',fake_main)
-        with contextlib.closing(sqlite3.connect(home/'state_5.sqlite')) as db, db:
-            db.execute('CREATE TABLE threads (id TEXT PRIMARY KEY, rollout_path TEXT, created_at INTEGER, updated_at INTEGER, cwd TEXT, title TEXT, source TEXT, tokens_used INTEGER, archived INTEGER)')
-            for tid in (THREAD,ABANDONED):
-                db.execute('INSERT INTO threads VALUES (?, ?, 1, 1, ?, ?, ?, 0, 0)',(tid,'sessions/'+tid+'.jsonl','/fixture','fixture','vscode'))
-        with contextlib.closing(sqlite3.connect(home/'thread_history_1.sqlite')) as db, db:
-            db.execute('CREATE TABLE thread_turns (thread_id TEXT, turn_id TEXT, status TEXT, started_at INTEGER, completed_at INTEGER)')
-            for tid in (THREAD,ABANDONED):
-                db.execute('INSERT INTO thread_turns VALUES (?, ?, ?, 1, NULL)',(tid,'fixture-turn','inProgress'))
         cli=app/'Contents/Resources/codex'
         cli.write_text('''#!/usr/bin/env python3
 import json,sys,time
@@ -86,10 +67,6 @@ for line in sys.stdin:
                         method=msg['method']
                         if method not in ('initialize','thread-owner-discovery'):
                             mutation.append(method);raise RuntimeError('unexpected desktop mutation')
-                        if method=='thread-owner-discovery' and msg['params']['conversationId']==ABANDONED:
-                            send(sock,{'type':'response','requestId':msg['requestId'],'method':method,
-                                       'resultType':'error','error':'no-client-found'})
-                            continue
                         send(sock,{'type':'response','requestId':msg['requestId'],'method':method,'resultType':'success','handledByClientId':'owner',
                                    'result':{'clientId':'guard'} if method=='initialize' else {}})
                 except EOFError:pass
@@ -109,24 +86,10 @@ for line in sys.stdin:
             return result
         config=root/'settings.json';prompt='fixture continuation '*300
         config.write_text(json.dumps({'threshold':5,'resumeRemaining':10,'interval':.1,'continuation':prompt}))
-        fake_desktop=subprocess.Popen([str(fake_main),'180'])
         try:
-            def activity():
-                result=subprocess.run([binary,'activity','--json'],env=env,capture_output=True,text=True,timeout=20)
-                assert result.returncode==0,result.stderr
-                return json.loads(result.stdout)
-            live=activity()
-            assert [r['thread_id'] for r in live['active']]==[THREAD],live
-            assert [r['thread_id'] for r in live['ignored_history']]==[ABANDONED],live
-            STATE['turns'][0]['status']='interrupted'
-            STATE['threadRuntimeStatus']={'type':'idle'}
-            terminal=activity()
-            assert terminal['idle'] and len(terminal['ignored_history'])==2,terminal
-            STATE['turns'][0]['status']='inProgress'
-            STATE['threadRuntimeStatus']={'type':'active','activeFlags':[]}
             call('settings','--file',str(config))
             # Use the fake CLI for quotas even if the real desktop is running.
-            started=json.loads(call('background',THREAD,'--limit-id','fixture').stdout)
+            call('background',THREAD,'--limit-id','fixture')
             time.sleep(.4)  # parent has exited; frozen worker must own its runtime
             records=json.loads(call('status').stdout)
             assert records[0]['monitoring'] is True
@@ -142,12 +105,12 @@ for line in sys.stdin:
             assert not mutation,mutation
             assert not errors,errors
             print(json.dumps({'frozenBackgroundStart':True,'survivesParentExit':True,'customPromptPreserved':True,'duplicateRejected':True,
-                              'stopConfirmed':True,'abandonedHistoryExcluded':True,'liveTurnBlocked':True,
-                              'interruptedTurnBecomesIdle':True,'desktopMutations':0,'realCredentialsUsed':False}))
+                              'stopConfirmed':True,
+                              'desktopMutations':0,'realCredentialsUsed':False}))
         finally:
             try:call('stop',THREAD)
             finally:
                 stop.set();worker.join(timeout=1);listener.close()
-                fake_desktop.terminate();fake_desktop.wait(timeout=3)
+
 
 if __name__=='__main__':main(sys.argv[1])

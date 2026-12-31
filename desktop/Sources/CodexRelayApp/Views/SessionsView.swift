@@ -32,7 +32,7 @@ struct SessionsView: View {
                 EmptyStateView(
                     icon: "bubble.left.and.exclamationmark.bubble.right",
                     title: "没有匹配的会话",
-                    message: "调整搜索或账号筛选，或先在 Codex 中开始一个会话。"
+                    message: "请尝试其他关键词，或先在 Codex 中开始一个会话。"
                 )
             } else {
                 ScrollView {
@@ -40,9 +40,7 @@ struct SessionsView: View {
                         ForEach(model.filteredSessions) { session in
                             SessionRow(
                                 session: session,
-                                creatorName: model.preferredName(forAlias: session.creatorAlias),
-                                selected: model.selectedSessionID == session.id,
-                                isActiveAccount: session.creatorAlias != nil && session.creatorAlias == model.currentAccount?.alias
+                                selected: model.selectedSessionID == session.id
                             ) {
                                 model.selectedSessionID = session.id
                             }
@@ -64,7 +62,7 @@ struct SessionsView: View {
             EmptyStateView(
                 icon: "bubble.left.and.bubble.right",
                 title: "选择一个会话",
-                message: "查看创建账号、工作目录，并切换账号后继续同一会话。"
+                message: "查看工作目录和 Token 用量。"
             )
         }
     }
@@ -76,7 +74,7 @@ struct SessionsView: View {
                     Text(L10n.text("会话"))
                         .font(.hudDisplay(24))
                         .foregroundStyle(RelayTheme.text)
-                    Text(L10n.format("%d 条 · 恢复原会话", model.filteredSessions.count))
+                    Text(L10n.format("%d 条会话", model.filteredSessions.count))
                         .font(.caption)
                         .foregroundStyle(RelayTheme.textMuted)
                 }
@@ -111,38 +109,6 @@ struct SessionsView: View {
                 RoundedRectangle(cornerRadius: 10, style: .continuous)
                     .strokeBorder(RelayTheme.line.opacity(0.65), lineWidth: 0.7)
             }
-
-            Menu {
-                Button(L10n.text("全部账号")) { model.accountFilter = nil }
-                Divider()
-                ForEach(model.accounts) { account in
-                    Button {
-                        model.accountFilter = account.alias
-                    } label: {
-                        if model.accountFilter == account.alias {
-                            Label(account.displayName(locale: locale), systemImage: "checkmark")
-                        } else {
-                            Text(account.displayName(locale: locale))
-                        }
-                    }
-                }
-            } label: {
-                HStack(spacing: 6) {
-                    Image(systemName: "line.3.horizontal.decrease.circle")
-                    Text(model.accountFilter.flatMap { model.preferredName(forAlias: $0) } ?? L10n.text("全部账号"))
-                    Image(systemName: "chevron.down")
-                        .font(.system(size: 8, weight: .bold))
-                }
-                .font(.hudLabel(8.5))
-                .foregroundStyle(RelayTheme.textMuted)
-                .padding(.horizontal, 8)
-                .padding(.vertical, 5)
-                .background(RelayTheme.panelElevated)
-                .clipShape(RoundedRectangle(cornerRadius: 9, style: .continuous))
-            }
-            .menuStyle(.borderlessButton)
-            .menuIndicator(.hidden)
-            .frame(maxWidth: 180, alignment: .leading)
         }
         .padding(16)
     }
@@ -151,9 +117,7 @@ struct SessionsView: View {
 private struct SessionRow: View {
     @Environment(\.locale) private var locale
     let session: RelaySession
-    let creatorName: String?
     let selected: Bool
-    let isActiveAccount: Bool
     let action: () -> Void
 
     @State private var hovering = false
@@ -167,15 +131,8 @@ private struct SessionRow: View {
                         .foregroundStyle(RelayTheme.text)
                         .lineLimit(1)
                     Spacer(minLength: 2)
-                    if isActiveAccount {
-                        Image(systemName: "checkmark.circle.fill")
-                            .foregroundStyle(RelayTheme.green)
-                            .help(L10n.text("当前账号"))
-                    }
                 }
                 HStack(spacing: 8) {
-                    Label(creatorName ?? L10n.text("未归属"), systemImage: "person.crop.circle").lineLimit(1)
-                    Text("·")
                     Text(session.updatedLocal ?? "-").lineLimit(1)
                     Spacer()
                 }
@@ -214,11 +171,6 @@ private struct SessionDetailView: View {
     @Environment(\.locale) private var locale
     let session: RelaySession
 
-    private var creatorAccount: RelayAccount? {
-        guard let accountID = session.creatorAccountId else { return nil }
-        return model.accounts.first(where: { $0.accountId == accountID })
-    }
-
     private var inspection: RelayInspectReport? {
         model.inspections[session.id]
     }
@@ -240,13 +192,11 @@ private struct SessionDetailView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 18) {
                 header
-                actionBar
                 RelayCard {
                     VStack(alignment: .leading, spacing: 10) {
                         HudLabel(text: "会话信息", color: RelayTheme.accent)
                         KVRow(key: "会话 ID", value: session.id, monospaced: true)
                         KVRow(key: "工作目录", value: session.cwd ?? "-", monospaced: true)
-                        KVRow(key: "创建者", value: session.creatorAlias ?? session.creatorAccountId ?? L10n.text("未归属"))
                         KVRow(key: "来源", value: session.source ?? "-")
                         KVRow(key: "模型", value: session.model ?? "-")
                         KVRow(key: "推理强度", value: session.reasoningEffort ?? "-")
@@ -428,13 +378,7 @@ private struct SessionDetailView: View {
                     .foregroundStyle(RelayTheme.text)
                     .lineLimit(2)
                 HStack(spacing: 6) {
-                    if let creator = model.preferredName(forAlias: session.creatorAlias) {
-                        StatusBadge(text: creator, color: RelayTheme.purple, icon: "person.crop.circle")
-                    }
                     StatusBadge(text: session.shortID, color: RelayTheme.textMuted, icon: "number")
-                    if creatorAccount?.isActive == true {
-                        StatusBadge(text: "当前账号创建", color: RelayTheme.green, icon: "checkmark")
-                    }
                 }
             }
             Spacer()
@@ -444,39 +388,6 @@ private struct SessionDetailView: View {
                 Label(L10n.text("复制 ID"), systemImage: "doc.on.doc")
             }
             .buttonStyle(HudButtonStyle(primary: false))
-        }
-    }
-
-    private var actionBar: some View {
-        HStack(spacing: 10) {
-            Button {
-                model.openSession(session)
-            } label: {
-                Label(L10n.text("仅打开会话"), systemImage: "arrow.up.forward.app")
-            }
-            .buttonStyle(HudButtonStyle(primary: false))
-            .disabled(model.isSwitching || model.isOpeningProcess)
-
-            if let creator = creatorAccount {
-                if creator.isActive {
-                    Button {
-                        model.requestRestart(threadID: session.id)
-                    } label: {
-                        Label(L10n.text("重启并打开"), systemImage: "arrow.clockwise.circle")
-                    }
-                    .buttonStyle(HudButtonStyle(primary: false))
-                    .disabled(model.isSwitching || model.isOpeningProcess)
-                } else {
-                    Button {
-                        model.requestSwitch(creator, threadID: session.id)
-                    } label: {
-                        Label(L10n.format("切换到 %@ 并打开", creator.preferredName), systemImage: "arrow.triangle.2.circlepath")
-                    }
-                    .buttonStyle(HudButtonStyle(primary: true))
-                    .disabled(model.isSwitching || model.isOpeningProcess)
-                }
-            }
-            Spacer()
         }
     }
 

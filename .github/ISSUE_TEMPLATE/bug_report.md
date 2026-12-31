@@ -14,7 +14,7 @@ labels: bug
 ## Environment
 
 - OS and version:
-- Codex Relay version:
+- Codex Auto Resume version:
 - Codex CLI version (`codex --version`):
 - Installation method:
 

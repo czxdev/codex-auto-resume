@@ -49,16 +49,16 @@ jobs:
           CODEX_RELAY_SHARE: ${{ runner.temp }}/installed/share
         run: |
           python -m tests.windows_fixture
-          unzip -q dist/CodexRelay-Linux-x64.zip -d "$RUNNER_TEMP/extracted"
-          sh "$RUNNER_TEMP/extracted/CodexRelay/install.sh" --chatgpt-share
+          unzip -q dist/CodexAutoResume-Linux-x64.zip -d "$RUNNER_TEMP/extracted"
+          sh "$RUNNER_TEMP/extracted/CodexAutoResume/install.sh" --chatgpt-share
           desktop-file-validate "$XDG_DATA_HOME/applications/chatgpt-share.desktop"
           cd "$RUNNER_TEMP"
           PYTHONPATH="$CODEX_RELAY_SHARE" "$CODEX_RELAY_SHARE/runtime/bin/python3.14" -m codex_relay --version
-          "$CODEX_RELAY_BIN_DIR/codex-relay" --version
-          "$CODEX_RELAY_BIN_DIR/codex-relay-gui" --self-test
-          xvfb-run -a -s '-screen 0 1366x900x24' "$CODEX_RELAY_BIN_DIR/codex-relay-gui" --ui-test
+          "$CODEX_RELAY_BIN_DIR/codex-auto-resume" --version
+          "$CODEX_RELAY_BIN_DIR/codex-auto-resume-gui" --self-test
+          xvfb-run -a -s '-screen 0 1366x900x24' "$CODEX_RELAY_BIN_DIR/codex-auto-resume-gui" --ui-test
       - uses: actions/upload-artifact@v6
         with:
-          name: CodexRelay-Linux-x64
-          path: dist/CodexRelay-Linux-x64.zip
+          name: CodexAutoResume-Linux-x64
+          path: dist/CodexAutoResume-Linux-x64.zip
           compression-level: 0

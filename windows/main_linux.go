@@ -52,10 +52,10 @@ func backend(dir string) *exec.Cmd {
 
 func newWindow() WebView {
 	if C.gtk_init_check(nil, nil) == 0 {
-		log.Fatal("Codex Relay requires a graphical session (Wayland or X11)")
+		log.Fatal("Codex Auto Resume requires a graphical session (Wayland or X11)")
 	}
 	w := webview.New(false)
-	w.SetTitle("Codex Relay")
+	w.SetTitle("Codex Auto Resume")
 	w.SetSize(1180, 800, webview.HintNone)
 	w.SetSize(840, 580, webview.HintMin)
 	return w

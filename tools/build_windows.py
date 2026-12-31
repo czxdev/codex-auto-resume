@@ -17,7 +17,7 @@ def build():
     dist = ROOT / "dist"
     dist.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory(dir=dist) as tmp:
-        app = Path(tmp) / "Codex Relay"
+        app = Path(tmp) / "Codex Auto Resume"
         runtime = app / "runtime"
         archive = Path(os.getenv("RELAY_WIN_PYTHON", Path(tmp) / "python.zip"))
         if not archive.exists():
@@ -30,7 +30,7 @@ def build():
             shutil.copytree(ROOT / package, runtime / package,
                             ignore=shutil.ignore_patterns("__pycache__", "*.pyc", "portable_gui.py", ".state"))
         shutil.copy2(ROOT / "i18n/cli.json", runtime / "codex_relay/resources")
-        for name in ("LICENSE", "THIRD_PARTY_NOTICES.md", "docs/PLATFORMS.md"):
+        for name in ("LICENSE", "THIRD_PARTY_NOTICES.md", "README.md", "docs/PLATFORMS.md"):
             shutil.copy2(ROOT / name, app)
         shutil.copytree(ROOT / "licenses", app / "licenses")
         win = ROOT / "windows"
@@ -40,8 +40,8 @@ def build():
             if folder and (Path(folder) / "LICENSE").is_file():
                 shutil.copy2(Path(folder) / "LICENSE", app / "licenses" / (Path(folder).name + ".txt"))
         subprocess.run(["go", "build", "-trimpath", "-buildvcs=false", "-ldflags=-H=windowsgui -s -w",
-                        "-o", str(app / "CodexRelay.exe"), "."], env=env, cwd=win, check=True)
-        shutil.make_archive(str(dist / "CodexRelay-Windows-x64"), "zip", tmp, app.name)
+                        "-o", str(app / "CodexAutoResume.exe"), "."], env=env, cwd=win, check=True)
+        shutil.make_archive(str(dist / "CodexAutoResume-Windows-x64"), "zip", tmp, app.name)
 
 
 if __name__ == "__main__":

@@ -1,7 +1,7 @@
-﻿# Codex Relay Windows installer (PowerShell 5+).
+﻿# Codex Auto Resume Windows installer (PowerShell 5+).
 $ErrorActionPreference = "Stop"
 $Root = Split-Path -Parent $MyInvocation.MyCommand.Path
-$Share = if ($env:CODEX_RELAY_SHARE) { $env:CODEX_RELAY_SHARE } else { Join-Path $HOME ".local\share\codex-relay" }
+$Share = if ($env:CODEX_RELAY_SHARE) { $env:CODEX_RELAY_SHARE } else { Join-Path $HOME ".local\share\codex-auto-resume" }
 $BinDir = if ($env:CODEX_RELAY_BIN_DIR) { $env:CODEX_RELAY_BIN_DIR } else { Join-Path $HOME ".local\bin" }
 $Python = if ($env:CODEX_RELAY_PYTHON) { $env:CODEX_RELAY_PYTHON } else { "python" }
 
@@ -25,14 +25,14 @@ $launcher = @"
 set "PYTHONPATH=$Share;%PYTHONPATH%"
 "$Python" -m codex_relay %*
 "@
-Set-Content -Encoding Default -Path (Join-Path $BinDir "codex-relay.cmd") -Value $launcher
+Set-Content -Encoding Default -Path (Join-Path $BinDir "codex-auto-resume.cmd") -Value $launcher
 $guiLauncher = @"
 @echo off
 set "PYTHONPATH=$Share;%PYTHONPATH%"
 "$Python" -m codex_relay.portable_gui %*
 "@
-Set-Content -Encoding Default -Path (Join-Path $BinDir "codex-relay-gui.cmd") -Value $guiLauncher
-Write-Host "已安装: $BinDir\codex-relay.cmd"
-Write-Host "图形界面: $BinDir\codex-relay-gui.cmd"
+Set-Content -Encoding Default -Path (Join-Path $BinDir "codex-auto-resume-gui.cmd") -Value $guiLauncher
+Write-Host "已安装: $BinDir\codex-auto-resume.cmd"
+Write-Host "图形界面: $BinDir\codex-auto-resume-gui.cmd"
 Write-Host "请将 $BinDir 加入 PATH（当前用户 PATH 可通过系统设置修改）。"
 Write-Host "数据目录: $HOME\.codex-relay"

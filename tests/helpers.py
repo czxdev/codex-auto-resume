@@ -4,13 +4,12 @@ import base64
 import json
 import os
 import sqlite3
-import tempfile
 import time
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, Dict, Optional
+from typing import Any, Dict
 
-from codex_relay.store import RelayPaths, Store
+from codex_relay.store import RelayPaths
 
 # Hard safety: tests must never quit/launch/open the real desktop app.
 os.environ["CODEX_RELAY_TEST_MODE"] = "1"
@@ -74,15 +73,6 @@ def make_paths(root: Path) -> RelayPaths:
     return RelayPaths(relay_home=root / "relay", codex_home=root / "codex")
 
 
-def new_store() -> Store:
-    root = Path(tempfile.mkdtemp(prefix="relay-test-"))
-    paths = make_paths(root)
-    paths.codex_home.mkdir(parents=True, exist_ok=True)
-    store = Store(paths)
-    store.ensure_layout()
-    return store
-
-
 def write_state_db(paths: RelayPaths, threads: list) -> None:
     path = paths.state_db
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -134,24 +124,6 @@ def write_state_db(paths: RelayPaths, threads: list) -> None:
                     thread.get("preview", "preview"),
                 ),
             )
-        connection.commit()
-    finally:
-        connection.close()
-
-
-def write_active_turn(paths: RelayPaths, thread_id: str, turn_id: str) -> None:
-    connection = sqlite3.connect(paths.thread_history_db)
-    try:
-        connection.execute(
-            "CREATE TABLE IF NOT EXISTS thread_turns ("
-            "thread_id TEXT NOT NULL, turn_id TEXT NOT NULL, status TEXT NOT NULL, "
-            "started_at INTEGER, completed_at INTEGER, PRIMARY KEY(thread_id, turn_id))"
-        )
-        connection.execute(
-            "INSERT OR REPLACE INTO thread_turns (thread_id, turn_id, status, started_at, completed_at) "
-            "VALUES (?, ?, 'inProgress', ?, NULL)",
-            (thread_id, turn_id, int(time.time() * 1000)),
-        )
         connection.commit()
     finally:
         connection.close()

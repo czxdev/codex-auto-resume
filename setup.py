@@ -8,9 +8,9 @@ from pathlib import Path
 from setuptools import setup
 
 setup(
-    name="codex-relay",
+    name="codex-auto-resume",
     version="0.6.2",
-    description="Codex multi-account handoff with session continuity, reasoning replay and cache diagnostics",
+    description="Pause Codex tasks when quota runs low and resume them when it resets.",
     long_description=(Path(__file__).resolve().parent / "README.md").read_text(encoding="utf-8"),
     long_description_content_type="text/markdown",
     license="MIT",
@@ -19,7 +19,7 @@ setup(
     python_requires=">=3.9",
     entry_points={
         "console_scripts": [
-            "codex-relay=codex_relay.cli:main",
+            "codex-auto-resume=codex_relay.cli:main",
         ],
     },
 )

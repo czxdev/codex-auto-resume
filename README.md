@@ -1,42 +1,24 @@
-<div align="center">
+# Codex Auto Resume
 
-<img src="desktop/Assets/AppIcon.iconset/icon_128x128.png" width="88" alt="Codex Relay">
+**Squeeze every token out of your subscription.**
 
-# Codex Relay
+睡前交给 Codex 的任务，凌晨碰到了额度上限。等你醒来，额度早就恢复了，任务却还停在原地。
 
-**换一个账号，接着刚才的聊天。**
-在 macOS、Windows 和 Linux 上管理 Codex 账号、查看额度、分析会话，或等额度恢复后继续原任务。
+**Codex Auto Resume** 帮你盯着剩余额度。快用完时暂停，恢复后回到原会话继续。你可以放心离开电脑，把下一段可用时间留给真正想完成的工作。
 
-[![Release](https://img.shields.io/github/v/release/xiaodianshiuwu/codex-account-relay?style=flat-square&color=5955cf&label=Release)](https://github.com/xiaodianshiuwu/codex-account-relay/releases/latest)
-[![macOS](https://github.com/xiaodianshiuwu/codex-account-relay/actions/workflows/cross-platform.yml/badge.svg?branch=main)](https://github.com/xiaodianshiuwu/codex-account-relay/actions/workflows/cross-platform.yml)
-[![Windows](https://github.com/xiaodianshiuwu/codex-account-relay/actions/workflows/windows.yml/badge.svg?branch=main)](https://github.com/xiaodianshiuwu/codex-account-relay/actions/workflows/windows.yml)
-[![Linux](https://github.com/xiaodianshiuwu/codex-account-relay/actions/workflows/linux.yml/badge.svg?branch=main)](https://github.com/xiaodianshiuwu/codex-account-relay/actions/workflows/linux.yml)
-[![MIT](https://img.shields.io/badge/License-MIT-087969?style=flat-square)](LICENSE)
-
-[下载](#下载与安装)　·　[开始使用](#第一次使用)　·　[自动接力](#自动接力与额度守护)　·　[常见问题](#常见问题)　·　[English](#english)
-
-</div>
-
-<table>
-<tr><td width="50%"><img alt="Windows 浅色概览，当前账号、小时和周额度、最近会话" src="docs/images/windows.png"></td><td width="50%"><img alt="macOS 深色概览" src="docs/images/macos.png"></td></tr>
-<tr><td align="center"><b>Windows</b> · 浅色</td><td align="center"><b>macOS</b> · 深色</td></tr>
-</table>
+[下载桌面版](https://github.com/xiaodianshiuwu/codex-account-relay/releases) · [第一次使用](#第一次使用) · [安排多个任务](#安排多个任务) · [English](#english)
 
 ## 下载与安装
 
-| 平台 | 正式版下载 | 安装方式 |
+先安装并登录 [Codex](https://developers.openai.com/codex/cli/)。在 [Releases](https://github.com/xiaodianshiuwu/codex-account-relay/releases) 中选择文件名以 **CodexAutoResume** 开头的压缩包，完整解压。
+
+| 系统 | 选择版本 | 如何打开 |
 | --- | --- | --- |
-| **Windows x64** | [下载 Windows ZIP](https://github.com/xiaodianshiuwu/codex-account-relay/releases/download/v0.6.2/CodexRelay-v0.6.2-Windows-x64.zip) | 完整解压，运行 `CodexRelay.exe`，保留同目录的 `runtime` |
-| **macOS 14+ · Apple Silicon** | [下载 macOS ZIP](https://github.com/xiaodianshiuwu/codex-account-relay/releases/download/v0.6.2/CodexRelay-v0.6.2-macOS-arm64.zip) | 解压，将 `Codex Relay.app` 拖入「应用程序」 |
-| **Linux x64** | [下载 Linux ZIP](https://github.com/xiaodianshiuwu/codex-account-relay/releases/download/v0.6.2/CodexRelay-v0.6.2-Linux-x64.zip) | 解压后进入 `CodexRelay` 目录，运行 `sh install.sh` |
-| **完整性校验** | [SHA256SUMS.txt](https://github.com/xiaodianshiuwu/codex-account-relay/releases/latest/download/SHA256SUMS.txt) | Windows 用 `Get-FileHash`，Mac 用 `shasum -a 256`，Linux 用 `sha256sum` |
+| Windows | Windows-x64 | 双击 `CodexAutoResume.exe`，保留同目录的 `runtime` 文件夹 |
+| macOS 14 及以上 | macOS-arm64 | 将 `Codex Auto Resume.app` 拖入“应用程序” |
+| Linux | Linux-x64 | 按下方步骤安装，然后运行 `~/.local/bin/codex-auto-resume-gui` |
 
-请先安装并登录 [Codex CLI](https://github.com/openai/codex)。三个平台均已内置 Python 运行时，macOS 和 Windows 桌面接力需安装 Codex 桌面应用。Windows 如果缺少浏览器运行时，请安装 [WebView2 Evergreen Runtime](https://developer.microsoft.com/microsoft-edge/webview2/)。Windows 包未签名，Mac 包使用临时签名，未经 Apple 公证。
-
-> [!TIP]
-> 从旧版升级时，先停止独立守护并退出 Relay，再替换应用。保留用户目录下的 `.codex-relay`。升级后检查自动接力的目标聊天、提示词和启用状态。
-
-### Linux
+### Linux 首次设置
 
 请先安装以下系统依赖：GTK 3、WebKitGTK 4.1 和 xdg-utils。
 
@@ -49,130 +31,63 @@
 | 使用场景 | 安装命令 |
 | --- | --- |
 | 常规安装 | `sh install.sh` |
-| 同时配置 ChatGPT 本机会话守护 | `sh install.sh --chatgpt-share` |
+| 同时配置 ChatGPT 本机会话续跑 | `sh install.sh --chatgpt-share` |
 
-安装包已包含 Python。安装后运行 `~/.local/bin/codex-relay-gui`，支持 Wayland 和 X11。关闭窗口会停止自动接力，独立守护仍在后台运行。已在 Ubuntu 24.04 验证；二进制按 Ubuntu 24.04 的 glibc 构建，较旧发行版可能无法运行。
+安装包已包含 Python。已在 Ubuntu 24.04 验证；二进制按 Ubuntu 24.04 的 glibc 构建，较旧发行版可能无法运行。
 
-使用[官方安装脚本](https://chatgpt.com/codex/install.sh)安装独立的 Codex CLI。仅使用 CLI 时，可以查看会话、查询额度和切换账号，切换时请取消勾选「重启并恢复」。
-
-**在 ChatGPT 中使用本机额度守护**，请先完全退出 ChatGPT，在解压目录运行 `sh install.sh --chatgpt-share`。这条命令会同时安装 Relay、`chatgpt-share` 和 `chatgpt-share.desktop`。以后从应用菜单打开 **ChatGPT (Shared Codex)**。启动器先启动外部 Codex app-server，再让 ChatGPT 和 Relay 共用它。打开目标会话后，在 Relay 的「额度守护」中选择该会话。[配置说明](docs/PLATFORMS.md#linux)
+要让 ChatGPT 和自动续跑看到同一批本机会话，请先完全退出 ChatGPT，运行 `sh install.sh --chatgpt-share` 后，从应用菜单选择 **ChatGPT (Shared Codex)** 打开 ChatGPT。这个入口会先启动独立的 Codex app-server，再让 ChatGPT 复用它。
 
 ## 第一次使用
 
-1. **保存当前账号。** 在「账号」选择「捕获当前账号」。添加其他账号时可使用独立的浏览器登录流程或设备码。别名可留空，也可填写中文，显示名和头像随时可以改。
-2. **找到原聊天。** 在「会话」按标题、项目目录或 ID 搜索，按创建账号筛选。打开详情可以查看输入、输出、缓存命中率和压缩记录。支持 `.jsonl` 和 `.jsonl.zst`。
-3. **决定切号后做什么。** 选择目标账号，可以只切号、重新打开指定聊天，或再填写续跑提示词。桌面切号会关闭并重启 Codex，请先看清确认页上的账号和聊天。
+1. **打开任务。** 在 Codex 中打开要继续的会话。第一次可以选一个正在运行、你熟悉的任务。
+2. **选择会话。** 打开 Codex Auto Resume，进入左侧第二项 **自动续跑**。选择本机或已连接的 SSH 主机，按标题或工作目录找到目标。
+3. **开始监控。** 点击会话旁的 **开始监控**。确认主机和会话后，查看页面中的监控状态。
 
-**手动切号不查询额度。** 目标账号剩余 0%、数据过期或暂时无法查询时仍能切换，无需 `--force`。服务端仍可能拒绝新的模型请求。直接使用已保存的凭据，保留切换前的备份。打开聊天失败会保留新账号。
+默认每 30 秒检查一次。短时额度剩下 5% 时，应用会尝试暂停任务。可用额度恢复到 10% 后，应用会尝试继续。你可以在开始监控前修改这两个数值并保存。周额度只作参考。
 
-**与 Codex API 分开运行。** macOS 按普通版的安装路径和进程号操作，跳过独立的 `.codex-api` 目录和 Codex API Runtime。桌面切号会中断普通版正在运行的任务。
+**已经手动暂停了任务？** 在 Windows 或 Linux 上，选中已中断的会话，点击 **开始监控**。看到继续任务的提示时，确认要恢复的是这项工作。
 
-<details>
-<summary><b>查看会话分析和额度守护界面</b></summary>
+## 安排多个任务
 
-![会话搜索与分析](docs/images/sessions.png)
+Windows 和 Linux 提供两种续跑模式。请在开始监控前选择。
 
-![本机和 SSH 额度守护](docs/images/guard.png)
+- **并行**适合互不依赖的任务。额度恢复后，每个会话各自继续。
+- **队列**适合有先后顺序的工作。例如先修复失败的测试，再更新文档。选择 **队列**，为每个会话开启监控，拖动列表排序，然后点击 **启动队列**。第一项结束后才轮到下一项。已经在运行的任务会继续执行。
 
-预览使用模拟账号和会话。Mac 图片由 SwiftUI 离屏渲染，Windows 图片来自相同前端的 Chromium 预览。
+启动后仍可调整后面任务的顺序。要切换模式，请先停止监控并清空队列。
 
-</details>
+## 离开电脑前
 
-## 自动接力与额度守护
+- 保持电脑唤醒、网络连接和 Codex 桌面应用运行。关闭 Codex Auto Resume 的窗口后，监控仍在后台继续。
+- 想亲自接手时，点击 **停止监控**。正在运行的任务会继续执行。
+- 如果出现 **需要处理**，回到原会话查看是否有待确认的操作。审批仍由你决定。
+- 想回顾用量时，打开 **会话**，搜索任务标题，查看输入、输出和缓存命中率。
 
-| 想做的事 | 自动接力 | 额度守护 |
-| --- | --- | --- |
-| 额度不足时 | 选择另一个可用账号 | 保留账号，等待额度恢复 |
-| Codex 桌面应用 | 切换时重启 | 保持运行 |
-| 适用聊天 | 指定的本机聊天 | 本机或已连接的 SSH 聊天 |
-| 退出 Relay 后 | 停止新检查 | 独立进程继续监控 |
-| 设置入口 | Mac「设置」或 Windows / Linux「自动接力」 | 「额度守护」 |
-
-**换号继续。** 设置剩余额度阈值和检查间隔，选择「最佳额度」或「账号顺序」。开启自动接力即允许重启普通版。目标账号不做在线预检，按缓存用量或列表顺序选取。所有账号都耗尽时仍可能反复切换。提示词留空时只执行切号和所选的会话恢复。填写提示词时必须指定原聊天，收到新轮次 ID 后才会报告续跑成功。
-
-**原账号等待。** 先在 Codex 中打开聊天，再到「额度守护」选择主机和会话。默认 5 小时额度剩余 ≤ 5% 时暂停，恢复到 ≥ 10% 后继续。可调整两项阈值、检查间隔和续跑文字。周额度用于展示，服务明确拒绝请求时继续等待。修改设置后重新开始守护才会应用新配置。
-
-**按顺序续跑（Linux 和 Windows）。** 额度守护默认并行。需要指定顺序时，先停止已有守护并清空队列，然后按以下步骤操作。
-
-1. 选择「队列」，为每个会话点「开始守护」。本机和 SSH 会话可以混排。
-2. 拖动会话或用箭头排序，点「启动队列」。队首锁定后，仍可调整后续会话的顺序。
-3. 队首任务完成后，下一项会在检查时续跑。如果队首任务已停止或需要你确认，请核对原聊天，再重新开始守护，或移出队首并重新启动队列。
-
-队列只控制续跑顺序。已在执行的任务继续运行，达到暂停阈值时仍会暂停。
-
-**继续已中断的任务。** 在「额度守护」中找到会话，点「开始守护」并确认。额度充足时，任务会自动继续。队列模式下，任务还会等到排在它前面的会话完成。再次手动中断任务会停止守护。
-
-守护会在额度恢复后自动继续因达到阈值而暂停的任务。如果任务因额度用尽而停止，Relay 会使用你保存的提示词继续任务。
-
-> [!IMPORTANT]
-> 同一个本机聊天请只用一种自动化。停止守护会取消后续自动操作，当前任务保持原状。聊天正在等待审批或回执不明确时，Relay 不会代替你审批或重复发送。
-
-## 常见问题
-
-<details>
-<summary><b>关掉窗口后还在检查吗？</b></summary>
-
-Mac 菜单栏或 Windows 托盘里还能看到 Relay 时，程序仍在运行。Windows 左键显示窗口，右键可以切换账号、刷新额度或退出。已启动的独立守护需要在「额度守护」中手动停止。
-
-</details>
-
-<details>
-<summary><b>为什么能切号，却没能继续聊天？</b></summary>
-
-切号、重新打开会话、发送下一轮是三个步骤。先检查目标聊天是否已在 Codex 中加载，是否有待处理的输入或审批。原聊天接口随 Codex 版本变化，无法确认回执时，请先查看原聊天。可在「诊断」查看应用路径、进程和账号状态。
-
-</details>
-
-<details>
-<summary><b>账号和聊天数据放在哪里？</b></summary>
-
-Relay 默认把账号凭据、设置与备份保存在当前用户的 `.codex-relay`，凭据文件没有额外加密。聊天记录从 Codex 数据目录读取。请勿将账号仓库、备份或真实聊天记录上传到公开仓库。支持用 `CODEX_HOME`、`CODEX_RELAY_HOME` 和 `CODEX_RELAY_CODEX` 指定路径。
-
-</details>
-
-<details>
-<summary><b>如何守护 SSH 上的聊天？</b></summary>
-
-先在 Codex 连接远程主机并打开聊天。确认本机 OpenSSH 可以免交互连接该主机，再在「额度守护」筛选远程主机。远程守护使用现有的 Codex 服务，不把本机账号复制到远程。
-
-</details>
-
-## 测试与开发
-
-GitHub Actions 在 Linux、Windows 和 macOS 上验证发布包。测试覆盖账号事务、回滚、原聊天回执、SSH 协议、独立守护和压缩会话。Linux 和 Windows 还会运行界面测试。自动化使用隔离凭据与模拟聊天，尚未覆盖真实账号登录、商店版桌面重启、真实 SSH 主机和业务消息发送。
-
-[平台与依赖](docs/PLATFORMS.md) · [操作与排障](docs/OPERATIONS.md) · [开发与测试](docs/DEVELOPMENT.md) · [产品定义](docs/PRD.md) · [发布记录](https://github.com/xiaodianshiuwu/codex-account-relay/releases)
+[安装与常见问题](https://github.com/xiaodianshiuwu/codex-account-relay/blob/main/docs/PLATFORMS.md) · [安全反馈](https://github.com/xiaodianshiuwu/codex-account-relay/security) · [MIT 许可](LICENSE)
 
 ## English
 
-**Codex Relay** manages local Codex accounts on macOS, Windows and Linux. Search conversations, inspect cache usage, switch accounts and reopen the original chat. Manual switching works even when quota is empty or unknown. Automatic handoff can switch accounts and continue a selected local chat. Quota Guard can wait for a reset on the same account, including supported SSH sessions.
+**Let Codex pick up where it paused.** Choose a task, set how much quota to keep in reserve, and leave your computer awake. Codex Auto Resume pauses work when quota runs low and resumes it in the same session when quota recovers.
 
-Download the [v0.6.2 release](https://github.com/xiaodianshiuwu/codex-account-relay/releases/download/v0.6.2/CodexRelay-v0.6.2-Linux-x64.zip) for Linux x64, or the matching ZIP for macOS or Windows, and install the official Codex CLI.
+1. [Download a CodexAutoResume release](https://github.com/xiaodianshiuwu/codex-account-relay/releases) for Windows x64, Apple Silicon, or Linux x64. Extract the entire archive.
+2. On Linux x64, install GTK 3, WebKitGTK 4.1 and xdg-utils using the command for your distribution:
 
-### Linux
+   | Distribution | Command |
+   | --- | --- |
+   | Debian / Ubuntu | `sudo apt install libwebkit2gtk-4.1-0 xdg-utils` |
+   | Fedora | `sudo dnf install gtk3 webkit2gtk4.1 xdg-utils` |
+   | Arch Linux | `sudo pacman -S --needed gtk3 webkit2gtk-4.1 xdg-utils` |
 
-Install GTK 3, WebKitGTK 4.1 and xdg-utils using the command for your distribution.
+   Extract the ZIP archive, open a terminal in the extracted folder, then run one of these commands:
 
-| Distribution | Command |
-| --- | --- |
-| Debian / Ubuntu | `sudo apt install libwebkit2gtk-4.1-0 xdg-utils` |
-| Fedora | `sudo dnf install gtk3 webkit2gtk4.1 xdg-utils` |
-| Arch Linux | `sudo pacman -S --needed gtk3 webkit2gtk-4.1 xdg-utils` |
+   | Use case | Command |
+   | --- | --- |
+   | Routine install | `sh install.sh` |
+   | Also set up ChatGPT local sessions | `sh install.sh --chatgpt-share` |
 
-Extract the ZIP archive and open a terminal in the extracted folder, then run one of these commands:
+   Launch the app with `~/.local/bin/codex-auto-resume-gui`. The package includes Python. Verified on Ubuntu 24.04; built against Ubuntu 24.04 glibc, so older distributions may not run it.
 
-| Use case | Command |
-| --- | --- |
-| Routine install | `sh install.sh` |
-| Also set up ChatGPT local sessions | `sh install.sh --chatgpt-share` |
+   To use ChatGPT with local sessions, quit ChatGPT completely, then run `sh install.sh --chatgpt-share` in the extracted folder. After installing, reopen ChatGPT from the application menu by choosing **ChatGPT (Shared Codex)** — do not launch ChatGPT directly. The `chatgpt-share` launcher starts a standalone Codex app-server first, then connects ChatGPT to the same service so ChatGPT and Codex Auto Resume see the same local sessions. Open the target session in ChatGPT, then select it in **Auto Resume**.
+3. Open the task in Codex. In **Auto Resume**, select the local or SSH host, find the session, and click **Start monitoring**.
 
-Launch the app with `~/.local/bin/codex-relay-gui`. The package includes Python. Supports Wayland and X11. Verified on Ubuntu 24.04; built against Ubuntu 24.04 glibc, so older distributions may not run it. The interface supports English, 简体中文, 繁體中文 and 日本語. Credentials are stored locally without additional encryption. Desktop integration depends on the installed Codex version.
-
-#### ChatGPT local sessions
-
-To use ChatGPT with local Quota Guard, quit ChatGPT completely, then run `sh install.sh --chatgpt-share` in the extracted folder. After installing, reopen ChatGPT from the application menu by choosing **ChatGPT (Shared Codex)** — do not launch ChatGPT directly. The `chatgpt-share` launcher starts a standalone Codex app-server first, then connects ChatGPT to the same service so ChatGPT and Relay share local sessions. Open the target session in ChatGPT, then select it in Relay's **Quota Guard**. See [docs/PLATFORMS.md](docs/PLATFORMS.md#linux) for details.
-
----
-
-独立开源项目，与 OpenAI 无隶属关系。感谢 [progressrdx/codex-auto-resume](https://github.com/progressrdx/codex-auto-resume) 的原聊天协议实现。
-[MIT License](LICENSE) · [第三方声明](THIRD_PARTY_NOTICES.md) · [参与贡献](CONTRIBUTING.md)
+The default thresholds pause work at 5% remaining and resume it at 10%. On Windows and Linux, choose **Parallel** for independent tasks or **Queue** to drag sessions into order and start the queue. Keep Codex open. Use **Stop monitoring** to take over at any time.

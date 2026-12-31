@@ -1,6 +1,6 @@
 # Third-Party Notices
 
-Codex Relay 的源代码采用 MIT License。
+Codex Auto Resume 的源代码采用 MIT License。
 
 项目自身不包含第三方 Python 运行时依赖；运行时使用 Python 标准库和可选的系统 Tk。构建独立桌面产物时使用 PyInstaller。上述组件不随源代码仓库重新授权，其许可证由各自项目提供：
 

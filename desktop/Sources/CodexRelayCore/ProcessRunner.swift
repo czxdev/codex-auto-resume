@@ -17,15 +17,15 @@ public enum RelayBackendError: LocalizedError {
     public var errorDescription: String? {
         switch self {
         case .binaryNotFound:
-            return "找不到 codex-relay。请确认已运行 install.sh，或设置 CODEX_RELAY_BIN。"
+            return "找不到 codex-auto-resume。请确认已运行 install.sh，或设置 CODEX_RELAY_BIN。"
         case .launchFailed(let message):
-            return "无法启动 codex-relay：\(message)"
+            return "无法启动 codex-auto-resume：\(message)"
         case .timeout(let command):
             return "命令超时：\(command)"
         case .commandFailed(_, let message):
-            return message.isEmpty ? "codex-relay failed" : message
+            return message.isEmpty ? "codex-auto-resume failed" : message
         case .decoding(let message):
-            return "无法解析 codex-relay 输出：\(message)"
+            return "无法解析 codex-auto-resume 输出：\(message)"
         }
     }
 }
@@ -116,25 +116,6 @@ public enum ProcessRunner {
         timeout: TimeInterval = 120,
         environment: [String: String] = [:]
     ) throws -> RelayProcessOutput {
-        try runStreaming(
-            executable: executable,
-            arguments: arguments,
-            timeout: timeout,
-            environment: environment,
-            onStdoutLine: { _ in },
-            onStderrLine: { _ in }
-        )
-    }
-
-    public static func runStreaming(
-        executable: String,
-        arguments: [String],
-        timeout: TimeInterval = 180,
-        environment: [String: String] = [:],
-        onStart: ((Process) -> Void)? = nil,
-        onStdoutLine: @escaping (String) -> Void,
-        onStderrLine: @escaping (String) -> Void
-    ) throws -> RelayProcessOutput {
         let process = Process()
         process.executableURL = URL(fileURLWithPath: executable)
         process.arguments = arguments
@@ -152,7 +133,6 @@ public enum ProcessRunner {
         } catch {
             throw RelayBackendError.launchFailed(error.localizedDescription)
         }
-        onStart?(process)
 
         let stdoutBox = LockedData()
         let stderrBox = LockedData()
@@ -162,14 +142,12 @@ public enum ProcessRunner {
 
         let stdoutReader = LineReader(handle: stdoutPipe.fileHandleForReading, onLine: { line in
             stdoutBox.append((line + "\n").data(using: .utf8) ?? Data())
-            onStdoutLine(line)
         }, completion: {
             group.leave()
         })
 
         let stderrReader = LineReader(handle: stderrPipe.fileHandleForReading, onLine: { line in
             stderrBox.append((line + "\n").data(using: .utf8) ?? Data())
-            onStderrLine(line)
         }, completion: {
             group.leave()
         })

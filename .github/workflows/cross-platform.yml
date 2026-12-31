@@ -51,15 +51,15 @@ jobs:
         run: |
           python -m pip install pyinstaller
           python tools/build_cli_bundle.py
-          python tools/smoke_bundle.py dist-cli/codex-relay/codex-relay
+          python tools/smoke_bundle.py dist-cli/codex-auto-resume/codex-auto-resume
       - name: Build SwiftUI app
         env:
-          CODEX_RELAY_GUI_APP: ${{ runner.temp }}/Codex Relay.app
+          CODEX_RELAY_GUI_APP: ${{ runner.temp }}/Codex Auto Resume.app
           CODEX_RELAY_OPEN_AFTER: "0"
         run: |
           cd desktop
           ./build.sh
-          test -x "$RUNNER_TEMP/Codex Relay.app/Contents/MacOS/CodexRelay"
+          test -x "$RUNNER_TEMP/Codex Auto Resume.app/Contents/MacOS/CodexAutoResume"
       - name: Verify packaged SwiftUI app and archive
         env:
           CODEX_HOME: ${{ runner.temp }}/mock-codex
@@ -68,16 +68,16 @@ jobs:
           CODEX_RELAY_TEST_MODE: "1"
         run: |
           set -euo pipefail
-          APP="$RUNNER_TEMP/Codex Relay.app"
+          APP="$RUNNER_TEMP/Codex Auto Resume.app"
           test "$(uname -m)" = arm64
           codesign --verify --deep --strict "$APP"
-          "$APP/Contents/MacOS/CodexRelay" --self-test
-          "$APP/Contents/MacOS/CodexRelay" --i18n-self-test
-          python tools/smoke_bundle.py "$APP/Contents/Resources/codex-relay"
-          ditto -c -k --keepParent "$APP" CodexRelay-macOS-arm64.zip
-          shasum -a 256 CodexRelay-macOS-arm64.zip
+          "$APP/Contents/MacOS/CodexAutoResume" --self-test
+          "$APP/Contents/MacOS/CodexAutoResume" --i18n-self-test
+          python tools/smoke_bundle.py "$APP/Contents/Resources/codex-auto-resume"
+          ditto -c -k --keepParent "$APP" CodexAutoResume-macOS-arm64.zip
+          shasum -a 256 CodexAutoResume-macOS-arm64.zip
       - uses: actions/upload-artifact@v6
         with:
-          name: CodexRelay-macOS-arm64
-          path: CodexRelay-macOS-arm64.zip
+          name: CodexAutoResume-macOS-arm64
+          path: CodexAutoResume-macOS-arm64.zip
           compression-level: 0

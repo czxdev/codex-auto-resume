@@ -12,7 +12,7 @@ import (
 //go:embed ui/tray.png
 var iconPNG []byte
 
-type trayItem struct{ Label, Op, ID string }
+type trayItem struct{ Label, Op string }
 type iconData struct {
 	Size               uint32
 	Window             uintptr
@@ -48,7 +48,7 @@ func installTray(w webview.WebView, token string) func() {
 	user.NewProc("SendMessageW").Call(hwnd, 128, 1, icon)
 	data := &iconData{Window: hwnd, ID: 1, Flags: 7, Message: 0x8042, Icon: icon}
 	data.Size = uint32(unsafe.Sizeof(*data))
-	copy(data.Tip[:], syscall.StringToUTF16("Codex Relay"))
+	copy(data.Tip[:], syscall.StringToUTF16("Codex Auto Resume"))
 	register := func() bool {
 		ok, _, _ := notify.Call(0, uintptr(unsafe.Pointer(data)))
 		return ok != 0
@@ -82,8 +82,8 @@ func installTray(w webview.WebView, token string) func() {
 			return
 		}
 		show()
-		args, _ := json.Marshal([]string{item.Op, item.ID})
-		w.Dispatch(func() { w.Eval("window.trayAction?.(..." + string(args) + ")") })
+		args, _ := json.Marshal(item.Op)
+		w.Dispatch(func() { w.Eval("window.trayAction?.(" + string(args) + ")") })
 	}
 	callback := syscall.NewCallback(func(h, msg, wp, lp, id, ref uintptr) uintptr {
 		switch msg {

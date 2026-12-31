@@ -1,7 +1,7 @@
-"""Build the self-contained Codex Relay CLI used inside the macOS SwiftUI app.
+"""Build the self-contained Codex Auto Resume CLI used inside the macOS SwiftUI app.
 
 The packaged app must not depend on a separately installed Python package or
-`codex-relay` executable. A one-folder runtime keeps native libraries at
+`codex-auto-resume` executable. A one-folder runtime keeps native libraries at
 stable paths instead of extracting and validating them for every invocation.
 `desktop/build.sh` embeds both the executable and relay-runtime in the app.
 """
@@ -21,7 +21,7 @@ except ImportError:
 
 resources = ROOT / "codex_relay" / "resources"
 # Migrate only the generated legacy one-file output, never a source directory.
-legacy = ROOT / "dist-cli" / "codex-relay"
+legacy = ROOT / "dist-cli" / "codex-auto-resume"
 if legacy.is_file():
     legacy.unlink()
 args = [
@@ -32,7 +32,7 @@ args = [
     "relay-runtime",
     "--console",
     "--name",
-    "codex-relay",
+    "codex-auto-resume",
     "--paths",
     str(ROOT),
     "--distpath",

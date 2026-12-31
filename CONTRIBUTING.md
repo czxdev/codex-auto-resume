@@ -1,6 +1,6 @@
 # Contributing
 
-感谢你改进 Codex Relay。
+感谢你改进 Codex Auto Resume。
 
 ## 提交前
 
@@ -13,7 +13,7 @@
 python3 tests/run.py
 python3 tools/build_strings.py --check
 python3 tools/i18n_audit.py --json
-swift test --package-path desktop --scratch-path /tmp/codex-relay-swift
+swift test --package-path desktop --scratch-path /tmp/codex-auto-resume-swift
 git diff --check
 ```
 
